@@ -1,0 +1,87 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.DataPager
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.DropDown
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@inherits BaseComponentViewModel
+
+@if (Source?.ItemCount is not null)
+{
+    var pageCount = Source.PageCount ?? 1;
+    var pageIndex = Source.PageIndex;
+
+    <nav id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="@($"data-pager {ClassName}")" style="@Style" aria-label="@AriaLabel">
+        <div class="dp-summary">
+            @if (SummaryTemplate is not null)
+            {
+                @SummaryTemplate(Source)
+            }
+            else
+            {
+                @Summary()
+            }
+        </div>
+
+        @if (PageSizeList is not null)
+        {
+            <div class="dp-page-size">
+                <span class="dp-page-size-label">@PageSizeLabel</span>
+                <DropDown TItem="int" ItemsSource="PageSizeList" SelectedItem="Source.PageSize" SelectedItemChanged="OnPageSizeChangedAsync" Width="80px" />
+            </div>
+        }
+
+        <div class="dp-buttons">
+            @if (ShowFirstLast)
+            {
+                <button type="button" class="dp-button dp-icon-button" aria-label="@FirstPageAriaLabel" title="@FirstPageAriaLabel"
+                        disabled="@(!Source.CanMoveToPreviousPage)" @onclick="() => GoToAsync(0)">
+                    <span class="dp-chevron dp-left"><Icon IconType="IconTypes.ChevronDown" /></span><span class="dp-chevron dp-left dp-second"><Icon IconType="IconTypes.ChevronDown" /></span>
+                </button>
+            }
+            @if (ShowPreviousNext)
+            {
+                <button type="button" class="dp-button dp-icon-button" aria-label="@PreviousPageAriaLabel" title="@PreviousPageAriaLabel"
+                        disabled="@(!Source.CanMoveToPreviousPage)" @onclick="() => GoToAsync(pageIndex - 1)">
+                    <span class="dp-chevron dp-left"><Icon IconType="IconTypes.ChevronDown" /></span>
+                </button>
+            }
+
+            @if (ShowNumeric)
+            {
+                var (first, last) = PageWindow(pageIndex, pageCount, NumericButtonCount);
+
+                @for (var page = first; page <= last; page++)
+                {
+                    var target = page;
+                    var isCurrent = page == pageIndex;
+                    var isEllipsis = AutoEllipsis && ((page == first && first > 0) || (page == last && last < pageCount - 1));
+
+                    <button type="button" class="@($"dp-button dp-page{(isCurrent ? " dp-current" : string.Empty)}")"
+                            aria-label="@Format(PageAriaLabelFormat, target + 1)"
+                            aria-current="@(isCurrent ? "page" : null)"
+                            @onclick="() => GoToAsync(target)">
+                        @(isEllipsis ? "…" : (target + 1).ToString(System.Globalization.CultureInfo.CurrentCulture))
+                    </button>
+                }
+            }
+            else
+            {
+                <span class="dp-page-label" aria-live="polite">@Format(PageLabelFormat, pageIndex + 1, pageCount)</span>
+            }
+
+            @if (ShowPreviousNext)
+            {
+                <button type="button" class="dp-button dp-icon-button" aria-label="@NextPageAriaLabel" title="@NextPageAriaLabel"
+                        disabled="@(!Source.CanMoveToNextPage)" @onclick="() => GoToAsync(pageIndex + 1)">
+                    <span class="dp-chevron dp-right"><Icon IconType="IconTypes.ChevronDown" /></span>
+                </button>
+            }
+            @if (ShowFirstLast)
+            {
+                <button type="button" class="dp-button dp-icon-button" aria-label="@LastPageAriaLabel" title="@LastPageAriaLabel"
+                        disabled="@(!Source.CanMoveToNextPage)" @onclick="() => GoToAsync(pageCount - 1)">
+                    <span class="dp-chevron dp-right"><Icon IconType="IconTypes.ChevronDown" /></span><span class="dp-chevron dp-right dp-second"><Icon IconType="IconTypes.ChevronDown" /></span>
+                </button>
+            }
+        </div>
+    </nav>
+}

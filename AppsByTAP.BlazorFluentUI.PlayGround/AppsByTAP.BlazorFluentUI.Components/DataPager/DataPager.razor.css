@@ -1,0 +1,96 @@
+.data-pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 8px 0;
+    color: var(--semanticTextColors-BodyText);
+    font-size: 14px;
+}
+
+.dp-summary {
+    flex: 1;
+    min-width: 0;
+    color: var(--semanticTextColors-BodySubtext);
+}
+
+.dp-page-size {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dp-page-size-label {
+    color: var(--semanticTextColors-BodySubtext);
+    white-space: nowrap;
+}
+
+.dp-buttons {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.dp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--semanticTextColors-ButtonText);
+    font: inherit;
+    cursor: pointer;
+}
+
+.dp-button:hover:not(:disabled) {
+    background: var(--semanticColors-ButtonBackgroundHovered);
+}
+
+.dp-button:active:not(:disabled) {
+    background: var(--semanticColors-ButtonBackgroundPressed);
+}
+
+.dp-button:disabled {
+    color: var(--semanticTextColors-DisabledText);
+    cursor: default;
+}
+
+.dp-button:focus-visible {
+    outline: 2px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}
+
+.dp-current {
+    border-color: var(--palette-ThemePrimary);
+    color: var(--palette-ThemePrimary);
+    font-weight: 600;
+}
+
+.dp-icon-button {
+    font-size: 10px;
+}
+
+.dp-chevron {
+    display: inline-flex;
+}
+
+.dp-left {
+    transform: rotate(90deg);
+}
+
+.dp-right {
+    transform: rotate(-90deg);
+}
+
+.dp-second {
+    margin-inline-start: -4px;
+}
+
+.dp-page-label {
+    padding: 0 8px;
+    white-space: nowrap;
+}

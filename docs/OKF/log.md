@@ -1,5 +1,11 @@
 # OKF Update Log
 
+## 2026-12-16 (DataGrid)
+
+* **Creation**: Added `DataGrid<TItem>` with the `DataGridTextColumn`, `DataGridTemplateColumn`, `DataGridCheckBoxColumn`, and `DataGridSelectColumn` columns, and `DataPager`, bringing component coverage to 60 compiled Razor components. The grid is adapted from Microsoft Fluent UI Blazor's MIT-licensed `FluentDataGrid` (itself based on ASP.NET Core QuickGrid) behind WPF `DataGrid` names; see `THIRD-PARTY-NOTICES.md`.
+* **Supporting types**: Added `DataGridColumnBase`, `DataGridSort`, `DataGridItemsProvider`, `DataGridItemsProviderRequest`, `DataGridItemsProviderResult`, `DataGridSortColumn`, `SortDescription`, `DataGridStrings`, `IDataGridAsyncQueryExecutor`, the grid event-argument types, the `DataGridSelectionMode`, `DataGridGridLinesVisibility`, `DataGridHeadersVisibility`, `DataGridRowDetailsVisibilityMode`, `TextWrapping`, and `HorizontalAlignment` enums, and `PaginationState` and `PagerDisplayMode`.
+* **Setup guidance**: Documented the `DataGrid.js` module.
+
 ## 2026-12-16 (second batch)
 
 * **Fixes**: `ChoiceGroup` no longer loops forever when `SelectedItem` is set before its choices render; `NavigationItem` ignores clicks without a `Url`; `Callout` no longer fails when `TargetID` is missing; TextField masking now loads IMask itself.
