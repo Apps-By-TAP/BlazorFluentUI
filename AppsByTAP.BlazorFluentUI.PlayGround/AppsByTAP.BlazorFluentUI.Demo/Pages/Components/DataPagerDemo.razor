@@ -1,0 +1,84 @@
+@page "/components/datapager"
+@using AppsByTAP.BlazorFluentUI.Components.DataGrid
+@using AppsByTAP.BlazorFluentUI.Components.DataPager
+
+<PageTitle>DataPager</PageTitle>
+
+<h1>DataPager Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+    <p>A grid and two pagers share one <code>PaginationState</code>, so they stay in step. The second pager uses <code>AutoEllipsis</code> and a page-size picker.</p>
+    <DataPager Source="_paging" DisplayMode="PagerDisplayMode.FirstLastPreviousNext" />
+    <DataGrid TItem="Employee" ItemsSource="_employees" PagingSource="_paging" ItemKey="e => e.Id" AriaLabel="Paged employees">
+        <DataGridTextColumn TItem="Employee" TValue="int" Binding="e => e.Id" Header="#" Width="70" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.FirstName" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.LastName" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.City" />
+    </DataGrid>
+    <DataPager Source="_paging" AutoEllipsis="true" NumericButtonCount="7" PageSizeOptions="_pageSizes" PageIndexChanged="OnPageIndexChanged" />
+    <p>@_log</p>
+</section>
+
+<section class="component-section">
+    <h2>Display modes</h2>
+    @foreach (var mode in Enum.GetValues<PagerDisplayMode>())
+    {
+        <h3 class="demo-mode">@mode</h3>
+        <DataPager Source="_paging" DisplayMode="mode" />
+    }
+</section>
+
+<section class="component-section">
+    <h2>Auto page size</h2>
+    <p>With <code>AutoPageSize</code>, the grid sets the page size to the number of rows that fit its height. Resize the box from its bottom-right corner.</p>
+    <div class="demo-resizable">
+        <DataGrid TItem="Employee" ItemsSource="_employees" PagingSource="_autoPaging" AutoPageSize="true" ItemKey="e => e.Id" Style="height: 100%;" AriaLabel="Auto-sized pages">
+            <DataGridTextColumn TItem="Employee" TValue="int" Binding="e => e.Id" Header="#" Width="70" />
+            <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.LastName" />
+            <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.City" />
+        </DataGrid>
+    </div>
+    <DataPager Source="_autoPaging" />
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>Source</code></td><td>PaginationState</td><td>—</td><td>The paging model shared with a grid</td></tr>
+            <tr><td><code>DisplayMode</code></td><td>PagerDisplayMode</td><td>FirstLastPreviousNextNumeric</td><td>Which buttons are shown</td></tr>
+            <tr><td><code>NumericButtonCount</code></td><td>int</td><td>5</td><td>Numbered buttons shown at once</td></tr>
+            <tr><td><code>AutoEllipsis</code></td><td>bool</td><td>false</td><td>"…" on the outer numbered buttons</td></tr>
+            <tr><td><code>PageSizeOptions</code></td><td>IEnumerable&lt;int&gt;</td><td>null</td><td>Shows a page-size picker</td></tr>
+            <tr><td><code>SummaryTemplate</code></td><td>RenderFragment&lt;PaginationState&gt;</td><td>null</td><td>Replaces "1–10 of 42"</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<style>
+    .demo-mode {
+        margin: 12px 0 0;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .demo-resizable {
+        resize: vertical;
+        overflow: hidden;
+        height: 260px;
+        min-height: 120px;
+        border: 1px solid var(--semanticColors-BodyDivider);
+    }
+</style>
+
+@code {
+    private readonly List<Employee> _employees = GridDemoData.Employees(137);
+    private readonly int[] _pageSizes = { 10, 20, 50 };
+    private readonly PaginationState _paging = new() { PageSize = 10 };
+    private readonly PaginationState _autoPaging = new();
+    private string _log = "";
+
+    private void OnPageIndexChanged(int index) => _log = $"Moved to page {index + 1}.";
+}

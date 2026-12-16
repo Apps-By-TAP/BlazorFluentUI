@@ -1,0 +1,249 @@
+@page "/components/datagrid"
+@using System.ComponentModel
+@using AppsByTAP.BlazorFluentUI.Components.DataGrid
+@using AppsByTAP.BlazorFluentUI.Components.Toggle
+@using AppsByTAP.BlazorFluentUI.Components.DataPager
+
+<PageTitle>DataGrid</PageTitle>
+
+<h1>DataGrid Component</h1>
+
+<section class="component-section">
+    <h2>Typical grid</h2>
+    <p>
+        Click a header to sort; Shift+click adds a second sort level. Extended selection: Ctrl+click toggles a row,
+        Shift+click selects a range, the check boxes toggle single rows. The arrow keys move between cells once a cell
+        has focus; Space selects. Hover a header and use its <strong>…</strong> button for the column menu.
+    </p>
+    <div class="demo-options">
+        <Toggle Label="CanUserResizeColumns" @bind-IsChecked="_canResize" />
+        <Toggle Label="CanUserReorderColumns" @bind-IsChecked="_canReorder" />
+    </div>
+    <DataGrid TItem="Employee" ItemsSource="_employees" PagingSource="_typicalPaging"
+              SelectionMode="DataGridSelectionMode.Extended" @bind-SelectedItems="_selectedEmployees"
+              CanUserResizeColumns="_canResize" CanUserReorderColumns="_canReorder"
+              AlternatingRowBackground="var(--semanticColors-BodyStandoutBackground)" AriaLabel="Employees">
+        <DataGridSelectColumn TItem="Employee" />
+        <DataGridTextColumn TItem="Employee" TValue="int" Binding="e => e.Id" Header="#" Width="60" HorizontalContentAlignment="HorizontalAlignment.Right" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.FirstName" SortDirection="ListSortDirection.Ascending" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.LastName" />
+        <DataGridTemplateColumn TItem="Employee" Header="Department" SortMemberPath="Department">
+            <CellTemplate>
+                <span class="demo-badge">@context.Department</span>
+            </CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn TItem="Employee" TValue="DateTime" Binding="e => e.HireDate" StringFormat="d" />
+        <DataGridTextColumn TItem="Employee" TValue="decimal" Binding="e => e.Salary" StringFormat="C0" HorizontalContentAlignment="HorizontalAlignment.Right" />
+        <DataGridCheckBoxColumn TItem="Employee" Binding="e => e.IsRemote" Width="90" />
+    </DataGrid>
+    <DataPager Source="_typicalPaging" PageSizeOptions="_pageSizes" />
+    <p>Selected: <strong>@(_selectedEmployees?.Count() ?? 0)</strong> @string.Join(", ", (_selectedEmployees ?? Enumerable.Empty<Employee>()).Take(5).Select(e => e.FirstName))</p>
+</section>
+
+<section class="component-section">
+    <h2>Remote data</h2>
+    <p>An <code>ItemsProvider</code> fetches one page at a time with a simulated 400 ms delay. The request carries the sort, which the provider applies with <code>request.ApplyTo</code>.</p>
+    <DataGrid TItem="Employee" ItemsProvider="LoadRemoteAsync" PagingSource="_remotePaging" ItemKey="e => e.Id" AriaLabel="Remote employees">
+        <DataGridTextColumn TItem="Employee" TValue="int" Binding="e => e.Id" Header="#" Width="70" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.LastName" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.City" />
+        <DataGridTextColumn TItem="Employee" TValue="Department" Binding="e => e.Department" />
+    </DataGrid>
+    <DataPager Source="_remotePaging" DisplayMode="PagerDisplayMode.FirstLastPreviousNext" />
+    <p>Last request: <code>@_lastRemoteRequest</code></p>
+</section>
+
+<section class="component-section">
+    <h2>Virtualized, 10,000 rows</h2>
+    <p><code>EnableRowVirtualization</code> renders only the rows in view. The grid needs a height; here the sticky header stays on top while the rows scroll.</p>
+    <DataGrid TItem="Employee" ItemsSource="_manyEmployees" EnableRowVirtualization="true" IsHeaderSticky="true" ItemKey="e => e.Id"
+              Style="height: 360px;" GridLinesVisibility="DataGridGridLinesVisibility.All" AriaLabel="All employees" @ref="_virtualGrid">
+        <DataGridTextColumn TItem="Employee" TValue="int" Binding="e => e.Id" Header="#" Width="80" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.FirstName" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.LastName" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.City" />
+        <DataGridTextColumn TItem="Employee" TValue="decimal" Binding="e => e.Salary" StringFormat="C0" />
+    </DataGrid>
+    <p><button type="button" class="demo-button" @onclick="() => _virtualGrid.ScrollIntoViewAsync(5000)">Scroll to row 5,001</button></p>
+</section>
+
+<section class="component-section">
+    <h2>Resize, reorder and freeze columns</h2>
+    <p>
+        Drag a header's right edge to resize it (or focus a header and press + or -; Shift+R resets). Drag a header onto
+        another to move it. The first and last columns are frozen and stay in place when the grid scrolls sideways.
+        The City column has a filter in its column menu.
+    </p>
+    <DataGrid TItem="Employee" ItemsSource="_filteredEmployees" PagingSource="_columnsPaging" ItemKey="e => e.Id"
+              CanUserResizeColumns="true" CanUserReorderColumns="true" FrozenColumnCount="1" FrozenEndColumnCount="1"
+              GridLinesVisibility="DataGridGridLinesVisibility.All" ColumnReordered="OnColumnReordered"
+              AriaLabel="Employees with column options">
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.LastName" Width="140" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.FirstName" Width="160" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.City" Width="160" IsFiltered="@(!string.IsNullOrEmpty(_cityFilter))">
+            <ColumnOptions>
+                <label class="demo-filter">City contains <input type="search" value="@_cityFilter" @oninput="OnCityFilter" /></label>
+            </ColumnOptions>
+        </DataGridTextColumn>
+        <DataGridTextColumn TItem="Employee" TValue="Department" Binding="e => e.Department" Width="180" />
+        <DataGridTextColumn TItem="Employee" TValue="DateTime" Binding="e => e.HireDate" StringFormat="D" Width="240" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.Notes" Width="320" ShowCellToolTip="true" />
+        <DataGridTextColumn TItem="Employee" TValue="decimal" Binding="e => e.Salary" StringFormat="C0" Width="120" HorizontalContentAlignment="HorizontalAlignment.Right" />
+    </DataGrid>
+    <DataPager Source="_columnsPaging" DisplayMode="PagerDisplayMode.Numeric" />
+    <p>@_lastMove</p>
+</section>
+
+<section class="component-section">
+    <h2>Row details</h2>
+    <p><code>RowDetailsTemplate</code> with the default <code>VisibleWhenToggled</code> mode: each row gets an expand button (or press + and - on a focused row).</p>
+    <DataGrid TItem="Employee" ItemsSource="_detailEmployees" ItemKey="e => e.Id" AriaLabel="Employees with details">
+        <ChildContent>
+            <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.FirstName" />
+            <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.LastName" />
+            <DataGridTextColumn TItem="Employee" TValue="Department" Binding="e => e.Department" />
+        </ChildContent>
+        <RowDetailsTemplate>
+            <div class="demo-details">
+                <strong>@context.FirstName @context.LastName</strong> works in @context.City and joined on @context.HireDate.ToLongDateString().
+                @if (!string.IsNullOrEmpty(context.Notes))
+                {
+                    <p>@context.Notes</p>
+                }
+            </div>
+        </RowDetailsTemplate>
+    </DataGrid>
+</section>
+
+<section class="component-section">
+    <h2>Hierarchical rows</h2>
+    <p><code>ChildItemsSource</code> turns the grid into a tree grid. Each level sorts on its own.</p>
+    <p>
+        <button type="button" class="demo-button" @onclick="() => _orgGrid.ExpandAllAsync()">Expand all</button>
+        <button type="button" class="demo-button" @onclick="() => _orgGrid.CollapseAllAsync()">Collapse all</button>
+    </p>
+    <DataGrid TItem="OrgUnit" ItemsSource="_organization" ChildItemsSource="unit => unit.Children" ItemKey="unit => unit.Name" @ref="_orgGrid" AriaLabel="Organization">
+        <DataGridTextColumn TItem="OrgUnit" TValue="string" Binding="u => u.Name" Header="Unit" Width="2*" />
+        <DataGridTextColumn TItem="OrgUnit" TValue="string" Binding="u => u.Manager" />
+        <DataGridTextColumn TItem="OrgUnit" TValue="int" Binding="u => u.Headcount" HorizontalContentAlignment="HorizontalAlignment.Right" />
+    </DataGrid>
+</section>
+
+<section class="component-section">
+    <h2>Auto-generated columns, empty and loading</h2>
+    <p><code>AutoGenerateColumns</code> creates a column per property, using <code>[Display(Name)]</code> for headers.</p>
+    <DataGrid TItem="Employee" ItemsSource="_fewEmployees" AutoGenerateColumns="true" SelectionMode="DataGridSelectionMode.None" AriaLabel="Generated columns" />
+    <p>An empty source, then the loading state:</p>
+    <DataGrid TItem="Employee" ItemsSource="_noEmployees" AriaLabel="Empty grid">
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.FirstName" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.LastName" />
+    </DataGrid>
+    <DataGrid TItem="Employee" ItemsSource="_noEmployees" Loading="true" AriaLabel="Loading grid">
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.FirstName" />
+        <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.LastName" />
+    </DataGrid>
+</section>
+
+<section class="component-section">
+    <h2>Main parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>ItemsSource</code> / <code>ItemsProvider</code></td><td>IEnumerable&lt;TItem&gt; / delegate</td><td>Local rows, or a callback that loads a page or window</td></tr>
+            <tr><td><code>SelectionMode</code></td><td>DataGridSelectionMode</td><td>None, Single (default) or Extended</td></tr>
+            <tr><td><code>@@bind-SelectedItem</code> / <code>@@bind-SelectedItems</code></td><td>TItem / IEnumerable&lt;TItem&gt;</td><td>The selection</td></tr>
+            <tr><td><code>PagingSource</code></td><td>PaginationState</td><td>Shared with a DataPager</td></tr>
+            <tr><td><code>EnableRowVirtualization</code></td><td>bool</td><td>Render only the rows in view</td></tr>
+            <tr><td><code>CanUserSortColumns</code> / <code>CanUserResizeColumns</code> / <code>CanUserReorderColumns</code></td><td>bool</td><td>What the user can change</td></tr>
+            <tr><td><code>FrozenColumnCount</code> / <code>FrozenEndColumnCount</code></td><td>int</td><td>Columns that stay in place</td></tr>
+            <tr><td><code>RowDetailsTemplate</code> / <code>RowDetailsVisibilityMode</code></td><td>RenderFragment&lt;TItem&gt; / enum</td><td>Details under rows</td></tr>
+            <tr><td><code>ChildItemsSource</code></td><td>Func&lt;TItem, IEnumerable&lt;TItem&gt;&gt;</td><td>Hierarchical rows</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<style>
+    .demo-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 12px;
+    }
+
+    .demo-badge {
+        padding: 2px 8px;
+        border-radius: 10px;
+        background: var(--palette-ThemeLighter);
+        color: var(--palette-ThemeDarker);
+        font-size: 12px;
+    }
+
+    .demo-details p {
+        margin: 4px 0 0;
+    }
+
+    .demo-filter input {
+        margin-inline-start: 8px;
+    }
+
+    .demo-button {
+        margin-inline-end: 8px;
+        padding: 4px 12px;
+        border: 1px solid var(--semanticColors-ButtonBorder);
+        border-radius: 2px;
+        background: var(--semanticColors-ButtonBackground);
+        color: var(--semanticTextColors-ButtonText);
+        cursor: pointer;
+    }
+</style>
+
+@code {
+    private readonly List<Employee> _employees = GridDemoData.Employees(87);
+    private readonly List<Employee> _manyEmployees = GridDemoData.Employees(10000);
+    private readonly List<Employee> _remoteSource = GridDemoData.Employees(2500);
+    private readonly List<Employee> _detailEmployees = GridDemoData.Employees(6);
+    private readonly List<Employee> _fewEmployees = GridDemoData.Employees(4);
+    private readonly List<Employee> _noEmployees = new();
+    private readonly List<OrgUnit> _organization = GridDemoData.Organization();
+    private readonly int[] _pageSizes = { 5, 10, 25, 50 };
+
+    private readonly PaginationState _typicalPaging = new() { PageSize = 10 };
+    private readonly PaginationState _remotePaging = new() { PageSize = 15 };
+    private readonly PaginationState _columnsPaging = new() { PageSize = 8 };
+
+    private IEnumerable<Employee> _selectedEmployees = Enumerable.Empty<Employee>();
+    private bool _canResize = true;
+    private bool _canReorder = true;
+    private List<Employee> _filteredEmployees = new();
+    private string _cityFilter = "";
+    private string _lastMove = "";
+    private string _lastRemoteRequest = "none yet";
+    private DataGrid<Employee> _virtualGrid = default!;
+    private DataGrid<OrgUnit> _orgGrid = default!;
+
+    protected override void OnInitialized()
+    {
+        _filteredEmployees = _employees;
+    }
+
+    private void OnColumnReordered(DataGridColumnEventArgs<Employee> e)
+        => _lastMove = $"{e.Column.DisplayHeader} moved to position {e.DisplayIndex + 1}.";
+
+    private void OnCityFilter(ChangeEventArgs e)
+    {
+        _cityFilter = e.Value?.ToString() ?? "";
+        _filteredEmployees = string.IsNullOrWhiteSpace(_cityFilter)
+            ? _employees
+            : _employees.Where(employee => employee.City.Contains(_cityFilter, StringComparison.OrdinalIgnoreCase)).ToList();
+    }
+
+    private async ValueTask<DataGridItemsProviderResult<Employee>> LoadRemoteAsync(DataGridItemsProviderRequest<Employee> request)
+    {
+        await Task.Delay(400, request.CancellationToken);
+        var sort = string.Join(", ", request.GetSortDescriptions());
+        _lastRemoteRequest = $"start {request.StartIndex}, count {request.Count}, sort [{sort}]";
+        var page = request.ApplyTo(_remoteSource.AsQueryable()).ToList();
+        StateHasChanged();
+        return DataGridItemsProviderResult.From(page, _remoteSource.Count);
+    }
+}

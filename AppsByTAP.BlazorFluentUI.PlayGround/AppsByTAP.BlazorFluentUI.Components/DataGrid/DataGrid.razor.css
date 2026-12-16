@@ -1,0 +1,451 @@
+/* ---------------------------------------------------------------- Root and table */
+
+.dg-root {
+    position: relative;
+    overflow: auto;
+    box-sizing: border-box;
+    color: var(--semanticTextColors-BodyText);
+    background: var(--semanticColors-BodyBackground);
+    border: 1px solid var(--semanticColors-ButtonBorder);
+    border-radius: 2px;
+    font-size: 14px;
+}
+
+.dg-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.dg-table[data-layout="grid"] {
+    display: grid;
+}
+
+.dg-table[data-layout="grid"] > thead,
+.dg-table[data-layout="grid"] > tbody,
+.dg-table[data-layout="grid"] > thead > tr,
+.dg-table[data-layout="grid"] > tbody > tr {
+    display: contents;
+}
+
+.dg-table[data-layout="table"] {
+    table-layout: fixed;
+}
+
+/* ---------------------------------------------------------------- Cells */
+
+.dg-table th,
+.dg-table td {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 0 8px;
+    text-align: start;
+    vertical-align: middle;
+    background: var(--semanticColors-BodyBackground);
+    outline: none;
+}
+
+.dg-table th {
+    position: relative;
+    padding: 0 4px;
+    background: var(--semanticColors-BodyStandoutBackground);
+    border-bottom: 1px solid var(--semanticColors-ButtonBorder);
+    font-weight: 600;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.dg-table td {
+    overflow: hidden;
+}
+
+.dg-table[data-layout="grid"] th,
+.dg-table[data-layout="grid"] td {
+    display: flex;
+    align-items: center;
+}
+
+.dg-cell-inner {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    height: 100%;
+}
+
+.dg-cell-content {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dg-wrap .dg-cell-content {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 6px 0;
+}
+
+.dg-table td.dg-wrap {
+    height: auto;
+}
+
+.dg-align-center .dg-cell-content,
+.dg-align-center .dg-header-text {
+    text-align: center;
+}
+
+.dg-align-right .dg-cell-content,
+.dg-align-right .dg-header-text {
+    text-align: end;
+}
+
+.dg-align-center .dg-header-button,
+.dg-align-center.dg-header-cell .dg-header-content {
+    justify-content: center;
+}
+
+.dg-align-right .dg-header-button,
+.dg-align-right.dg-header-cell .dg-header-content {
+    justify-content: flex-end;
+}
+
+/* ---------------------------------------------------------------- Grid lines */
+
+.dg-lines-all .dg-table th,
+.dg-lines-all .dg-table td,
+.dg-lines-horizontal .dg-table th,
+.dg-lines-horizontal .dg-table td {
+    border-bottom: 1px solid var(--semanticColors-BodyDivider);
+}
+
+.dg-lines-all .dg-table th:not(:last-child),
+.dg-lines-all .dg-table td:not(:last-child),
+.dg-lines-vertical .dg-table th:not(:last-child),
+.dg-lines-vertical .dg-table td:not(:last-child) {
+    border-inline-end: 1px solid var(--semanticColors-BodyDivider);
+}
+
+.dg-lines-none .dg-table th,
+.dg-lines-vertical .dg-table th {
+    border-bottom: 1px solid var(--semanticColors-BodyDivider);
+}
+
+/* ---------------------------------------------------------------- Rows */
+
+/* Alternating backgrounds are inline styles, so hover needs !important to win over them. */
+.dg-hover .dg-row:hover > td {
+    background: var(--semanticColors-ListItemBackgroundHovered) !important;
+}
+
+.dg-row-selected > td {
+    background: var(--semanticColors-ListItemBackgroundChecked);
+}
+
+.dg-hover .dg-row-selected:hover > td {
+    background: var(--semanticColors-ListItemBackgroundCheckedHovered) !important;
+}
+
+.dg-row[aria-selected] {
+    cursor: default;
+}
+
+.dg-table td:focus-visible,
+.dg-table th:focus-visible,
+.dg-header-button:focus-visible,
+.dg-header-menu-button:focus-visible {
+    outline: 2px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}
+
+.dg-sticky-header .dg-table td {
+    scroll-margin-top: 40px;
+}
+
+.dg-details-cell {
+    grid-column: 1 / -1;
+    padding: 8px 16px !important;
+    background: var(--semanticColors-BodyStandoutBackground) !important;
+    border-bottom: 1px solid var(--semanticColors-BodyDivider);
+}
+
+.dg-message-cell {
+    grid-column: 1 / -1;
+    justify-content: center;
+    padding: 16px !important;
+    text-align: center !important;
+    color: var(--semanticTextColors-BodySubtext);
+}
+
+.dg-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dg-error {
+    color: var(--semanticTextColors-ErrorText);
+}
+
+.dg-placeholder-bar {
+    display: block;
+    width: 70%;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--semanticColors-BodyDivider);
+}
+
+/* ---------------------------------------------------------------- Headers */
+
+.dg-sticky-header .dg-table > thead > tr > th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
+
+.dg-header-content {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    height: 100%;
+}
+
+.dg-header-content > .dg-header-text {
+    flex: 1;
+    padding: 0 4px;
+}
+
+.dg-header-button {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    height: calc(100% - 6px);
+    min-height: 24px;
+    padding: 0 4px;
+    border: none;
+    border-radius: 2px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+}
+
+.dg-header-button:hover {
+    background: var(--semanticColors-ListHeaderBackgroundHovered);
+}
+
+.dg-header-button:active {
+    background: var(--semanticColors-ListHeaderBackgroundPressed);
+}
+
+.dg-header-text {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dg-sort-indicator,
+.dg-filter-indicator {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 1px;
+    font-size: 10px;
+    color: var(--semanticTextColors-BodySubtext);
+}
+
+.dg-sort-level {
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.dg-header-menu-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--semanticTextColors-BodySubtext);
+    font-size: 12px;
+    cursor: pointer;
+    opacity: 0;
+}
+
+.dg-header-cell:hover .dg-header-menu-button,
+.dg-header-cell:focus-within .dg-header-menu-button,
+.dg-header-menu-button[aria-expanded="true"] {
+    opacity: 1;
+}
+
+.dg-header-menu-button:hover {
+    background: var(--semanticColors-ListHeaderBackgroundHovered);
+}
+
+@media (hover: none) {
+    .dg-header-menu-button {
+        opacity: 1;
+    }
+}
+
+.dg-resize-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-end: 0;
+    width: 6px;
+    cursor: col-resize;
+    touch-action: none;
+    z-index: 1;
+}
+
+.dg-resize-handle:hover,
+.dg-resizing .dg-resize-handle {
+    border-inline-end: 2px solid var(--palette-ThemePrimary);
+}
+
+.dg-header-cell[draggable="true"] {
+    cursor: grab;
+}
+
+.dg-header-cell.dg-dragging {
+    opacity: 0.5;
+}
+
+.dg-header-cell[data-drop="before"] {
+    box-shadow: inset 2px 0 0 var(--palette-ThemePrimary);
+}
+
+.dg-header-cell[data-drop="after"] {
+    box-shadow: inset -2px 0 0 var(--palette-ThemePrimary);
+}
+
+/* ---------------------------------------------------------------- Frozen columns */
+
+.dg-table .dg-pinned {
+    position: sticky;
+    z-index: 1;
+}
+
+.dg-table th.dg-pinned {
+    z-index: 4;
+}
+
+.dg-table .dg-pinned-start {
+    border-inline-end: 1px solid var(--semanticColors-BodyDivider);
+}
+
+.dg-table .dg-pinned-end {
+    border-inline-start: 1px solid var(--semanticColors-BodyDivider);
+}
+
+/* ---------------------------------------------------------------- Expanders and check boxes */
+
+.dg-indent {
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.dg-expander,
+.dg-expander-spacer {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+}
+
+.dg-expander {
+    padding: 0;
+    border: none;
+    border-radius: 2px;
+    background: transparent;
+    color: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    transform: rotate(-90deg);
+    transition: transform 0.1s ease-out;
+}
+
+.dg-expander.dg-expanded {
+    transform: rotate(0deg);
+}
+
+.dg-expander:hover {
+    background: var(--semanticColors-ButtonBackgroundHovered);
+}
+
+.dg-root ::deep .dg-checkbox {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--semanticColors-InputBorder);
+    border-radius: 2px;
+    background: var(--semanticColors-InputBackground);
+    color: var(--semanticColors-InputForegroundChecked);
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.dg-root ::deep .dg-checkbox.dg-checked {
+    border-color: var(--semanticColors-InputBackgroundChecked);
+    background: var(--semanticColors-InputBackgroundChecked);
+}
+
+.dg-root ::deep .dg-checkbox.dg-indeterminate::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 1px;
+    background: var(--semanticColors-InputBackgroundChecked);
+}
+
+.dg-root ::deep .dg-checkbox.dg-selectable {
+    cursor: pointer;
+}
+
+.dg-root ::deep .dg-checkbox.dg-selectable:hover {
+    border-color: var(--semanticColors-InputBorderHovered);
+}
+
+.dg-root ::deep .dg-visually-hidden,
+.dg-status {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.dg-column-options {
+    position: fixed;
+    top: -9999px;
+    left: -9999px;
+    z-index: 1000000;
+    padding: 12px;
+    border: 1px solid var(--semanticColors-BodyDivider);
+    border-radius: 2px;
+    background: var(--semanticColors-MenuBackground);
+    color: var(--semanticTextColors-BodyText);
+    outline: none;
+}

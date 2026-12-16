@@ -16,6 +16,12 @@
 * [CommandBar](command-bar.md) - A toolbar of commands that moves the ones that do not fit into an overflow menu.
 * [CompoundButton](compound-button.md) - A button variant with primary text and a secondary descriptive line.
 * [ContextualMenu](contextual-menu.md) - A right-click context menu or button drop-down menu, with icons, check items, dividers, headers, links, and submenus.
+* [DataGrid<TItem>](data-grid.md) - A read-only data grid with WPF-style properties: sorting, single or extended selection, paging, virtualization, a remote items provider, column resizing, reordering and freezing, row details, and hierarchical rows.
+* [DataGridCheckBoxColumn<TItem>](data-grid-check-box-column.md) - A read-only DataGrid column that shows a bound bool as a check box.
+* [DataGridSelectColumn<TItem>](data-grid-select-column.md) - A DataGrid column of check boxes that select rows, with select-all in Extended mode.
+* [DataGridTemplateColumn<TItem>](data-grid-template-column.md) - A DataGrid column whose cells are any Razor content, as WPF's DataGridTemplateColumn.
+* [DataGridTextColumn<TItem, TValue>](data-grid-text-column.md) - A DataGrid column that shows the formatted text of a bound value, as WPF's DataGridTextColumn.
+* [DataPager](data-pager.md) - Page navigation and an optional page-size picker for a PaginationState shared with a DataGrid, as Silverlight's DataPager.
 * [DatePicker](date-picker.md) - A WPF-style date input: a text box with a drop-down Calendar, bindable SelectedDate, and EditForm validation.
 * [DefaultButton](default-button.md) - The standard primary or secondary action button wrapper.
 * [Dialog](dialog.md) - A modal window with a title, message, content, and action buttons, with focus trapping and Escape to close.

@@ -240,6 +240,232 @@ Kind: **enum**.
 - `TopStart`
 - `TopEnd`
 
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridCellClickEventArgs`1`
+
+Kind: **class**.
+
+- `Column: DataGridColumnBase<TItem>`
+- `Item: TItem`
+- `MouseEventArgs: MouseEventArgs`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridColumnBase`1`
+
+Kind: **class**.
+
+- `CanUserReorder: bool?`
+- `CanUserResize: bool?`
+- `CanUserSort: bool?`
+- `ColumnOptions: RenderFragment`
+- `CurrentDisplayIndex: int`
+- `CurrentSortDirection: ListSortDirection?`
+- `DisplayHeader: string`
+- `DisplayIndex: int?`
+- `Header: string`
+- `HeaderTemplate: RenderFragment<DataGridColumnBase<TItem>>`
+- `HorizontalContentAlignment: HorizontalAlignment`
+- `IsFiltered: bool`
+- `IsHierarchyColumn: bool`
+- `IsVisible: bool`
+- `MinWidth: string`
+- `PlaceholderTemplate: RenderFragment<PlaceholderContext>`
+- `ShowCellToolTip: bool`
+- `SortBy: DataGridSort<TItem>`
+- `SortDirection: ListSortDirection?`
+- `SortMemberPath: string`
+- `TextWrapping: TextWrapping?`
+- `Width: string`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridColumnEventArgs`1`
+
+Kind: **class**.
+
+- `Column: DataGridColumnBase<TItem>`
+- `DisplayIndex: int`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridGridLinesVisibility`
+
+Kind: **enum**.
+
+- `All`
+- `Horizontal`
+- `Vertical`
+- `None`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridHeadersVisibility`
+
+Kind: **enum**.
+
+- `Column`
+- `None`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridItemsProviderRequest`1`
+
+Kind: **struct**.
+
+- `CancellationToken: CancellationToken`
+- `Count: int?`
+- `SortColumns: IReadOnlyList<DataGridSortColumn<TItem>>`
+- `StartIndex: int`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridItemsProviderResult`
+
+Kind: **class**.
+
+No declared public properties, events, or enum members.
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridItemsProviderResult`1`
+
+Kind: **struct**.
+
+- `Items: ICollection<TItem>`
+- `TotalItemCount: int`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridItemsProvider`1`
+
+Kind: **class**.
+
+No declared public properties, events, or enum members.
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridRowClickEventArgs`1`
+
+Kind: **class**.
+
+- `Item: TItem`
+- `MouseEventArgs: MouseEventArgs`
+- `RowIndex: int`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridRowDetailsVisibilityMode`
+
+Kind: **enum**.
+
+- `Collapsed`
+- `Visible`
+- `VisibleWhenSelected`
+- `VisibleWhenToggled`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridSelectionChangedEventArgs`1`
+
+Kind: **class**.
+
+- `AddedItems: IReadOnlyList<TItem>`
+- `RemovedItems: IReadOnlyList<TItem>`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridSelectionMode`
+
+Kind: **enum**.
+
+- `None`
+- `Single`
+- `Extended`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridSortColumn`1`
+
+Kind: **class**.
+
+- `Column: DataGridColumnBase<TItem>`
+- `Direction: ListSortDirection`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridSort`1`
+
+Kind: **class**.
+
+No declared public properties, events, or enum members.
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridSortingEventArgs`1`
+
+Kind: **class**.
+
+- `Column: DataGridColumnBase<TItem>`
+- `Handled: bool`
+- `IsAddingLevel: bool`
+- `NewDirection: ListSortDirection?`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGridStrings`
+
+Kind: **class**.
+
+- `AddToSort: string`
+- `Ascending: string`
+- `ClearSort: string`
+- `ColumnOptionsFormat: string`
+- `Descending: string`
+- `EmptyText: string`
+- `ErrorText: string`
+- `Filter: string`
+- `LoadingText: string`
+- `MoveColumnLeft: string`
+- `MoveColumnRight: string`
+- `MoveColumnToEnd: string`
+- `MoveColumnToStart: string`
+- `NarrowColumn: string`
+- `No: string`
+- `RemoveSort: string`
+- `ResetColumnWidths: string`
+- `SelectAll: string`
+- `SelectRow: string`
+- `SortAscending: string`
+- `SortClearedAnnouncement: string`
+- `SortDescending: string`
+- `SortedAnnouncementFormat: string`
+- `ToggleChildRows: string`
+- `ToggleRowDetails: string`
+- `WidenColumn: string`
+- `Yes: string`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.HorizontalAlignment`
+
+Kind: **enum**.
+
+- `Left`
+- `Center`
+- `Right`
+- `Stretch`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.IDataGridAsyncQueryExecutor`
+
+Kind: **interface**.
+
+No declared public properties, events, or enum members.
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.SortDescription`
+
+Kind: **struct**.
+
+- `Direction: ListSortDirection`
+- `PropertyName: string`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataGrid.TextWrapping`
+
+Kind: **enum**.
+
+- `NoWrap`
+- `Wrap`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataPager.PagerDisplayMode`
+
+Kind: **enum**.
+
+- `FirstLastNumeric`
+- `FirstLastPreviousNext`
+- `FirstLastPreviousNextNumeric`
+- `Numeric`
+- `PreviousNext`
+- `PreviousNextNumeric`
+
+## `AppsByTAP.BlazorFluentUI.Components.DataPager.PaginationState`
+
+Kind: **class**.
+
+- `CanMoveToNextPage: bool`
+- `CanMoveToPreviousPage: bool`
+- `ItemCount: int?`
+- `ItemCountChanged: EventHandler`
+- `LastPageIndex: int?`
+- `PageCount: int?`
+- `PageIndex: int`
+- `PageIndexChanged: EventHandler`
+- `PageSize: int`
+
 ## `AppsByTAP.BlazorFluentUI.Components.DatePicker.CalendarDateRange`
 
 Kind: **class**.
