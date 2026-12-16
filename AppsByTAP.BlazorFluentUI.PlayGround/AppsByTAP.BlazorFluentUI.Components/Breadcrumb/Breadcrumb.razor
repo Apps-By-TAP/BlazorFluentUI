@@ -1,0 +1,90 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Breadcrumb
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.ContextualMenu
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@inherits BaseComponentViewModel
+
+<nav @ref="_root" id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="fui-breadcrumb @ClassName" style="@Style" aria-label="@AriaLabel">
+    <ol class="bc-list">
+        @for (var index = 0; index < Count; index++)
+        {
+            var itemIndex = index;
+
+            if (_collapsed.Count > 0 && itemIndex == _collapsedStart)
+            {
+                <li class="bc-entry">
+                    @if (itemIndex > 0)
+                    {
+                        <span class="bc-separator" aria-hidden="true"><Icon IconType="IconTypes.ChevronDown" /></span>
+                    }
+                    <button type="button" id="@_overflowId" class="bc-item bc-overflow" aria-label="@OverflowAriaLabel" title="@OverflowAriaLabel"
+                            aria-haspopup="menu" aria-expanded="@(_menuOpen ? "true" : "false")" @onclick="() => _menuOpen = true">
+                        <Icon IconType="IconTypes.More" />
+                    </button>
+                </li>
+            }
+
+            if (_collapsedSet.Contains(itemIndex))
+            {
+                continue;
+            }
+
+            var item = Items[itemIndex];
+            var isLast = itemIndex == Count - 1;
+            <li class="bc-entry">
+                @if (itemIndex > 0)
+                {
+                    <span class="bc-separator" aria-hidden="true"><Icon IconType="IconTypes.ChevronDown" /></span>
+                }
+                @RenderItem(item, isLast, false)
+            </li>
+        }
+    </ol>
+
+    <div class="ovf-measure" aria-hidden="true" inert>
+        @for (var index = 0; index < Count; index++)
+        {
+            <span class="bc-entry" data-ovf-item>
+                @if (index > 0)
+                {
+                    <span class="bc-separator"><Icon IconType="IconTypes.ChevronDown" /></span>
+                }
+                @RenderItem(Items[index], index == Count - 1, true)
+            </span>
+        }
+        <span class="bc-entry" data-ovf-button>
+            <span class="bc-separator"><Icon IconType="IconTypes.ChevronDown" /></span>
+            <span class="bc-item bc-overflow"><Icon IconType="IconTypes.More" /></span>
+        </span>
+    </div>
+
+    <ContextualMenu Items="_menuItems" TargetID="@_overflowId" @bind-IsOpen="_menuOpen" AriaLabel="@OverflowAriaLabel"
+                    OnItemClick="OnMenuItemClickAsync" />
+</nav>
+
+@code {
+    private RenderFragment RenderItem(BreadcrumbItem item, bool isLast, bool measure) => __builder =>
+    {
+        var current = isLast ? "page" : null;
+        var clickable = item.OnClick != null || OnItemClick.HasDelegate;
+
+        if (measure)
+        {
+            <span class="bc-item @(isLast ? "bc-current" : "")">@item.Text</span>
+        }
+        else if (!string.IsNullOrEmpty(item.Href))
+        {
+            <a class="bc-item @(isLast ? "bc-current" : "")" href="@item.Href" aria-current="@current" title="@item.Text"
+               @onclick="() => OnItemClickAsync(item)">@item.Text</a>
+        }
+        else if (clickable)
+        {
+            <button type="button" class="bc-item @(isLast ? "bc-current" : "")" aria-current="@current" title="@item.Text"
+                    @onclick="() => OnItemClickAsync(item)">@item.Text</button>
+        }
+        else
+        {
+            <span class="bc-item bc-text @(isLast ? "bc-current" : "")" aria-current="@current" title="@item.Text">@item.Text</span>
+        }
+    };
+}

@@ -1,0 +1,119 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.CommandBar
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.ContextualMenu
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@inherits BaseComponentViewModel
+
+<div @ref="_root" id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="command-bar @ClassName" style="@Style"
+     role="toolbar" aria-label="@AriaLabel">
+    <div class="cb-section cb-primary">
+        @foreach (var item in _visible)
+        {
+            @RenderItem(item, false, false)
+        }
+        @if (_overflow.Count > 0)
+        {
+            <button type="button" id="@_overflowId" class="cb-item cb-overflow" data-cb-focusable
+                    aria-label="@OverflowButtonAriaLabel" title="@OverflowButtonAriaLabel"
+                    aria-haspopup="menu" aria-expanded="@(IsMenuOpenFor(_overflowId) ? "true" : "false")"
+                    @onclick="() => OpenMenu(_overflowId, _overflow, false)"
+                    @onkeydown="args => OnMenuButtonKeyDown(args, _overflowId, _overflow, false)">
+                <Icon IconType="IconTypes.More" />
+            </button>
+        }
+    </div>
+    @if (FarItems is { Count: > 0 })
+    {
+        <div class="cb-section cb-far">
+            @foreach (var item in FarItems)
+            {
+                @RenderItem(item, true, false)
+            }
+        </div>
+    }
+
+    <div class="ovf-measure" aria-hidden="true" inert>
+        @if (Items != null)
+        {
+            foreach (var item in Items)
+            {
+                @RenderItem(item, false, true)
+            }
+        }
+        <span class="cb-item cb-overflow" data-ovf-button><Icon IconType="IconTypes.More" /></span>
+        @if (FarItems != null)
+        {
+            foreach (var item in FarItems)
+            {
+                @RenderItem(item, true, true)
+            }
+        }
+    </div>
+
+    <ContextualMenu Items="_menuItems" TargetID="@_menuTarget" @bind-IsOpen="_menuOpen"
+                    Placement="@(_menuAlignEnd ? ContextualMenuPlacement.BottomEnd : ContextualMenuPlacement.BottomStart)"
+                    OnItemClick="OnMenuItemClickAsync" />
+</div>
+
+@code {
+    private RenderFragment RenderItem(ContextualMenuItem item, bool far, bool measure) => __builder =>
+    {
+        var id = measure ? null : ItemId(item);
+        var showText = !item.IconOnly || item.Icon == IconTypes.None;
+        var dataItem = measure && !far ? "" : null;
+        var dataReserve = measure && far ? "" : null;
+
+        if (item.ItemType == ContextualMenuItemType.Divider)
+        {
+            <span class="cb-divider" role="@(measure ? null : "separator")" aria-orientation="@(measure ? null : "vertical")"
+                  data-ovf-item="@dataItem" data-ovf-reserve="@dataReserve"></span>
+        }
+        else if (item.ItemType == ContextualMenuItemType.Header)
+        {
+            <span class="cb-header" data-ovf-item="@dataItem" data-ovf-reserve="@dataReserve">@item.Text</span>
+        }
+        else if (measure)
+        {
+            <span class="cb-item" data-ovf-item="@dataItem" data-ovf-reserve="@dataReserve">
+                @RenderContent(item, showText)
+            </span>
+        }
+        else if (!string.IsNullOrEmpty(item.Href) && !item.Disabled && !item.HasSubMenu)
+        {
+            <a id="@id" class="cb-item" href="@item.Href" target="@item.Target" data-cb-focusable
+               aria-label="@(showText ? null : item.Text)" title="@(showText ? null : item.Text)"
+               @onclick="() => OnItemClickAsync(item, far)">
+                @RenderContent(item, showText)
+            </a>
+        }
+        else
+        {
+            <button type="button" id="@id" class="cb-item @(item.CanCheck && item.IsChecked ? "cb-item-checked" : "")" data-cb-focusable
+                    aria-label="@(showText ? null : item.Text)" title="@(showText ? null : item.Text)"
+                    aria-pressed="@(item.CanCheck ? (item.IsChecked ? "true" : "false") : null)"
+                    aria-haspopup="@(item.HasSubMenu ? "menu" : null)"
+                    aria-expanded="@(item.HasSubMenu ? (IsMenuOpenFor(id) ? "true" : "false") : null)"
+                    aria-disabled="@(item.Disabled ? "true" : null)"
+                    @onclick="() => OnItemClickAsync(item, far)"
+                    @onkeydown="args => OnMenuButtonKeyDown(args, id, item.HasSubMenu && !item.Disabled ? item.SubMenuItems : null, far)">
+                @RenderContent(item, showText)
+            </button>
+        }
+    };
+
+    private RenderFragment RenderContent(ContextualMenuItem item, bool showText) => __builder =>
+    {
+        if (item.Icon != IconTypes.None)
+        {
+            <span class="cb-icon" aria-hidden="true"><Icon IconType="item.Icon" /></span>
+        }
+        if (showText)
+        {
+            <span class="cb-text">@item.Text</span>
+        }
+        if (item.HasSubMenu)
+        {
+            <span class="cb-chevron" aria-hidden="true"><Icon IconType="IconTypes.ChevronDown" /></span>
+        }
+    };
+}

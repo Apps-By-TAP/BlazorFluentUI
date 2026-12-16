@@ -1,5 +1,6 @@
 @namespace AppsByTAP.BlazorFluentUI.Components.MessageBar
 @using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.Common
 @using AppsByTAP.BlazorFluentUI.Components.Icon
 @inherits BaseComponentViewModel
 
@@ -10,34 +11,7 @@
          style="@Style">
         <div class="message-bar-content">
             <span class="message-bar-icon" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="16" height="16" focusable="false">
-                    @switch (MessageBarType)
-                    {
-                        case MessageBarType.Error:
-                            <circle cx="8" cy="8" r="6.9" fill="none" stroke="currentColor" stroke-width="1.2" />
-                            <path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-                            break;
-                        case MessageBarType.Blocked:
-                            <circle cx="8" cy="8" r="6.9" fill="none" stroke="currentColor" stroke-width="1.2" />
-                            <path d="M3.2 12.8l9.6-9.6" stroke="currentColor" stroke-width="1.2" />
-                            break;
-                        case MessageBarType.Warning:
-                        case MessageBarType.SevereWarning:
-                            <path d="M8 1.6l6.6 12.3H1.4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
-                            <path d="M8 6v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-                            <circle cx="8" cy="11.9" r=".8" fill="currentColor" />
-                            break;
-                        case MessageBarType.Success:
-                            <circle cx="8" cy="8" r="6.9" fill="none" stroke="currentColor" stroke-width="1.2" />
-                            <path d="M5 8.2l2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-                            break;
-                        default:
-                            <circle cx="8" cy="8" r="6.9" fill="none" stroke="currentColor" stroke-width="1.2" />
-                            <path d="M8 7.2v4.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-                            <circle cx="8" cy="5" r=".8" fill="currentColor" />
-                            break;
-                    }
-                </svg>
+                @StatusIcons.Render(Glyph)
             </span>
             <div id="@_textId" class="message-bar-text" role="@Role" aria-live="@AriaLive">
                 @ChildContent

@@ -1,0 +1,204 @@
+@page "/components/toast"
+@using AppsByTAP.BlazorFluentUI.Components.Toast
+@using AppsByTAP.BlazorFluentUI.Components.Button
+@inject IToastService ToastService
+
+<PageTitle>Toast</PageTitle>
+
+<h1>Toast</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+    <p>Change the settings, then show a toast. Every setting here is a <code>ToastSettings</code> value for that one toast; the same names exist on <code>ToastHost</code> as defaults for all toasts.</p>
+
+    <div class="toast-demo-settings">
+        <label>Title <input type="text" @bind="_title" placeholder="(none)" /></label>
+        <label>Message <input type="text" @bind="_message" /></label>
+        <label>Position
+            <select @bind="_position">
+                @foreach (var position in Enum.GetValues<ToastPosition>())
+                {
+                    <option value="@position">@position</option>
+                }
+            </select>
+        </label>
+        <label>Timeout (seconds) <input type="number" min="1" max="60" @bind="_timeout" /></label>
+        <label>Extended timeout (seconds) <input type="number" min="0" max="60" @bind="_extendedTimeout" /></label>
+        <label><input type="checkbox" @bind="_disableTimeout" /> Disable timeout</label>
+        <label><input type="checkbox" @bind="_showProgressBar" /> Show progress bar</label>
+        <label><input type="checkbox" @bind="_pauseOnHover" /> Pause on hover or focus</label>
+        <label><input type="checkbox" @bind="_showCloseButton" /> Show close button</label>
+        <label><input type="checkbox" @bind="_showIcon" /> Show icon</label>
+        <label><input type="checkbox" @bind="_clickable" /> Close and react on click</label>
+    </div>
+
+    <div class="toast-demo-buttons">
+        <SubmitButton Text="Info" OnClick="() => Show(ToastLevel.Info)" />
+        <SubmitButton Text="Success" OnClick="() => Show(ToastLevel.Success)" />
+        <SubmitButton Text="Warning" OnClick="() => Show(ToastLevel.Warning)" />
+        <SubmitButton Text="Error" OnClick="() => Show(ToastLevel.Error)" />
+        <SubmitButton Text="Custom component" IsPrimary="true" OnClick="ShowCustom" />
+        <SubmitButton Text="Show 8 (queue)" OnClick="ShowMany" />
+    </div>
+
+    <div class="toast-demo-buttons">
+        <SubmitButton Text="Clear errors" OnClick="() => ToastService.ClearToasts(ToastLevel.Error)" />
+        <SubmitButton Text="Clear custom" OnClick="ToastService.ClearCustomToasts" />
+        <SubmitButton Text="Clear queue" OnClick="ToastService.ClearQueue" />
+        <SubmitButton Text="Clear all" OnClick="ToastService.ClearAll" />
+    </div>
+
+    <p>Last event: <strong>@(_lastEvent ?? "nothing yet")</strong></p>
+</section>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>Register the service and render one host in the main layout. The host's parameters are the defaults:</p>
+    <pre class="code-block"><code>@SetupCode</code></pre>
+    <p>Show toasts from any component or service, and override defaults per toast:</p>
+    <pre class="code-block"><code>@UsageCode</code></pre>
+</section>
+
+<section class="component-section">
+    <h2>ToastHost parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>Position</code></td><td>ToastPosition</td><td>TopRight</td><td>Where toasts stack</td></tr>
+            <tr><td><code>Timeout</code></td><td>int</td><td>5</td><td>Seconds before a toast closes</td></tr>
+            <tr><td><code>DisableTimeout</code></td><td>bool</td><td>false</td><td>Toasts stay until closed</td></tr>
+            <tr><td><code>MaxToastCount</code></td><td>int</td><td>5</td><td>More than this wait in a queue</td></tr>
+            <tr><td><code>RemoveToastsOnNavigation</code></td><td>bool</td><td>false</td><td>Clear on page change</td></tr>
+            <tr><td><code>ShowProgressBar</code></td><td>bool</td><td>false</td><td>Countdown bar</td></tr>
+            <tr><td><code>PauseProgressOnHover</code></td><td>bool</td><td>false</td><td>Pause while hovered or focused</td></tr>
+            <tr><td><code>ExtendedTimeout</code></td><td>int</td><td>0</td><td>Seconds left after hover ends; 0 resumes</td></tr>
+            <tr><td><code>ShowCloseButton</code> / <code>CloseButtonContent</code></td><td>bool / RenderFragment</td><td>true / X</td><td>Close button and its content</td></tr>
+            <tr><td><code>ShowIcon</code>, <code>InfoIcon</code>…<code>ErrorIcon</code></td><td>bool / RenderFragment</td><td>true</td><td>Level icons</td></tr>
+            <tr><td><code>InfoClass</code>…<code>ErrorClass</code>, <code>CustomClass</code></td><td>string</td><td>—</td><td>Extra CSS classes per level</td></tr>
+            <tr><td><code>NewestOnTop</code></td><td>bool</td><td>true</td><td>Stack order</td></tr>
+            <tr><td><code>Width</code></td><td>string</td><td>360px</td><td>Toast width</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<style>
+    .toast-demo-settings {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 8px 16px;
+        margin-bottom: 16px;
+    }
+
+    .toast-demo-settings label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .toast-demo-settings label:has(input[type=checkbox]) {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .toast-demo-settings input[type=text],
+    .toast-demo-settings input[type=number],
+    .toast-demo-settings select {
+        height: 32px;
+        padding: 0 8px;
+        border: 1px solid var(--semanticColors-InputBorder);
+        background-color: var(--semanticColors-InputBackground);
+        color: var(--semanticTextColors-InputText);
+    }
+
+    .toast-demo-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+</style>
+
+@code {
+    private string _title = "";
+    private string _message = "Your changes were saved.";
+    private ToastPosition _position = ToastPosition.TopRight;
+    private int _timeout = 5;
+    private int _extendedTimeout;
+    private bool _disableTimeout;
+    private bool _showProgressBar = true;
+    private bool _pauseOnHover = true;
+    private bool _showCloseButton = true;
+    private bool _showIcon = true;
+    private bool _clickable;
+    private string _lastEvent;
+    private int _count;
+
+    private void Apply(ToastSettings settings)
+    {
+        settings.Title = string.IsNullOrWhiteSpace(_title) ? null : _title;
+        settings.Position = _position;
+        settings.Timeout = _timeout;
+        settings.ExtendedTimeout = _extendedTimeout;
+        settings.DisableTimeout = _disableTimeout;
+        settings.ShowProgressBar = _showProgressBar;
+        settings.PauseProgressOnHover = _pauseOnHover;
+        settings.ShowCloseButton = _showCloseButton;
+        settings.ShowIcon = _showIcon;
+
+        if (_clickable)
+        {
+            settings.OnClick = () =>
+            {
+                _lastEvent = "Toast clicked";
+                StateHasChanged();
+                return Task.CompletedTask;
+            };
+        }
+    }
+
+    private void Show(ToastLevel level) => ToastService.ShowToast(level, _message, Apply);
+
+    private void ShowCustom() => ToastService.ShowToast<UndoToast>(
+        new ToastParameters()
+            .Add(nameof(UndoToast.FileName), "Report.docx")
+            .Add(nameof(UndoToast.OnUndo), EventCallback.Factory.Create<string>(this, name => _lastEvent = $"Restored {name}")),
+        settings =>
+        {
+            Apply(settings);
+            settings.Timeout = 10;
+        });
+
+    private void ShowMany()
+    {
+        for (var i = 0; i < 8; i++)
+        {
+            _count++;
+            var level = (ToastLevel)(i % 4);
+            ToastService.ShowToast(level, $"Toast {_count}", Apply);
+        }
+    }
+
+    private const string SetupCode = @"// Program.cs
+builder.Services.AddScoped<IToastService, ToastService>();
+
+@* MainLayout.razor *@
+<ToastHost Position=""ToastPosition.BottomRight""
+           Timeout=""5""
+           MaxToastCount=""5""
+           ShowProgressBar=""true""
+           PauseProgressOnHover=""true""
+           ExtendedTimeout=""2""
+           RemoveToastsOnNavigation=""true"" />";
+
+    private const string UsageCode = @"@inject IToastService ToastService
+
+ToastService.ShowSuccess(""Saved."");
+ToastService.ShowError(""Upload failed."", settings =>
+{
+    settings.Title = ""Error"";
+    settings.DisableTimeout = true;
+    settings.Position = ToastPosition.TopCenter;
+});
+
+ToastService.ShowToast<UndoToast>(new ToastParameters().Add(""FileName"", ""Report.docx""));";
+}

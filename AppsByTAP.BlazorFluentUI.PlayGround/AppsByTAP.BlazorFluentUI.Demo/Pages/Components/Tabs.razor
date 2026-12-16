@@ -15,13 +15,13 @@
             <h3>Basic Tabs</h3>
             <p>Simple tabbed content navigation.</p>
             <Tabs Width="100%" Height="200px">
-                <Tab Name="Tab 1">
+                <Tab Header="Tab 1">
                     <p>Content for Tab 1 goes here.</p>
                 </Tab>
-                <Tab Name="Tab 2">
+                <Tab Header="Tab 2">
                     <p>Content for Tab 2 goes here.</p>
                 </Tab>
-                <Tab Name="Tab 3">
+                <Tab Header="Tab 3">
                     <p>Content for Tab 3 goes here.</p>
                 </Tab>
             </Tabs>
@@ -31,13 +31,13 @@
             <h3>Styled Tabs</h3>
             <p>Tabs with different color accents.</p>
             <Tabs Width="100%" Height="200px">
-                <Tab Name="General" Color="Blue">
+                <Tab Header="General" Color="Blue">
                     <p>General settings and configuration options.</p>
                 </Tab>
-                <Tab Name="Security" Color="Orange">
+                <Tab Header="Security" Color="Orange">
                     <p>Security settings and privacy controls.</p>
                 </Tab>
-                <Tab Name="About" Color="Yellow">
+                <Tab Header="About" Color="Yellow">
                     <p>Application information and version details.</p>
                 </Tab>
             </Tabs>
@@ -88,46 +88,40 @@
         </div>
 
         <div class="demo-card">
-            <h3>Interactive Controls</h3>
-            <p>Control tabs programmatically.</p>
-            <Tabs Width="100%" Height="200px" ActivePage="@_activeTab">
-                <Tab Name="Home">
+            <h3>Start on another tab</h3>
+            <p>DefaultOpenTab is the zero-based index of the tab that opens first.</p>
+            <Tabs Width="100%" Height="200px" DefaultOpenTab="1">
+                <Tab Header="Home">
                     <p>Home content</p>
                 </Tab>
-                <Tab Name="Profile">
+                <Tab Header="Profile">
                     <p>Profile content</p>
                 </Tab>
-                <Tab Name="Settings">
+                <Tab Header="Settings">
                     <p>Settings content</p>
                 </Tab>
             </Tabs>
-            <div class="demo-controls">
-                <DefaultButton Text="Go to Home" OnClick="@(() => _activeTab = "Home")" />
-                <DefaultButton Text="Go to Profile" OnClick="@(() => _activeTab = "Profile")" />
-                <DefaultButton Text="Go to Settings" OnClick="@(() => _activeTab = "Settings")" />
-            </div>
-            <p class="demo-info">Active: @_activeTab</p>
         </div>
 
         <div class="demo-card">
             <h3>Settings Tabs</h3>
             <p>Real-world example with settings categories.</p>
             <Tabs Width="100%" Height="250px">
-                <Tab Name="Account" Color="Blue">
+                <Tab Header="Account" Color="Blue">
                     <div class="tab-content">
                         <h4>Account Settings</h4>
                         <p>Manage your account information, password, and security preferences.</p>
                         <DefaultButton Text="Edit Profile" IsPrimary="true" />
                     </div>
                 </Tab>
-                <Tab Name="Notifications" Color="Orange">
+                <Tab Header="Notifications" Color="Orange">
                     <div class="tab-content">
                         <h4>Notification Settings</h4>
                         <p>Configure how and when you receive notifications.</p>
                         <DefaultButton Text="Save Changes" IsPrimary="true" />
                     </div>
                 </Tab>
-                <Tab Name="Privacy" Color="Yellow">
+                <Tab Header="Privacy" Color="Yellow">
                     <div class="tab-content">
                         <h4>Privacy Settings</h4>
                         <p>Control your privacy preferences and data sharing options.</p>
@@ -193,10 +187,10 @@
                 <td>Enables scrolling in the tab content area</td>
             </tr>
             <tr>
-                <td><code>ActivePage</code></td>
-                <td>string</td>
-                <td>—</td>
-                <td>Name of the currently active tab</td>
+                <td><code>DefaultOpenTab</code></td>
+                <td>int</td>
+                <td>0</td>
+                <td>Zero-based index of the tab that opens first</td>
             </tr>
         </tbody>
     </table>
@@ -212,14 +206,9 @@
         </thead>
         <tbody>
             <tr>
-                <td><code>Name</code></td>
-                <td>string</td>
-                <td>Tab label (or use Header)</td>
-            </tr>
-            <tr>
                 <td><code>Header</code></td>
                 <td>string</td>
-                <td>Alternative to Name for tab label</td>
+                <td>Tab label</td>
             </tr>
             <tr>
                 <td><code>Color</code></td>
@@ -239,7 +228,7 @@
 <section class="component-section">
     <h2>Source Code</h2>
     <button class="btn-toggle-code" @onclick="() => _showCode = !_showCode">
-        @_showCode ? "Hide Code" : "Show Code"
+        @(_showCode ? "Hide Code" : "Show Code")
     </button>
     
     @if (_showCode)
@@ -250,19 +239,18 @@
 
 @code {
     private bool _showCode;
-    private string _activeTab = "Home";
 
     private string SourceCode => @"@using AppsByTAP.BlazorFluentUI.Components.Tabs
 
 @* Basic Tabs *@
 <Tabs Width=""600px"" Height=""400px"">
-    <Tab Name=""General"">
+    <Tab Header=""General"">
         <p>General settings content.</p>
     </Tab>
-    <Tab Name=""Security"">
+    <Tab Header=""Security"">
         <p>Security settings content.</p>
     </Tab>
-    <Tab Name=""About"">
+    <Tab Header=""About"">
         <p>Application information.</p>
     </Tab>
 </Tabs>";

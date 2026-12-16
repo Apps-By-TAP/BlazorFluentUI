@@ -4,6 +4,7 @@
 * [BlankDropDown](blank-drop-down.md) - A low-level dropdown shell with templated display and panel content.
 * [BottomNavigationBar](bottom-navigation-bar.md) - A visual container that fixes navigation items into a horizontal bottom bar.
 * [BranchComponent<T>](branch-component.md) - The recursive branch renderer used internally by TreeMenu<T>.
+* [Breadcrumb](breadcrumb.md) - A path of links to the current page that folds its middle steps into a menu when they do not fit.
 * [Calendar](calendar.md) - A WPF-style date grid with month, year, and decade views, date limits, and blackout dates.
 * [Callout](callout.md) - A positioned overlay anchored to a target element ID with optional light dismiss.
 * [CheckBox](check-box.md) - A WPF-style binary check control with configurable box placement.
@@ -12,6 +13,7 @@
 * [ChipSet<TItem>](chip-set.md) - A generic collection of editable/selectable chips with optional new-item creation.
 * [Choice<T>](choice.md) - A BlazorFluentUI component.
 * [ChoiceGroup<T>](choice-group.md) - A generic single-selection radio group using cascading coordination with Choice children.
+* [CommandBar](command-bar.md) - A toolbar of commands that moves the ones that do not fit into an overflow menu.
 * [CompoundButton](compound-button.md) - A button variant with primary text and a secondary descriptive line.
 * [ContextualMenu](contextual-menu.md) - A right-click context menu or button drop-down menu, with icons, check items, dividers, headers, links, and submenus.
 * [DatePicker](date-picker.md) - A WPF-style date input: a text box with a drop-down Calendar, bindable SelectedDate, and EditForm validation.
@@ -34,6 +36,8 @@
 * [Panel](panel.md) - A sheet that slides in from the right or left edge of the window, with a header, a scrolling body, and a pinned footer.
 * [Persona](persona.md) - A user identity display with initials or image, name, title, and configurable sizing.
 * [PostButton](post-button.md) - A native form-posting button that submits hidden name/value fields to a URL.
+* [ProgressBar](progress-bar.md) - A WPF-style progress bar with Value, Minimum, and Maximum, or an indeterminate animation.
+* [SearchBox](search-box.md) - A search text box with a clear button; Enter searches, Escape clears, and SearchDelay searches as you type.
 * [SpinButton](spin-button.md) - A whole-number or decimal input with buttons and mouse-wheel increment/decrement behavior.
 * [Spinner](spinner.md) - A loading indicator with size and label-position options.
 * [SplitButton<TItem>](split-button.md) - A generic primary action plus callout menu for choosing an item.
@@ -45,6 +49,7 @@
 * [TextField](text-field.md) - The standalone WPF-style text input with binding, masking, input types, and character limits.
 * [Theme](theme.md) - The application theme boundary that emits palette and semantic CSS custom properties.
 * [TinySpinner](tiny-spinner.md) - A compact spinner variant that shares the Spinner parameter contract but omits label markup.
+* [ToastHost](toast-host.md) - Shows the toast notifications raised through IToastService, with configurable position, timeouts, progress bar, queueing, and icons.
 * [Toggle](toggle.md) - A WPF-style binary toggle switch with bindable IsChecked state.
 * [Tooltip](tooltip.md) - A short description shown next to its child content on hover or keyboard focus.
 * [TreeMenu<T>](tree-menu.md) - A generic virtualized hierarchical menu with lazy child loading and selection.

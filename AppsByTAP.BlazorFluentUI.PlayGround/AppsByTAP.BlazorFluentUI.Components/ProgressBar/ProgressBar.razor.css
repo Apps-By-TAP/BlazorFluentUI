@@ -1,0 +1,54 @@
+.fui-progress-bar {
+    display: block;
+    font-size: 14px;
+}
+
+.fui-progress-label {
+    padding-bottom: 4px;
+    font-weight: 600;
+    overflow-wrap: break-word;
+}
+
+.fui-progress-track {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--semanticColors-BodyDivider);
+}
+
+.fui-progress-fill {
+    height: 100%;
+    background-color: var(--palette-ThemePrimary);
+    transition: width 150ms linear;
+}
+
+.fui-progress-indeterminate {
+    position: absolute;
+    top: 0;
+    width: 30%;
+    animation: fui-progress-slide 2s ease-in-out infinite;
+}
+
+.fui-progress-description {
+    padding-top: 4px;
+    font-size: 12px;
+    color: var(--semanticTextColors-BodySubtext);
+    overflow-wrap: break-word;
+}
+
+@keyframes fui-progress-slide {
+    from { left: -30%; }
+    to { left: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fui-progress-fill {
+        transition: none;
+    }
+
+    .fui-progress-indeterminate {
+        animation: none;
+        left: 0;
+        width: 100%;
+        opacity: 0.6;
+    }
+}

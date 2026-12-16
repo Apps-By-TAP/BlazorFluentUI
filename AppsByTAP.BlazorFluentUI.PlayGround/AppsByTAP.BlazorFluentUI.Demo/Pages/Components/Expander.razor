@@ -23,7 +23,7 @@
                     <p>Click the header to expand or collapse.</p>
                 </ChildContent>
             </Expander>
-            <p class="demo-info">State: @_isExpanded1 ? "Expanded" : "Collapsed"</p>
+            <p class="demo-info">State: @(_isExpanded1 ? "Expanded" : "Collapsed")</p>
         </div>
 
         <div class="demo-card">
@@ -105,7 +105,7 @@
                 <DefaultButton Text="Collapse" OnClick="@(() => _interactiveExpanded = false)" />
                 <DefaultButton Text="Toggle" OnClick="@(() => _interactiveExpanded = !_interactiveExpanded)" />
             </div>
-            <p class="demo-info">State: @_interactiveExpanded ? "Expanded" : "Collapsed"</p>
+            <p class="demo-info">State: @(_interactiveExpanded ? "Expanded" : "Collapsed")</p>
         </div>
     </div>
 </section>
@@ -176,7 +176,7 @@
 <section class="component-section">
     <h2>Source Code</h2>
     <button class="btn-toggle-code" @onclick="() => _showCode = !_showCode">
-        @_showCode ? "Hide Code" : "Show Code"
+        @(_showCode ? "Hide Code" : "Show Code")
     </button>
     
     @if (_showCode)

@@ -83,7 +83,7 @@
             <p class="demo-info">Selected: @_interactiveSelected</p>
             <div class="demo-controls">
                 <div>
-                    <Toggle Label="Multi-select" @bind-Value="@_isMultiSelect" />
+                    <Toggle Label="Multi-select" @bind-IsChecked="@_isMultiSelect" />
                 </div>
                 <div>
                     <Toggle Label="Disabled" IsChecked="@_isDisabled" IsCheckedChanged="@(value => _isDisabled = value)" />
@@ -246,7 +246,7 @@
 <section class="component-section">
     <h2>Source Code</h2>
     <button class="btn-toggle-code" @onclick="() => _showCode = !_showCode">
-        @_showCode ? "Hide Code" : "Show Code"
+        @(_showCode ? "Hide Code" : "Show Code")
     </button>
     
     @if (_showCode)

@@ -1,0 +1,60 @@
+@page "/components/checkboxgroup"
+@using AppsByTAP.BlazorFluentUI.Components.CheckboxGroup
+@using AppsByTAP.BlazorFluentUI.Components.Common
+
+<PageTitle>CheckboxGroup</PageTitle>
+
+<h1>CheckboxGroup Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Check boxes</h3>
+            <CheckboxGroup T="string" Label="Toppings" ItemsSource="_toppings" @bind-SelectedItems="_selectedToppings" />
+            <p class="demo-info">Selected: @(_selectedToppings.Count == 0 ? "none" : string.Join(", ", _selectedToppings))</p>
+        </div>
+        <div class="demo-card">
+            <h3>Toggle switches</h3>
+            <CheckboxGroup T="string" Label="Notifications" ItemsSource="_channels" @bind-SelectedItems="_selectedChannels" UseToggleSwitches="true" />
+            <p class="demo-info">On: @(_selectedChannels.Count == 0 ? "none" : string.Join(", ", _selectedChannels))</p>
+        </div>
+        <div class="demo-card">
+            <h3>Horizontal and wrapping</h3>
+            <CheckboxGroup T="string" Label="Days" ItemsSource="_days" @bind-SelectedItems="_selectedDays"
+                           GroupDirection="GroupDirection.Horizontal" WrapItems="true" />
+        </div>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>CheckboxGroup renders one CheckBox (or Toggle) per item in <code>ItemsSource</code> and binds the checked ones to <code>SelectedItems</code>.</p>
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>ItemsSource</code></td><td>List&lt;T&gt;</td><td>empty</td><td>Items to show</td></tr>
+            <tr><td><code>SelectedItems</code></td><td>List&lt;T&gt;</td><td>empty</td><td>Checked items (two-way binding)</td></tr>
+            <tr><td><code>Label</code></td><td>string</td><td>—</td><td>Group label</td></tr>
+            <tr><td><code>UseToggleSwitches</code></td><td>bool</td><td>false</td><td>Toggles instead of check boxes</td></tr>
+            <tr><td><code>GroupDirection</code></td><td>GroupDirection</td><td>Vertical</td><td>Vertical or Horizontal</td></tr>
+            <tr><td><code>WrapItems</code></td><td>bool</td><td>false</td><td>Wrap a horizontal group</td></tr>
+            <tr><td><code>Width</code> / <code>Height</code></td><td>string</td><td>auto / fit-content</td><td>CSS size</td></tr>
+        </tbody>
+    </table>
+</section>
+
+@code {
+    private readonly List<string> _toppings = new() { "Cheese", "Mushrooms", "Peppers", "Olives" };
+    private List<string> _selectedToppings = new() { "Cheese" };
+
+    private readonly List<string> _channels = new() { "Email", "Text message", "Push" };
+    private List<string> _selectedChannels = new() { "Email" };
+
+    private readonly List<string> _days = new() { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" };
+    private List<string> _selectedDays = new();
+}

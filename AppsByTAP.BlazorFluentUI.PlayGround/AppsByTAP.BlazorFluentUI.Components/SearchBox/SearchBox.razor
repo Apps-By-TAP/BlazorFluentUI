@@ -1,0 +1,21 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.SearchBox
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@inherits BaseComponentViewModel
+
+<div class="search-box @(Underlined ? "search-box-underlined" : "") @(Disabled ? "search-box-disabled" : "") @ClassName"
+     style="@(string.IsNullOrEmpty(Width) ? "" : $"width: {Width};") @Style" role="search">
+    @if (ShowIcon)
+    {
+        <span class="search-box-icon" aria-hidden="true"><Icon IconType="IconTypes.Search" /></span>
+    }
+    <input @ref="_input" id="@(string.IsNullOrEmpty(ID) ? null : ID)" type="text" class="search-box-input"
+           role="searchbox" autocomplete="off" placeholder="@PlaceHolder" aria-label="@AriaLabel" disabled="@Disabled"
+           value="@_value" @oninput="OnInputAsync" @onkeydown="OnKeyDownAsync" />
+    @if (!string.IsNullOrEmpty(_value) && !Disabled)
+    {
+        <button type="button" class="search-box-clear" aria-label="@ClearButtonAriaLabel" @onclick="ClearFromButtonAsync">
+            <Icon IconType="IconTypes.Cancel" />
+        </button>
+    }
+</div>

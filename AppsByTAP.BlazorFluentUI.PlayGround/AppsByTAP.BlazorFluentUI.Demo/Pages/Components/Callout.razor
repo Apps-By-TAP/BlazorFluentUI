@@ -14,9 +14,9 @@
         <div class="demo-card">
             <h3>Basic Callout</h3>
             <p>Simple callout for contextual information.</p>
-            <DefaultButton Text="Show Callout" OnClick="@(() => _showCallout = true)" />
+            <DefaultButton ID="callout-basic" Text="Show Callout" OnClick="@(() => _showCallout = true)" />
             
-            <Callout @bind-IsOpen="@_showCallout">
+            <Callout TargetID="callout-basic" @bind-IsOpen="@_showCallout">
                 <p>Additional information appears here when the callout is open.</p>
                 <p>This is useful for tooltips, help text, or contextual actions.</p>
             </Callout>
@@ -25,9 +25,9 @@
         <div class="demo-card">
             <h3>Callout with Actions</h3>
             <p>Callout containing action buttons.</p>
-            <DefaultButton Text="View Options" OnClick="@(() => _showCalloutWithActions = true)" />
+            <DefaultButton ID="callout-actions" Text="View Options" OnClick="@(() => _showCalloutWithActions = true)" />
             
-            <Callout @bind-IsOpen="@_showCalloutWithActions">
+            <Callout TargetID="callout-actions" @bind-IsOpen="@_showCalloutWithActions">
                 <h4>Quick Actions</h4>
                 <p>Choose an action to perform:</p>
                 <div class="modal-actions">
@@ -41,10 +41,10 @@
         <div class="demo-card">
             <h3>Interactive Controls</h3>
             <p>Control callout state programmatically.</p>
-            <DefaultButton Text="Open Callout" OnClick="@(() => _showInteractive = true)" />
+            <DefaultButton ID="callout-interactive" Text="Open Callout" OnClick="@(() => _showInteractive = true)" />
             <DefaultButton Text="Close Callout" OnClick="@(() => _showInteractive = false)" />
             
-            <Callout @bind-IsOpen="@_showInteractive">
+            <Callout TargetID="callout-interactive" @bind-IsOpen="@_showInteractive">
                 <h4>Interactive Callout</h4>
                 <p>This callout can be controlled programmatically using the IsOpen property.</p>
             </Callout>
@@ -53,9 +53,9 @@
         <div class="demo-card">
             <h3>Help Callout</h3>
             <p>Callout used for help or information.</p>
-            <DefaultButton Text="Need Help?" OnClick="@(() => _showHelpCallout = true)" />
+            <DefaultButton ID="callout-help" Text="Need Help?" OnClick="@(() => _showHelpCallout = true)" />
             
-            <Callout @bind-IsOpen="@_showHelpCallout">
+            <Callout TargetID="callout-help" @bind-IsOpen="@_showHelpCallout">
                 <h4>Help &amp; Support</h4>
                 <p>This callout can be used to display help text, tips, or important information to users.</p>
                 <ul>
@@ -122,7 +122,7 @@
 <section class="component-section">
     <h2>Source Code</h2>
     <button class="btn-toggle-code" @onclick="() => _showCode = !_showCode">
-        @_showCode ? "Hide Code" : "Show Code"
+        @(_showCode ? "Hide Code" : "Show Code")
     </button>
     
     @if (_showCode)
@@ -142,9 +142,9 @@
 @using AppsByTAP.BlazorFluentUI.Components.Button
 
 @* Basic Callout *@
-<DefaultButton Text=""Show Info"" OnClick=""@(() => showCallout = true)"" />
+<DefaultButton ID=""info-button"" Text=""Show Info"" OnClick=""@(() => showCallout = true)"" />
 
-<Callout @bind-IsOpen=""showCallout"">
+<Callout TargetID=""info-button"" @bind-IsOpen=""showCallout"">
     <p>Additional information here.</p>
 </Callout>";
 }

@@ -24,7 +24,7 @@
     color: var(--palette-NeutralSecondary);
 }
 
-.message-bar-icon svg {
+.message-bar-icon ::deep svg {
     display: block;
     margin-top: 2px;
 }

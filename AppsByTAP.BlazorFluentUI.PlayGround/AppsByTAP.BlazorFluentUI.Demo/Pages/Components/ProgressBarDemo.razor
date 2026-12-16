@@ -1,0 +1,71 @@
+@page "/components/progressbar"
+@using AppsByTAP.BlazorFluentUI.Components.ProgressBar
+@using AppsByTAP.BlazorFluentUI.Components.Button
+@implements IDisposable
+
+<PageTitle>ProgressBar</PageTitle>
+
+<h1>ProgressBar Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Determinate</h3>
+            <ProgressBar Label="Uploading files" Value="_uploaded" Maximum="10"
+                         Description="@($"{_uploaded} of 10 files")" AriaValueText="@($"{_uploaded} of 10 files")" />
+            <p><SubmitButton Text="@(_timer == null ? "Start" : "Running…")" OnClick="Start" Disabled="_timer != null" /></p>
+        </div>
+        <div class="demo-card">
+            <h3>Indeterminate</h3>
+            <ProgressBar Label="Connecting" IsIndeterminate="true" Description="This can take a minute." />
+        </div>
+        <div class="demo-card">
+            <h3>Thicker bar, no label</h3>
+            <ProgressBar Value="65" BarHeight="8" AriaLabel="Storage used" Description="65 GB of 100 GB used" />
+        </div>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>ProgressBar uses WPF names: <code>Value</code> between <code>Minimum</code> (0) and <code>Maximum</code> (100), or <code>IsIndeterminate</code> for work of unknown length. It is a <code>role="progressbar"</code> with the percentage as its value.</p>
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>Value</code> / <code>Minimum</code> / <code>Maximum</code></td><td>double</td><td>0 / 0 / 100</td><td>Progress and its range</td></tr>
+            <tr><td><code>IsIndeterminate</code></td><td>bool</td><td>false</td><td>Moving bar; Value ignored</td></tr>
+            <tr><td><code>Label</code> / <code>Description</code></td><td>string</td><td>—</td><td>Text above and below</td></tr>
+            <tr><td><code>BarHeight</code></td><td>int</td><td>2</td><td>Thickness in pixels</td></tr>
+            <tr><td><code>AriaLabel</code> / <code>AriaValueText</code></td><td>string</td><td>Progress / —</td><td>Screen reader name and value text</td></tr>
+        </tbody>
+    </table>
+</section>
+
+@code {
+    private int _uploaded;
+    private System.Threading.Timer _timer;
+
+    private void Start()
+    {
+        _uploaded = 0;
+        _timer = new System.Threading.Timer(_ => InvokeAsync(() =>
+        {
+            _uploaded++;
+
+            if (_uploaded >= 10)
+            {
+                _timer?.Dispose();
+                _timer = null;
+            }
+
+            StateHasChanged();
+        }), null, 400, 400);
+    }
+
+    public void Dispose() => _timer?.Dispose();
+}

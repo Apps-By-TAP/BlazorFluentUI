@@ -24,7 +24,7 @@
             <h3>Responsive Headings</h3>
             <p>FitText for responsive headings.</p>
             <div style="width: 400px;">
-                <FitText style="font-size: 2em; font-weight: bold;">
+                <FitText Style="font-size: 2em; font-weight: bold;">
                     Responsive Heading
                 </FitText>
                 <p>This heading scales to fit the container width.</p>
@@ -64,7 +64,7 @@
             <div style="display: flex; gap: 20px; flex-wrap: wrap;">
                 <div style="width: 250px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden;">
                     <div style="background: #f5f5f5; padding: 15px;">
-                        <FitText style="font-weight: bold;">Short Title</FitText>
+                        <FitText Style="font-weight: bold;">Short Title</FitText>
                     </div>
                     <div style="padding: 15px;">
                         <p>Card content...</p>
@@ -72,7 +72,7 @@
                 </div>
                 <div style="width: 350px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden;">
                     <div style="background: #f5f5f5; padding: 15px;">
-                        <FitText style="font-weight: bold;">This is a Much Longer Card Title</FitText>
+                        <FitText Style="font-weight: bold;">This is a Much Longer Card Title</FitText>
                     </div>
                     <div style="padding: 15px;">
                         <p>Card content...</p>
@@ -85,7 +85,7 @@
             <h3>Interactive Controls</h3>
             <p>Resize the container to see text scaling.</p>
             <div id="fittext-container" style="width: @_containerWidth; border: 1px solid #ddd; padding: 20px; transition: width 0.3s;">
-                <FitText style="font-size: 1.5em; font-weight: bold;">
+                <FitText Style="font-size: 1.5em; font-weight: bold;">
                     Resize me!
                 </FitText>
             </div>
@@ -143,7 +143,7 @@
 <section class="component-section">
     <h2>Source Code</h2>
     <button class="btn-toggle-code" @onclick="() => _showCode = !_showCode">
-        @_showCode ? "Hide Code" : "Show Code"
+        @(_showCode ? "Hide Code" : "Show Code")
     </button>
     
     @if (_showCode)
@@ -165,7 +165,7 @@
 
 @* FitText for headings *@
 <div style=""width: 400px;"">
-    <FitText style=""font-size: 2em; font-weight: bold;"">
+    <FitText Style=""font-size: 2em; font-weight: bold;"">
         Responsive Heading
     </FitText>
 </div>";

@@ -1,0 +1,57 @@
+@page "/components/searchbox"
+@using AppsByTAP.BlazorFluentUI.Components.SearchBox
+
+<PageTitle>SearchBox</PageTitle>
+
+<h1>SearchBox Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Search on Enter</h3>
+            <SearchBox @bind-Value="_query" OnSearch="q => _searched = q" OnClear="() => _searched = null" />
+            <p>Text: <strong>@_query</strong><br />Searched: <strong>@(_searched ?? "—")</strong></p>
+        </div>
+        <div class="demo-card">
+            <h3>Filter as you type</h3>
+            <SearchBox PlaceHolder="Filter fruit" SearchDelay="250" OnSearch="Filter" OnClear="() => Filter(string.Empty)" Underlined="true" />
+            <ul>
+                @foreach (var fruit in _filtered)
+                {
+                    <li>@fruit</li>
+                }
+            </ul>
+        </div>
+        <div class="demo-card">
+            <h3>Disabled, fixed width</h3>
+            <SearchBox Disabled="true" Width="220px" Value="Locked" />
+        </div>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>Value</code></td><td>string</td><td>""</td><td>Text (two-way binding, every keystroke)</td></tr>
+            <tr><td><code>OnSearch</code></td><td>EventCallback&lt;string&gt;</td><td>—</td><td>Enter, or after typing pauses</td></tr>
+            <tr><td><code>SearchDelay</code></td><td>int</td><td>0</td><td>Milliseconds before searching on its own</td></tr>
+            <tr><td><code>OnClear</code></td><td>EventCallback</td><td>—</td><td>Clear button or Escape</td></tr>
+            <tr><td><code>PlaceHolder</code></td><td>string</td><td>Search</td><td>Empty-box text</td></tr>
+            <tr><td><code>Underlined</code> / <code>ShowIcon</code> / <code>Disabled</code></td><td>bool</td><td>false / true / false</td><td>Look and state</td></tr>
+            <tr><td><code>Width</code></td><td>string</td><td>—</td><td>Empty fills the container</td></tr>
+        </tbody>
+    </table>
+</section>
+
+@code {
+    private static readonly string[] Fruit = { "Apple", "Apricot", "Banana", "Blueberry", "Cherry", "Grape", "Lemon", "Mango", "Orange", "Peach", "Pear", "Plum" };
+    private string _query = "";
+    private string _searched;
+    private IEnumerable<string> _filtered = Fruit;
+
+    private void Filter(string text) =>
+        _filtered = Fruit.Where(f => f.Contains(text ?? "", StringComparison.OrdinalIgnoreCase)).ToList();
+}

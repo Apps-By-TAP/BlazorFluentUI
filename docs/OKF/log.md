@@ -1,5 +1,12 @@
 # OKF Update Log
 
+## 2026-12-16 (second batch)
+
+* **Fixes**: `ChoiceGroup` no longer loops forever when `SelectedItem` is set before its choices render; `NavigationItem` ignores clicks without a `Url`; `Callout` no longer fails when `TargetID` is missing; TextField masking now loads IMask itself.
+* **Creation**: Added `CommandBar`, `Breadcrumb`, `ProgressBar`, `SearchBox`, and `ToastHost` (with `IToastService`), bringing component coverage to 54 compiled Razor components.
+* **Supporting types**: Added `BreadcrumbItem`, `IToastService`, `ToastService`, `ToastSettings`, `ToastParameters`, `ToastInstance`, `ToastLevel`, and `ToastPosition`, and `ContextualMenuItem.IconOnly`.
+* **Setup guidance**: Documented the optional `IToastService` registration and the `Overflow.js` module.
+
 ## 2026-12-16
 
 * **Update**: `ContextualMenu` now takes `ChildContent` and opens at the pointer on right-click (or Shift+F10 / Menu key).

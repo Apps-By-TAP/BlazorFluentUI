@@ -528,6 +528,86 @@ Namespace: `AppsByTAP.BlazorFluentUI.Components.MessageBar`
 
 ---
 
+## CommandBar
+
+Namespace: `AppsByTAP.BlazorFluentUI.Components.CommandBar` (items are `ContextualMenuItem` from `.ContextualMenu`)
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `Items` | `List<ContextualMenuItem>` | — | Commands at the start; overflow from the end |
+| `OverflowItems` | `List<ContextualMenuItem>` | — | Always in the "…" menu |
+| `FarItems` | `List<ContextualMenuItem>` | — | Commands at the end; never overflow |
+| `OnItemClick` | `EventCallback<ContextualMenuItem>` | — | After a command runs |
+| `AriaLabel` / `OverflowButtonAriaLabel` | `string` | `"Commands"` / `"More commands"` | Accessible names |
+
+Set `IconOnly = true` on an item for an icon button; `Text` is still required (it becomes the accessible name).
+
+---
+
+## Breadcrumb
+
+Namespace: `AppsByTAP.BlazorFluentUI.Components.Breadcrumb`
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `Items` | `List<BreadcrumbItem>` | — | Path, root first; last is the current page |
+| `MaxDisplayedItems` | `int` | `0` | Most steps; 0 shows as many as fit |
+| `OverflowIndex` | `int` | `0` | Steps kept before the "…" menu |
+| `OnItemClick` | `EventCallback<BreadcrumbItem>` | — | A step was chosen |
+
+`BreadcrumbItem` properties: `Key`, `Text`, `Href`, `OnClick`, `Data`.
+
+---
+
+## SearchBox
+
+Namespace: `AppsByTAP.BlazorFluentUI.Components.SearchBox`
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `Value` | `string` | `""` | Text (supports `@bind-Value`, every keystroke) |
+| `OnSearch` | `EventCallback<string>` | — | Enter, or after typing pauses |
+| `SearchDelay` | `int` | `0` | Milliseconds before searching on its own |
+| `OnClear` | `EventCallback` | — | Clear button or Escape |
+| `PlaceHolder` | `string` | `"Search"` | Empty-box text |
+| `Underlined` / `ShowIcon` / `Disabled` | `bool` | `false` / `true` / `false` | Look and state |
+
+---
+
+## ProgressBar
+
+Namespace: `AppsByTAP.BlazorFluentUI.Components.ProgressBar`
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `Value` / `Minimum` / `Maximum` | `double` | `0` / `0` / `100` | Progress and its range |
+| `IsIndeterminate` | `bool` | `false` | Moving bar; Value ignored |
+| `Label` / `Description` | `string` | — | Text above and below |
+| `BarHeight` | `int` | `2` | Pixels |
+| `AriaValueText` | `string` | — | Spoken instead of the percentage |
+
+---
+
+## Toast
+
+Namespace: `AppsByTAP.BlazorFluentUI.Components.Toast`. Register `builder.Services.AddScoped<IToastService, ToastService>()` and render one `<ToastHost />`.
+
+`ToastHost` parameters (defaults for every toast): `Position` (`TopRight`), `Timeout` (5 s), `DisableTimeout`, `MaxToastCount` (5, rest queue), `RemoveToastsOnNavigation`, `ShowProgressBar`, `PauseProgressOnHover`, `ExtendedTimeout` (s), `ShowCloseButton`, `CloseButtonContent`, `ShowIcon`, `InfoIcon`/`SuccessIcon`/`WarningIcon`/`ErrorIcon`, `InfoClass`/`SuccessClass`/`WarningClass`/`ErrorClass`/`CustomClass`, `NewestOnTop`, `Width`.
+
+`IToastService`: `ShowInfo`, `ShowSuccess`, `ShowWarning`, `ShowError`, `ShowToast(level, string or RenderFragment)`, `ShowToast<TComponent>(ToastParameters)`, `Close(id)`, `ClearAll`, `ClearToasts(level)`, `ClearCustomToasts`, `ClearQueue`. Each Show method takes an optional `Action<ToastSettings>`; `ToastSettings` has `Title`, `Timeout`, `DisableTimeout`, `ShowProgressBar`, `ShowCloseButton`, `PauseProgressOnHover`, `ExtendedTimeout`, `ShowIcon`, `Icon`, `AdditionalClasses`, `Position`, `OnClick`.
+
+```razor
+@inject IToastService ToastService
+
+ToastService.ShowSuccess("Saved.");
+ToastService.ShowError("Upload failed.", s => { s.Title = "Error"; s.DisableTimeout = true; });
+ToastService.ShowToast<UndoToast>(new ToastParameters().Add("FileName", "Report.docx"));
+```
+
+A custom toast component receives `[CascadingParameter] public ToastInstance Toast { get; set; }` and can call `Toast.Close()`.
+
+---
+
 ## Tabs
 
 **Namespace:** `AppsByTAP.BlazorFluentUI.Components.Tabs`

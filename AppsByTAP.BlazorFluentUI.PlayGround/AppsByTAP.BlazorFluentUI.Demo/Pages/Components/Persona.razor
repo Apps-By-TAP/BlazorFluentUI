@@ -67,7 +67,7 @@
                 <TextField Label="First Name" @bind-Value="@_firstName" />
                 <TextField Label="Last Name" @bind-Value="@_lastName" />
                 <TextField Label="Title" @bind-Value="@_title" />
-                <SpinButton Label="Size" Type="SpinButtonType.Whole" @bind-Value="@_size" />
+                <SpinButton Label="Size" Type="SpinButtonType.Whole" @bind-WholeValue="@_size" />
             </div>
         </div>
     </div>
@@ -151,7 +151,7 @@
 <section class="component-section">
     <h2>Source Code</h2>
     <button class="btn-toggle-code" @onclick="() => _showCode = !_showCode">
-        @_showCode ? "Hide Code" : "Show Code"
+        @(_showCode ? "Hide Code" : "Show Code")
     </button>
     
     @if (_showCode)

@@ -22,13 +22,23 @@ namespace AppsByTAP.BlazorFluentUI.Components.ChoiceGroup
             get => _selectedItem;
             set
             {
-                if (SelectedChoice is not null&& _selectedItem.Equals(value)) { return; }
-
+                // Only a real change is reported. Reporting the same value again made the parent re-render,
+                // pass the value back, and loop forever while no matching Choice had registered yet.
+                var changed = !EqualityComparer<T>.Default.Equals(_selectedItem, value);
                 _selectedItem = value;
-                SelectedItemChanged.InvokeAsync(value);
 
-                SelectedChoice = _choises.FirstOrDefault(x => x.Value.Equals(value));
-                SelectionChanged_ChildUpdate?.Invoke();
+                var choice = _choises.FirstOrDefault(x => EqualityComparer<T>.Default.Equals(x.Value, value));
+
+                if (!ReferenceEquals(choice, SelectedChoice))
+                {
+                    SelectedChoice = choice;
+                    SelectionChanged_ChildUpdate?.Invoke();
+                }
+
+                if (changed)
+                {
+                    SelectedItemChanged.InvokeAsync(value);
+                }
             }
         }
         [Parameter]
@@ -60,7 +70,7 @@ namespace AppsByTAP.BlazorFluentUI.Components.ChoiceGroup
             {
                 if (SelectedItem is not null)
                 {
-                    ChildSelected(_choises.FirstOrDefault(x => x.Value.Equals(SelectedItem)));
+                    ChildSelected(_choises.FirstOrDefault(x => EqualityComparer<T>.Default.Equals(x.Value, SelectedItem)));
                 }
             }
         }
@@ -70,6 +80,12 @@ namespace AppsByTAP.BlazorFluentUI.Components.ChoiceGroup
             if(!_choises.Contains(child))
             {
                 _choises.Add(child);
+
+                // A Choice that registers after SelectedItem was set still has to show as selected.
+                if (SelectedChoice is null && _selectedItem is not null && EqualityComparer<T>.Default.Equals(child.Value, _selectedItem))
+                {
+                    SelectedChoice = child;
+                }
             }
         }
 

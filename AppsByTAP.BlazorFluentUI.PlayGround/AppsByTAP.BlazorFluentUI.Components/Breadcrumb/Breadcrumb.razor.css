@@ -1,0 +1,93 @@
+.fui-breadcrumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    font-size: 18px;
+}
+
+.bc-list {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bc-entry {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.bc-list > .bc-entry:last-child {
+    flex-shrink: 1;
+}
+
+.bc-separator {
+    display: inline-flex;
+    padding: 0 4px;
+    color: var(--semanticTextColors-BodySubtext);
+    font-size: 10px;
+    transform: rotate(-90deg);
+}
+
+.bc-item {
+    display: inline-block;
+    max-width: 240px;
+    padding: 0 8px;
+    border: none;
+    background: transparent;
+    color: var(--semanticTextColors-BodySubtext);
+    font: inherit;
+    line-height: 36px;
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+a.bc-item,
+button.bc-item {
+    cursor: pointer;
+}
+
+a.bc-item:hover,
+button.bc-item:hover {
+    background-color: var(--semanticColors-ButtonBackgroundHovered);
+    color: var(--semanticTextColors-ButtonTextHovered);
+}
+
+a.bc-item:focus-visible,
+button.bc-item:focus-visible {
+    outline: 1px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}
+
+.bc-current {
+    color: var(--semanticTextColors-BodyText);
+    font-weight: 600;
+}
+
+.bc-list > .bc-entry:last-child .bc-item {
+    max-width: none;
+}
+
+.bc-overflow {
+    padding: 0 8px;
+    font-size: 14px;
+}
+
+.ovf-measure {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: nowrap;
+}

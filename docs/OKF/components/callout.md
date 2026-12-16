@@ -135,7 +135,7 @@ No exception is thrown explicitly in the component source. Consumer callbacks, i
 
 ## Gotchas and current limitations
 
-- TargetID must identify an existing DOM element for JS positioning.
+- TargetID should identify an existing DOM element for JS positioning; when it is missing the callout keeps its default position instead of failing.
 - IsOpen invokes OnOpen/OnClose from its setter; parameter setters with side effects produce Blazor analyzer warnings.
 - No focus trap or Escape-key behavior is implemented by the component.
 

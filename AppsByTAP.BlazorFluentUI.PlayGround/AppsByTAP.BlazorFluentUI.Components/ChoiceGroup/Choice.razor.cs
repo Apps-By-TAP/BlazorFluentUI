@@ -23,6 +23,7 @@ namespace AppsByTAP.BlazorFluentUI.Components.ChoiceGroup
             base.OnInitialized();
 
             Parent.Register(this);
+            IsSelected = Parent.SelectedChoice == this;
 
             Parent.SelectionChanged_ChildUpdate += Parent_SelectionChanged_ChildUpdate;
         }

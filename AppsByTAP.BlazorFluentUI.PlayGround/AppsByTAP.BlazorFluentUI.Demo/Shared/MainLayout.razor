@@ -6,6 +6,7 @@
 @using AppsByTAP.BlazorFluentUI.Components.Theme.Themes
 @using Microsoft.AspNetCore.Components
 @using AppsByTAP.BlazorFluentUI.Components.Dialog
+@using AppsByTAP.BlazorFluentUI.Components.Toast
 
 
 @inject IThemeProvider ThemeProvider
@@ -33,6 +34,7 @@
 </div>
 
 <DialogHost />
+<ToastHost Position="ToastPosition.TopRight" ShowProgressBar="true" PauseProgressOnHover="true" MaxToastCount="5" />
 
 @code {
     private bool _isDark;
