@@ -4,6 +4,7 @@
 * [BlankDropDown](blank-drop-down.md) - A low-level dropdown shell with templated display and panel content.
 * [BottomNavigationBar](bottom-navigation-bar.md) - A visual container that fixes navigation items into a horizontal bottom bar.
 * [BranchComponent<T>](branch-component.md) - The recursive branch renderer used internally by TreeMenu<T>.
+* [Calendar](calendar.md) - A WPF-style date grid with month, year, and decade views, date limits, and blackout dates.
 * [Callout](callout.md) - A positioned overlay anchored to a target element ID with optional light dismiss.
 * [CheckBox](check-box.md) - A WPF-style binary check control with configurable box placement.
 * [CheckboxGroup<T>](checkbox-group.md) - A generic data-driven group that renders each item as a CheckBox or Toggle.
@@ -12,7 +13,11 @@
 * [Choice<T>](choice.md) - A BlazorFluentUI component.
 * [ChoiceGroup<T>](choice-group.md) - A generic single-selection radio group using cascading coordination with Choice children.
 * [CompoundButton](compound-button.md) - A button variant with primary text and a secondary descriptive line.
+* [ContextualMenu](contextual-menu.md) - A right-click context menu or button drop-down menu, with icons, check items, dividers, headers, links, and submenus.
+* [DatePicker](date-picker.md) - A WPF-style date input: a text box with a drop-down Calendar, bindable SelectedDate, and EditForm validation.
 * [DefaultButton](default-button.md) - The standard primary or secondary action button wrapper.
+* [Dialog](dialog.md) - A modal window with a title, message, content, and action buttons, with focus trapping and Escape to close.
+* [DialogHost](dialog-host.md) - Renders the confirm and alert dialogs requested through IDialogService; place one in the main layout.
 * [DropDown<TItem>](drop-down.md) - A generic single- or multi-select dropdown with optional item templates and grouped DropDownItem data.
 * [Expander](expander.md) - A collapsible header/body container with bindable open state.
 * [FitText](fit-text.md) - A JavaScript-assisted text container that scales content to fit configured bounds.
@@ -22,9 +27,11 @@
 * [IconButton](icon-button.md) - A compact icon-only clickable control.
 * [Label](label.md) - A styled label element with hidden and disabled states.
 * [LightDismiss](light-dismiss.md) - A fixed backdrop layer that closes its owning overlay when clicked.
+* [MessageBar](message-bar.md) - A banner for information, success, warning, and error messages, with optional actions and a dismiss button.
 * [Modal](modal.md) - A JavaScript-assisted modal with header/content fragments and optional light dismissal.
 * [NavButton](nav-button.md) - A BaseButton wrapped in an anchor when Href is provided.
 * [NavigationItem](navigation-item.md) - A clickable bottom-navigation entry that renders an icon or image and navigates to a URL.
+* [Panel](panel.md) - A sheet that slides in from the right or left edge of the window, with a header, a scrolling body, and a pinned footer.
 * [Persona](persona.md) - A user identity display with initials or image, name, title, and configurable sizing.
 * [PostButton](post-button.md) - A native form-posting button that submits hidden name/value fields to a URL.
 * [SpinButton](spin-button.md) - A whole-number or decimal input with buttons and mouse-wheel increment/decrement behavior.
@@ -39,5 +46,6 @@
 * [Theme](theme.md) - The application theme boundary that emits palette and semantic CSS custom properties.
 * [TinySpinner](tiny-spinner.md) - A compact spinner variant that shares the Spinner parameter contract but omits label markup.
 * [Toggle](toggle.md) - A WPF-style binary toggle switch with bindable IsChecked state.
+* [Tooltip](tooltip.md) - A short description shown next to its child content on hover or keyboard focus.
 * [TreeMenu<T>](tree-menu.md) - A generic virtualized hierarchical menu with lazy child loading and selection.
 * [ValidationInput](validation-input.md) - A minimal InputBase<string> input that participates in EditForm validation.

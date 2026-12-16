@@ -1,0 +1,43 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Dialog
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@inherits BaseComponentViewModel
+
+@if (_isOpen)
+{
+    <div class="dialog-overlay" style="z-index: @_layer;" @onclick="OnOverlayClickAsync"></div>
+    <div class="dialog-positioner" style="z-index: @(_layer + 1);">
+        <div @ref="_surface" id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="dialog-surface @ClassName"
+             style="min-width: @MinWidth; max-width: @MaxWidth; @Style"
+             role="@(IsAlert ? "alertdialog" : "dialog")" aria-modal="true"
+             aria-labelledby="@(HasTitle ? _titleId : null)" aria-label="@(HasTitle ? null : AriaLabel)"
+             aria-describedby="@(string.IsNullOrEmpty(SubText) ? null : _subTextId)"
+             tabindex="-1" @onkeydown="OnKeyDownAsync" @onkeydown:stopPropagation="true">
+            @if (HasTitle || ShowCloseButton)
+            {
+                <div class="dialog-header">
+                    <h2 id="@_titleId" class="dialog-title">@Title</h2>
+                    @if (ShowCloseButton)
+                    {
+                        <button type="button" class="dialog-close" aria-label="@CloseButtonAriaLabel" @onclick="DismissAsync">
+                            <Icon IconType="IconTypes.Cancel" />
+                        </button>
+                    }
+                </div>
+            }
+            <div class="dialog-inner">
+                @if (!string.IsNullOrEmpty(SubText))
+                {
+                    <p id="@_subTextId" class="dialog-subtext">@SubText</p>
+                }
+                @ChildContent
+            </div>
+            @if (Footer is not null)
+            {
+                <div class="dialog-footer">
+                    @Footer
+                </div>
+            }
+        </div>
+    </div>
+}

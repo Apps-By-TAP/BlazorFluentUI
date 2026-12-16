@@ -1,0 +1,44 @@
+.dialog-host-button {
+    min-width: 80px;
+    height: 32px;
+    padding: 0 16px;
+    border: 1px solid var(--semanticColors-ButtonBorder);
+    border-radius: 2px;
+    background-color: var(--semanticColors-ButtonBackground);
+    color: var(--semanticTextColors-ButtonText);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dialog-host-button:hover {
+    background-color: var(--semanticColors-ButtonBackgroundHovered);
+    color: var(--semanticTextColors-ButtonTextHovered);
+}
+
+.dialog-host-button:active {
+    background-color: var(--semanticColors-ButtonBackgroundPressed);
+    color: var(--semanticTextColors-ButtonTextPressed);
+}
+
+.dialog-host-button:focus-visible {
+    outline: 1px solid var(--semanticColors-FocusBorder);
+    outline-offset: 1px;
+}
+
+.dialog-host-primary {
+    border-color: var(--semanticColors-PrimaryButtonBorder);
+    background-color: var(--semanticColors-PrimaryButtonBackground);
+    color: var(--semanticTextColors-PrimaryButtonText);
+}
+
+.dialog-host-primary:hover {
+    background-color: var(--semanticColors-PrimaryButtonBackgroundHovered);
+    color: var(--semanticTextColors-PrimaryButtonTextHovered);
+}
+
+.dialog-host-primary:active {
+    background-color: var(--semanticColors-PrimaryButtonBackgroundPressed);
+    color: var(--semanticTextColors-PrimaryButtonTextPressed);
+}

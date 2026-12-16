@@ -1,0 +1,251 @@
+@page "/components/datepicker"
+@using System.ComponentModel.DataAnnotations
+@using System.Globalization
+@using AppsByTAP.BlazorFluentUI.Components.DatePicker
+
+<PageTitle>DatePicker</PageTitle>
+
+<h1>DatePicker Component</h1>
+
+<!-- 1. Live Demo -->
+<section class="component-section">
+    <h2>Live Demo</h2>
+
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Basic</h3>
+            <p>Type a date or pick one from the calendar.</p>
+            <DatePicker Label="Start date" @bind-SelectedDate="_basicDate" />
+            <p class="demo-info">Selected: @Describe(_basicDate)</p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Short Format</h3>
+            <p>Show the date with the culture's short pattern.</p>
+            <DatePicker Label="Invoice date"
+                        SelectedDateFormat="DatePickerFormat.Short"
+                        @bind-SelectedDate="_shortDate" />
+            <p class="demo-info">Selected: @Describe(_shortDate)</p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Date Range</h3>
+            <p>Only the next 30 days can be chosen.</p>
+            <DatePicker Label="Delivery date"
+                        DisplayDateStart="DateTime.Today"
+                        DisplayDateEnd="DateTime.Today.AddDays(30)"
+                        @bind-SelectedDate="_rangeDate" />
+            <p class="demo-info">Selected: @Describe(_rangeDate)</p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Blackout Dates</h3>
+            <p>Crossed-out days are booked and the past is closed.</p>
+            <DatePicker Label="Appointment"
+                        DisplayDateStart="DateTime.Today"
+                        BlackoutDates="_blackoutDates"
+                        @bind-SelectedDate="_blackoutDate" />
+            <p class="demo-info">Selected: @Describe(_blackoutDate)</p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Culture</h3>
+            <p>German names and patterns, with the week starting on Monday.</p>
+            <DatePicker Label="Datum"
+                        PlaceHolder="Datum wählen"
+                        Culture="_german"
+                        @bind-SelectedDate="_germanDate" />
+            <p class="demo-info">Selected: @Describe(_germanDate)</p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Rejected Input</h3>
+            <p>Type something that is not a date, or a date in the past.</p>
+            <DatePicker Label="Future date"
+                        DisplayDateStart="DateTime.Today"
+                        DateValidationError="OnDateValidationError"
+                        @bind-SelectedDate="_checkedDate" />
+            <p class="demo-info">@_errorMessage</p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Open From Code</h3>
+            <p>Bind IsDropDownOpen and watch the open and close events.</p>
+            <DatePicker Label="Reminder"
+                        @bind-IsDropDownOpen="_isOpen"
+                        CalendarOpened="() => _openedCount++"
+                        CalendarClosed="() => _closedCount++"
+                        @bind-SelectedDate="_reminderDate" />
+            <div class="demo-controls">
+                <button type="button" class="btn btn-primary" @onclick="() => _isOpen = true">Open calendar</button>
+            </div>
+            <p class="demo-info">Opened @_openedCount time(s), closed @_closedCount time(s)</p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Disabled</h3>
+            <p>DatePicker in disabled state.</p>
+            <DatePicker Label="Disabled" Disabled="true" SelectedDate="DateTime.Today" />
+        </div>
+
+        <div class="demo-card">
+            <h3>Form Validation</h3>
+            <p>Works with EditForm and data annotations.</p>
+            <EditForm Model="_booking" OnValidSubmit="OnValidSubmit" OnInvalidSubmit="OnInvalidSubmit">
+                <DataAnnotationsValidator />
+                <DatePicker Label="Check-in" @bind-SelectedDate="_booking.CheckIn" />
+                <ValidationMessage For="() => _booking.CheckIn" />
+                <div class="demo-controls">
+                    <button type="submit" class="btn btn-primary">Book</button>
+                </div>
+            </EditForm>
+            <p class="demo-info">@_submitMessage</p>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Overview -->
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>DatePicker is a text box with a drop-down <a href="/components/calendar">Calendar</a>, modelled on the WPF control of the same name. The user can type a date or choose one, and <code>SelectedDate</code> is a <code>DateTime?</code> that is empty until they do.</p>
+    <p>Typed text is read when the user presses Enter or leaves the box. Text that is not a date, or that names a blocked day, is refused: the box goes back to the previous value and <code>DateValidationError</code> is raised.</p>
+    <p>Keyboard: <kbd>Alt</kbd>+<kbd>Down</kbd> or <kbd>F4</kbd> opens the calendar and <kbd>Esc</kbd> closes it. See the <a href="/components/calendar">Calendar</a> page for the keys inside it.</p>
+</section>
+
+<!-- 3. Use Cases -->
+<section class="component-section">
+    <h2>Use Cases</h2>
+
+    <h3>Forms</h3>
+    <ul>
+        <li>Birth dates, start and end dates, due dates</li>
+        <li>Required date fields validated by an EditForm</li>
+    </ul>
+
+    <h3>Scheduling</h3>
+    <ul>
+        <li>Booking inside an allowed window</li>
+        <li>Blocking holidays or days that are already taken</li>
+    </ul>
+</section>
+
+<!-- 4. Parameters Table -->
+<section class="component-section">
+    <h2>Parameters</h2>
+
+    <table class="parameters-table">
+        <thead>
+            <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><code>SelectedDate</code></td><td>DateTime?</td><td>null</td><td>The chosen date (two-way binding)</td></tr>
+            <tr><td><code>DisplayDate</code></td><td>DateTime?</td><td>null</td><td>Month the calendar opens on when nothing is selected (two-way binding)</td></tr>
+            <tr><td><code>DisplayDateStart</code></td><td>DateTime?</td><td>null</td><td>First date that can be chosen</td></tr>
+            <tr><td><code>DisplayDateEnd</code></td><td>DateTime?</td><td>null</td><td>Last date that can be chosen</td></tr>
+            <tr><td><code>BlackoutDates</code></td><td>IEnumerable&lt;CalendarDateRange&gt;</td><td>null</td><td>Days and ranges that cannot be chosen</td></tr>
+            <tr><td><code>FirstDayOfWeek</code></td><td>DayOfWeek?</td><td>null</td><td>First column of the calendar; null follows the culture</td></tr>
+            <tr><td><code>IsTodayHighlighted</code></td><td>bool</td><td>true</td><td>Marks today in the calendar</td></tr>
+            <tr><td><code>Culture</code></td><td>CultureInfo</td><td>null</td><td>Names and date patterns; null uses the current culture</td></tr>
+            <tr><td><code>SelectedDateFormat</code></td><td>DatePickerFormat</td><td>Long</td><td>Long or short date pattern</td></tr>
+            <tr><td><code>IsDropDownOpen</code></td><td>bool</td><td>false</td><td>Whether the calendar is showing (two-way binding)</td></tr>
+            <tr><td><code>Label</code></td><td>string</td><td>null</td><td>Label text above the box</td></tr>
+            <tr><td><code>PlaceHolder</code></td><td>string</td><td>Select a date</td><td>Text shown while the box is empty</td></tr>
+            <tr><td><code>Width</code></td><td>string</td><td>300px</td><td>CSS width</td></tr>
+            <tr><td><code>Disabled</code></td><td>bool</td><td>false</td><td>Disables the control</td></tr>
+            <tr><td><code>CalendarOpened</code></td><td>EventCallback</td><td>—</td><td>Raised after the calendar opens</td></tr>
+            <tr><td><code>CalendarClosed</code></td><td>EventCallback</td><td>—</td><td>Raised after the calendar closes</td></tr>
+            <tr><td><code>DateValidationError</code></td><td>EventCallback&lt;DatePickerDateValidationErrorEventArgs&gt;</td><td>—</td><td>Raised when typed text is refused</td></tr>
+            <tr><td><code>Style</code>, <code>ClassName</code>, <code>ID</code></td><td>string</td><td>""</td><td>Added to the outer element</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- 5. Source Code -->
+<section class="component-section">
+    <h2>Source Code</h2>
+    <button class="btn-toggle-code" @onclick="() => _showCode = !_showCode">
+        @(_showCode ? "Hide Code" : "Show Code")
+    </button>
+
+    @if (_showCode)
+    {
+        <pre class="code-block"><code>@SourceCode</code></pre>
+    }
+</section>
+
+@code {
+    private bool _showCode;
+    private DateTime? _basicDate;
+    private DateTime? _shortDate = DateTime.Today;
+    private DateTime? _rangeDate;
+    private DateTime? _blackoutDate;
+    private DateTime? _germanDate = DateTime.Today;
+    private DateTime? _checkedDate;
+    private DateTime? _reminderDate;
+    private bool _isOpen;
+    private int _openedCount;
+    private int _closedCount;
+    private string _errorMessage = "No input has been refused yet.";
+    private string _submitMessage = "Not submitted yet.";
+
+    private readonly CultureInfo _german = CultureInfo.GetCultureInfo("de-DE");
+    private readonly BookingModel _booking = new();
+
+    private readonly List<CalendarDateRange> _blackoutDates = new()
+    {
+        new CalendarDateRange(DateTime.Today.AddDays(2), DateTime.Today.AddDays(4)),
+        new CalendarDateRange(DateTime.Today.AddDays(9))
+    };
+
+    private static string Describe(DateTime? date) => date?.ToString("yyyy-MM-dd") ?? "(none)";
+
+    private void OnDateValidationError(DatePickerDateValidationErrorEventArgs args) =>
+        _errorMessage = $"Refused \"{args.Text}\": {args.Reason}";
+
+    private void OnValidSubmit() => _submitMessage = $"Booked for {Describe(_booking.CheckIn)}.";
+
+    private void OnInvalidSubmit() => _submitMessage = "Fix the errors above first.";
+
+    private class BookingModel
+    {
+        [Required(ErrorMessage = "Choose a check-in date.")]
+        public DateTime? CheckIn { get; set; }
+    }
+
+    private string SourceCode => @"@using AppsByTAP.BlazorFluentUI.Components.DatePicker
+
+<DatePicker Label=""Start date"" @bind-SelectedDate=""startDate"" />
+
+<DatePicker Label=""Invoice date""
+            SelectedDateFormat=""DatePickerFormat.Short""
+            @bind-SelectedDate=""invoiceDate"" />
+
+<DatePicker Label=""Appointment""
+            DisplayDateStart=""DateTime.Today""
+            DisplayDateEnd=""DateTime.Today.AddDays(30)""
+            BlackoutDates=""blackoutDates""
+            DateValidationError=""OnDateValidationError""
+            @bind-SelectedDate=""appointment"" />
+
+@code {
+    private DateTime? startDate;
+    private DateTime? invoiceDate;
+    private DateTime? appointment;
+
+    private readonly List<CalendarDateRange> blackoutDates = new()
+    {
+        new CalendarDateRange(DateTime.Today.AddDays(2), DateTime.Today.AddDays(4)),
+        new CalendarDateRange(DateTime.Today.AddDays(9))
+    };
+
+    private void OnDateValidationError(DatePickerDateValidationErrorEventArgs args)
+    {
+        Console.WriteLine($""{args.Text}: {args.Reason}"");
+    }
+}";
+}

@@ -1,0 +1,55 @@
+@page "/datepickers"
+@using System.ComponentModel.DataAnnotations
+@using AppsByTAP.BlazorFluentUI.Components.DatePicker
+@using AppsByTAP.BlazorFluentUI.Components.Modal
+
+<PageTitle>Date pickers</PageTitle>
+
+<h1>Date pickers</h1>
+
+<DatePicker Label="Long format" @bind-SelectedDate="_date" />
+<DatePicker Label="Short format" SelectedDateFormat="DatePickerFormat.Short" @bind-SelectedDate="_date" />
+<p>Selected: @(_date?.ToString("yyyy-MM-dd") ?? "(none)")</p>
+
+<h2>Calendar</h2>
+<Calendar BlackoutDates="_blackoutDates" @bind-SelectedDate="_date" />
+
+<h2>In a form</h2>
+<EditForm Model="_model" OnValidSubmit="() => _submitCount++">
+    <DataAnnotationsValidator />
+    <DatePicker Label="Due date" @bind-SelectedDate="_model.DueDate" />
+    <ValidationMessage For="() => _model.DueDate" />
+    <button type="submit" class="btn btn-primary">Save</button>
+</EditForm>
+<p>Valid submits: @_submitCount</p>
+
+<h2>In a modal, at the bottom of the page</h2>
+<button type="button" class="btn btn-secondary" @onclick="() => _showModal = true">Open modal</button>
+<Modal @bind-ShowWindow="_showModal">
+    <Content>
+        <div style="padding: 16px;">
+            <DatePicker Label="Inside a modal" @bind-SelectedDate="_date" />
+        </div>
+    </Content>
+</Modal>
+
+<div style="height: 60vh;"></div>
+<DatePicker Label="Near the bottom" @bind-SelectedDate="_date" />
+
+@code {
+    private DateTime? _date;
+    private bool _showModal;
+    private int _submitCount;
+    private readonly FormModel _model = new();
+
+    private readonly List<CalendarDateRange> _blackoutDates = new()
+    {
+        new CalendarDateRange(DateTime.Today.AddDays(2), DateTime.Today.AddDays(4))
+    };
+
+    private class FormModel
+    {
+        [Required(ErrorMessage = "Choose a due date.")]
+        public DateTime? DueDate { get; set; }
+    }
+}

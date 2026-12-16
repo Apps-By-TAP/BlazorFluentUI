@@ -1,0 +1,215 @@
+@page "/components/contextualmenu"
+@using AppsByTAP.BlazorFluentUI.Components.ContextualMenu
+@using AppsByTAP.BlazorFluentUI.Components.Button
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+
+<PageTitle>ContextualMenu</PageTitle>
+
+<h1>ContextualMenu Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Right-click menu</h3>
+            <p>Right-click a file, or Tab to it and press Shift+F10 or the Menu key.</p>
+            @foreach (var file in _files)
+            {
+                var current = file;
+                <ContextualMenu Items="_rowItems" AriaLabel="@($"Actions for {current}")"
+                                OnItemClick="item => OnRowItemClick(current, item)">
+                    <div class="demo-file-row" tabindex="0">@current</div>
+                </ContextualMenu>
+            }
+        </div>
+
+        <div class="demo-card">
+            <h3>Commands, icons and submenu</h3>
+            <p>Open it with the mouse or the keyboard. Arrow keys move, Right opens a submenu, Left or Escape closes it.</p>
+            <button type="button" id="file-menu-button" class="demo-menu-button" aria-haspopup="menu"
+                    aria-expanded="@(_fileOpen ? "true" : "false")" @onclick="() => _fileOpen = !_fileOpen">
+                File <Icon IconType="IconTypes.ChevronDown" />
+            </button>
+            <ContextualMenu TargetID="file-menu-button" Items="_fileItems" @bind-IsOpen="_fileOpen" OnItemClick="OnItemClick" />
+        </div>
+
+        <div class="demo-card">
+            <h3>Check items and headers</h3>
+            <p>Check items keep their state in the item model.</p>
+            <button type="button" id="view-menu-button" class="demo-menu-button" aria-haspopup="menu"
+                    aria-expanded="@(_viewOpen ? "true" : "false")" @onclick="() => _viewOpen = !_viewOpen">
+                View <Icon IconType="IconTypes.ChevronDown" />
+            </button>
+            <ContextualMenu TargetID="view-menu-button" Items="_viewItems" @bind-IsOpen="_viewOpen" OnItemClick="OnItemClick" />
+        </div>
+
+        <div class="demo-card">
+            <h3>Aligned to the end</h3>
+            <p>Placement="ContextualMenuPlacement.BottomEnd" lines up the right edges.</p>
+            <div style="display: flex; justify-content: flex-end;">
+                <button type="button" id="more-menu-button" class="demo-menu-button" aria-label="More actions" aria-haspopup="menu"
+                        aria-expanded="@(_moreOpen ? "true" : "false")" @onclick="() => _moreOpen = !_moreOpen">
+                    <Icon IconType="IconTypes.More" />
+                </button>
+            </div>
+            <ContextualMenu TargetID="more-menu-button" Items="_moreItems" @bind-IsOpen="_moreOpen"
+                            Placement="ContextualMenuPlacement.BottomEnd" AriaLabel="More actions" OnItemClick="OnItemClick" />
+        </div>
+    </div>
+
+    <p>Last chosen: <strong>@(_lastChosen ?? "nothing yet")</strong></p>
+</section>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>ContextualMenu is a pop-up list of commands. Wrap content in it and a right-click on that content opens the menu at the pointer. Without content, point TargetID at a button and use it as a drop-down menu. Its items are <code>ContextualMenuItem</code> objects: commands, links, check items, submenus, dividers and headers. It closes when an item is chosen, on Escape or Tab, or on a click outside, and gives focus back to the element that opened it.</p>
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>Items</code></td><td>List&lt;ContextualMenuItem&gt;</td><td>—</td><td>Menu entries</td></tr>
+            <tr><td><code>ChildContent</code></td><td>RenderFragment</td><td>—</td><td>Right-clicking this content opens the menu at the pointer</td></tr>
+            <tr><td><code>IsOpen</code></td><td>bool</td><td>false</td><td>Open state (two-way binding)</td></tr>
+            <tr><td><code>TargetID</code></td><td>string</td><td>—</td><td>DOM id of the element the menu opens next to</td></tr>
+            <tr><td><code>Placement</code></td><td>ContextualMenuPlacement</td><td>BottomStart</td><td>BottomStart, BottomEnd, TopStart or TopEnd</td></tr>
+            <tr><td><code>OnItemClick</code></td><td>EventCallback&lt;ContextualMenuItem&gt;</td><td>—</td><td>Fires after a command is chosen</td></tr>
+            <tr><td><code>MinWidth</code></td><td>string</td><td>180px</td><td>Minimum width of each menu</td></tr>
+            <tr><td><code>AriaLabel</code></td><td>string</td><td>—</td><td>Accessible name; defaults to the target's label</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="component-section">
+    <h2>Source Code</h2>
+    <pre class="code-block"><code>@SourceCode</code></pre>
+</section>
+
+<style>
+    .demo-file-row {
+        padding: 6px 8px;
+        border-bottom: 1px solid var(--semanticColors-BodyDivider);
+        cursor: default;
+        user-select: none;
+    }
+
+    .demo-file-row:hover,
+    .demo-file-row:focus-visible {
+        background-color: var(--semanticColors-ListItemBackgroundHovered);
+    }
+
+    .demo-menu-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 32px;
+        padding: 0 12px;
+        border: 1px solid var(--semanticColors-ButtonBorder);
+        border-radius: 2px;
+        background-color: var(--semanticColors-ButtonBackground);
+        color: var(--semanticTextColors-ButtonText);
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .demo-menu-button:hover {
+        background-color: var(--semanticColors-ButtonBackgroundHovered);
+    }
+</style>
+
+@code {
+    private bool _fileOpen;
+    private bool _viewOpen;
+    private bool _moreOpen;
+    private string _lastChosen;
+
+    private readonly string[] _files = { "Budget.xlsx", "Notes.txt", "Roadmap.docx" };
+
+    private readonly List<ContextualMenuItem> _rowItems = new()
+    {
+        new() { Key = "open", Text = "Open", Icon = IconTypes.BulletedListText },
+        new() { Key = "rename", Text = "Rename", Icon = IconTypes.Edit, SecondaryText = "F2" },
+        new() { ItemType = ContextualMenuItemType.Divider },
+        new() { Key = "delete", Text = "Delete", Icon = IconTypes.Delete }
+    };
+
+    private void OnRowItemClick(string file, ContextualMenuItem item) => _lastChosen = $"{item.Text} {file}";
+
+    private readonly List<ContextualMenuItem> _fileItems = new()
+    {
+        new() { Key = "new", Text = "New", Icon = IconTypes.Edit, SecondaryText = "Ctrl+N" },
+        new() { Key = "open", Text = "Open", Icon = IconTypes.BulletedListText, SecondaryText = "Ctrl+O" },
+        new()
+        {
+            Key = "share",
+            Text = "Share",
+            Icon = IconTypes.Mail,
+            SubMenuItems = new()
+            {
+                new() { Key = "email", Text = "Email a link", Icon = IconTypes.Mail },
+                new() { Key = "copy", Text = "Copy a link" },
+                new()
+                {
+                    Key = "export",
+                    Text = "Export",
+                    SubMenuItems = new()
+                    {
+                        new() { Key = "pdf", Text = "PDF" },
+                        new() { Key = "csv", Text = "CSV" }
+                    }
+                }
+            }
+        },
+        new() { ItemType = ContextualMenuItemType.Divider },
+        new() { Key = "print", Text = "Print", Disabled = true, SecondaryText = "Ctrl+P" },
+        new() { Key = "delete", Text = "Delete", Icon = IconTypes.Delete }
+    };
+
+    private readonly List<ContextualMenuItem> _viewItems = new()
+    {
+        new() { ItemType = ContextualMenuItemType.Header, Text = "Show" },
+        new() { Key = "ruler", Text = "Ruler", CanCheck = true, IsChecked = true },
+        new() { Key = "grid", Text = "Grid lines", CanCheck = true },
+        new() { Key = "status", Text = "Status bar", CanCheck = true, IsChecked = true },
+        new() { ItemType = ContextualMenuItemType.Divider },
+        new() { ItemType = ContextualMenuItemType.Header, Text = "Zoom" },
+        new() { Key = "zoom-in", Text = "Zoom in", SecondaryText = "Ctrl++" },
+        new() { Key = "zoom-out", Text = "Zoom out", SecondaryText = "Ctrl+-" }
+    };
+
+    private readonly List<ContextualMenuItem> _moreItems = new()
+    {
+        new() { Key = "settings", Text = "Settings", Icon = IconTypes.Settings },
+        new() { Key = "docs", Text = "Documentation (link)", Href = "https://github.com/AppsByTAP/BlazorFluentUI", Target = "_blank" },
+        new() { Key = "sync", Text = "Sync now", Icon = IconTypes.SyncStatus }
+    };
+
+    private void OnItemClick(ContextualMenuItem item)
+    {
+        _lastChosen = item.CanCheck ? $"{item.Text} ({(item.IsChecked ? "on" : "off")})" : item.Text;
+    }
+
+    private const string SourceCode = @"@using AppsByTAP.BlazorFluentUI.Components.ContextualMenu
+
+@* Right-click menu *@
+<ContextualMenu Items=""items"" OnItemClick=""Chosen"">
+    <div tabindex=""0"">Right-click me</div>
+</ContextualMenu>
+
+@* Drop-down menu *@
+<button type=""button"" id=""file-menu"" @onclick=""() => open = !open"">File</button>
+<ContextualMenu TargetID=""file-menu"" Items=""items"" @bind-IsOpen=""open"" OnItemClick=""Chosen"" />
+
+@code {
+    bool open;
+    List<ContextualMenuItem> items = new()
+    {
+        new() { Text = ""New"", Icon = IconTypes.Edit },
+        new() { ItemType = ContextualMenuItemType.Divider },
+        new() { Text = ""Share"", SubMenuItems = new() { new() { Text = ""Email"" } } }
+    };
+}";
+}

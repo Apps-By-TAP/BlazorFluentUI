@@ -1,0 +1,182 @@
+@page "/components/calendar"
+@using System.Globalization
+@using AppsByTAP.BlazorFluentUI.Components.DatePicker
+
+<PageTitle>Calendar</PageTitle>
+
+<h1>Calendar Component</h1>
+
+<!-- 1. Live Demo -->
+<section class="component-section">
+    <h2>Live Demo</h2>
+
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Basic</h3>
+            <p>Choose a day. Select the title to jump by month or year.</p>
+            <Calendar @bind-SelectedDate="_basicDate" />
+            <p class="demo-info">Selected: @Describe(_basicDate)</p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Range and Blackouts</h3>
+            <p>A 60 day window with some days already taken.</p>
+            <Calendar DisplayDateStart="DateTime.Today"
+                      DisplayDateEnd="DateTime.Today.AddDays(60)"
+                      BlackoutDates="_blackoutDates"
+                      @bind-SelectedDate="_rangeDate" />
+            <p class="demo-info">Selected: @Describe(_rangeDate)</p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Display Mode</h3>
+            <p>Start on the month grid of a year.</p>
+            <Calendar @bind-DisplayMode="_mode" @bind-DisplayDate="_displayDate" />
+            <p class="demo-info">Mode: @_mode, showing: @(_displayDate?.ToString("yyyy-MM") ?? "this month")</p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Culture</h3>
+            <p>French names, with the week starting on Saturday.</p>
+            <Calendar Culture="_french" FirstDayOfWeek="DayOfWeek.Saturday" />
+        </div>
+
+        <div class="demo-card">
+            <h3>No Today Highlight</h3>
+            <p>Today looks like any other day.</p>
+            <Calendar IsTodayHighlighted="false" />
+        </div>
+
+        <div class="demo-card">
+            <h3>Disabled</h3>
+            <p>Calendar in disabled state.</p>
+            <Calendar Disabled="true" SelectedDate="DateTime.Today" />
+        </div>
+    </div>
+</section>
+
+<!-- 2. Overview -->
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>Calendar is an always-visible date grid, modelled on the WPF control of the same name. It has a month view, a year view and a decade view. <a href="/components/datepicker">DatePicker</a> shows it in a drop-down.</p>
+
+    <h3>Keyboard</h3>
+    <ul>
+        <li><kbd>Arrow keys</kbd> move by one day, month or year</li>
+        <li><kbd>Home</kbd> and <kbd>End</kbd> go to the first and last of the month, year or decade</li>
+        <li><kbd>Page Up</kbd> and <kbd>Page Down</kbd> change the month, year or decade; <kbd>Shift</kbd> changes the year in the month view</li>
+        <li><kbd>Ctrl</kbd>+<kbd>Up</kbd> and <kbd>Ctrl</kbd>+<kbd>Down</kbd> zoom out and in</li>
+        <li><kbd>Enter</kbd> or <kbd>Space</kbd> chooses</li>
+    </ul>
+</section>
+
+<!-- 3. Use Cases -->
+<section class="component-section">
+    <h2>Use Cases</h2>
+    <ul>
+        <li>Booking and availability pages where the month should stay visible</li>
+        <li>Dashboards that filter by a chosen day</li>
+        <li>Side panels that show which days are taken</li>
+    </ul>
+</section>
+
+<!-- 4. Parameters Table -->
+<section class="component-section">
+    <h2>Parameters</h2>
+
+    <table class="parameters-table">
+        <thead>
+            <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><code>SelectedDate</code></td><td>DateTime?</td><td>null</td><td>The chosen date (two-way binding)</td></tr>
+            <tr><td><code>DisplayDate</code></td><td>DateTime?</td><td>null</td><td>Month being shown (two-way binding)</td></tr>
+            <tr><td><code>DisplayDateStart</code></td><td>DateTime?</td><td>null</td><td>First date that can be chosen</td></tr>
+            <tr><td><code>DisplayDateEnd</code></td><td>DateTime?</td><td>null</td><td>Last date that can be chosen</td></tr>
+            <tr><td><code>BlackoutDates</code></td><td>IEnumerable&lt;CalendarDateRange&gt;</td><td>null</td><td>Days and ranges that cannot be chosen</td></tr>
+            <tr><td><code>DisplayMode</code></td><td>CalendarMode</td><td>Month</td><td>Month, Year or Decade (two-way binding)</td></tr>
+            <tr><td><code>FirstDayOfWeek</code></td><td>DayOfWeek?</td><td>null</td><td>First column; null follows the culture</td></tr>
+            <tr><td><code>IsTodayHighlighted</code></td><td>bool</td><td>true</td><td>Marks today</td></tr>
+            <tr><td><code>Culture</code></td><td>CultureInfo</td><td>null</td><td>Names and date patterns; null uses the current culture</td></tr>
+            <tr><td><code>Disabled</code></td><td>bool</td><td>false</td><td>Disables the calendar</td></tr>
+            <tr><td><code>OnDateActivated</code></td><td>EventCallback&lt;DateTime&gt;</td><td>—</td><td>Raised when a day is chosen, even if it was already selected</td></tr>
+            <tr><td><code>Style</code>, <code>ClassName</code>, <code>ID</code></td><td>string</td><td>""</td><td>Added to the outer element</td></tr>
+        </tbody>
+    </table>
+
+    <h3>CalendarDateRange</h3>
+    <table class="parameters-table">
+        <thead>
+            <tr>
+                <th>Member</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><code>CalendarDateRange(DateTime day)</code></td><td>Blocks one day</td></tr>
+            <tr><td><code>CalendarDateRange(DateTime start, DateTime end)</code></td><td>Blocks every day from start to end, both included</td></tr>
+            <tr><td><code>Start</code>, <code>End</code></td><td>The first and last blocked day</td></tr>
+            <tr><td><code>Contains(DateTime day)</code></td><td>Whether the day is in the range</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- 5. Source Code -->
+<section class="component-section">
+    <h2>Source Code</h2>
+    <button class="btn-toggle-code" @onclick="() => _showCode = !_showCode">
+        @(_showCode ? "Hide Code" : "Show Code")
+    </button>
+
+    @if (_showCode)
+    {
+        <pre class="code-block"><code>@SourceCode</code></pre>
+    }
+</section>
+
+@code {
+    private bool _showCode;
+    private DateTime? _basicDate;
+    private DateTime? _rangeDate;
+    private DateTime? _displayDate;
+    private CalendarMode _mode = CalendarMode.Year;
+
+    private readonly CultureInfo _french = CultureInfo.GetCultureInfo("fr-FR");
+
+    private readonly List<CalendarDateRange> _blackoutDates = new()
+    {
+        new CalendarDateRange(DateTime.Today.AddDays(3), DateTime.Today.AddDays(5)),
+        new CalendarDateRange(DateTime.Today.AddDays(12))
+    };
+
+    private static string Describe(DateTime? date) => date?.ToString("yyyy-MM-dd") ?? "(none)";
+
+    private string SourceCode => @"@using AppsByTAP.BlazorFluentUI.Components.DatePicker
+
+<Calendar @bind-SelectedDate=""selectedDate"" />
+
+<Calendar DisplayDateStart=""DateTime.Today""
+          DisplayDateEnd=""DateTime.Today.AddDays(60)""
+          BlackoutDates=""blackoutDates""
+          @bind-SelectedDate=""bookingDate"" />
+
+<Calendar @bind-DisplayMode=""mode"" @bind-DisplayDate=""displayDate"" />
+
+@code {
+    private DateTime? selectedDate;
+    private DateTime? bookingDate;
+    private DateTime? displayDate;
+    private CalendarMode mode = CalendarMode.Year;
+
+    private readonly List<CalendarDateRange> blackoutDates = new()
+    {
+        new CalendarDateRange(DateTime.Today.AddDays(3), DateTime.Today.AddDays(5)),
+        new CalendarDateRange(DateTime.Today.AddDays(12))
+    };
+}";
+}

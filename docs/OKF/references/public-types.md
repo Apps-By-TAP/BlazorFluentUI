@@ -193,6 +193,113 @@ Kind: **enum**.
 - `Above`
 - `Left`
 
+## `AppsByTAP.BlazorFluentUI.Components.ContextualMenu.ContextualMenuItem`
+
+Kind: **class**.
+
+- `CanCheck: bool`
+- `Data: object`
+- `Disabled: bool`
+- `HasSubMenu: bool`
+- `Href: string`
+- `Icon: IconTypes`
+- `IsChecked: bool`
+- `ItemType: ContextualMenuItemType`
+- `Key: string`
+- `OnClick: Func<ContextualMenuItem, Task>`
+- `SecondaryText: string`
+- `SubMenuItems: List<ContextualMenuItem>`
+- `Target: string`
+- `Text: string`
+
+## `AppsByTAP.BlazorFluentUI.Components.ContextualMenu.ContextualMenuItemType`
+
+Kind: **enum**.
+
+- `Normal`
+- `Divider`
+- `Header`
+
+## `AppsByTAP.BlazorFluentUI.Components.ContextualMenu.ContextualMenuPlacement`
+
+Kind: **enum**.
+
+- `BottomStart`
+- `BottomEnd`
+- `TopStart`
+- `TopEnd`
+
+## `AppsByTAP.BlazorFluentUI.Components.DatePicker.CalendarDateRange`
+
+Kind: **class**.
+
+- `End: DateTime`
+- `Start: DateTime`
+
+## `AppsByTAP.BlazorFluentUI.Components.DatePicker.CalendarMode`
+
+Kind: **enum**.
+
+- `Month`
+- `Year`
+- `Decade`
+
+## `AppsByTAP.BlazorFluentUI.Components.DatePicker.DatePickerDateValidationErrorEventArgs`
+
+Kind: **class**.
+
+- `Reason: DatePickerDateValidationErrorReason`
+- `Text: string`
+
+## `AppsByTAP.BlazorFluentUI.Components.DatePicker.DatePickerDateValidationErrorReason`
+
+Kind: **enum**.
+
+- `InvalidFormat`
+- `OutOfRange`
+- `BlackoutDate`
+
+## `AppsByTAP.BlazorFluentUI.Components.DatePicker.DatePickerFormat`
+
+Kind: **enum**.
+
+- `Long`
+- `Short`
+
+## `AppsByTAP.BlazorFluentUI.Components.Dialog.DialogOptions`
+
+Kind: **class**.
+
+- `CancelText: string`
+- `ConfirmText: string`
+- `FocusCancel: bool`
+- `IsAlert: bool`
+- `IsBlocking: bool`
+- `Message: string`
+- `Title: string`
+
+## `AppsByTAP.BlazorFluentUI.Components.Dialog.DialogRequest`
+
+Kind: **class**.
+
+- `IsCompleted: bool`
+- `Options: DialogOptions`
+- `Result: Task<bool>`
+
+## `AppsByTAP.BlazorFluentUI.Components.Dialog.DialogService`
+
+Kind: **class**.
+
+- `DialogsChanged: Action`
+- `OpenDialogs: IReadOnlyList<DialogRequest>`
+
+## `AppsByTAP.BlazorFluentUI.Components.Dialog.IDialogService`
+
+Kind: **interface**.
+
+- `DialogsChanged: Action`
+- `OpenDialogs: IReadOnlyList<DialogRequest>`
+
 ## `AppsByTAP.BlazorFluentUI.Components.DropDown.DropDownItemType`
 
 Kind: **enum**.
@@ -320,6 +427,17 @@ Kind: **class**.
 
 - `IconType: IconTypes`
 
+## `AppsByTAP.BlazorFluentUI.Components.MessageBar.MessageBarType`
+
+Kind: **enum**.
+
+- `Info`
+- `Error`
+- `Blocked`
+- `SevereWarning`
+- `Success`
+- `Warning`
+
 ## `AppsByTAP.BlazorFluentUI.Components.Modal.ModalViewModel`
 
 Kind: **class**.
@@ -332,6 +450,23 @@ Kind: **class**.
 - `ShowWindow: bool`
 - `ShowWindowChanged: EventCallback<bool>`
 - `Width: string`
+
+## `AppsByTAP.BlazorFluentUI.Components.Panel.PanelPosition`
+
+Kind: **enum**.
+
+- `Right`
+- `Left`
+
+## `AppsByTAP.BlazorFluentUI.Components.Panel.PanelSize`
+
+Kind: **enum**.
+
+- `Small`
+- `Medium`
+- `Large`
+- `ExtraLarge`
+- `Custom`
 
 ## `AppsByTAP.BlazorFluentUI.Components.Persona.PersonaViewModel`
 
@@ -787,6 +922,15 @@ Kind: **class**.
 - `VariantBorderHovered: string`
 - `WarningBackground: string`
 - `WarningHighlight: string`
+
+## `AppsByTAP.BlazorFluentUI.Components.Tooltip.TooltipPlacement`
+
+Kind: **enum**.
+
+- `Top`
+- `Bottom`
+- `Left`
+- `Right`
 
 ## `AppsByTAP.BlazorFluentUI.Components.TreeMenu.BranchItem`1`
 

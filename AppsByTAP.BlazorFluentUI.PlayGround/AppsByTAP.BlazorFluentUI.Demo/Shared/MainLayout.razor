@@ -5,6 +5,7 @@
 @using AppsByTAP.BlazorFluentUI.Components.Theme
 @using AppsByTAP.BlazorFluentUI.Components.Theme.Themes
 @using Microsoft.AspNetCore.Components
+@using AppsByTAP.BlazorFluentUI.Components.Dialog
 
 
 @inject IThemeProvider ThemeProvider
@@ -30,6 +31,8 @@
         </div>
     </div>
 </div>
+
+<DialogHost />
 
 @code {
     private bool _isDark;

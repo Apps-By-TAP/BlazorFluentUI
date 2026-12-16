@@ -1,0 +1,40 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.DatePicker
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@using AppsByTAP.BlazorFluentUI.Components.Label
+@using AppsByTAP.BlazorFluentUI.Components.LightDismiss
+@inherits BaseComponentViewModel
+
+<div @ref="_root" id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="date-picker @ClassName" style="width: @Width; @Style" @onkeydown="OnKeyDownAsync">
+    <Label ID="@_labelId" Text="@Label" Disabled="Disabled" />
+    <div @ref="_anchor" class="date-picker-anchor">
+        <div class="date-picker-field @FieldCssClass @(Disabled ? "date-picker-disabled" : "")">
+            <input @ref="_input" type="text" class="date-picker-input" autocomplete="off"
+                   placeholder="@PlaceHolder" disabled="@Disabled"
+                   aria-labelledby="@(string.IsNullOrEmpty(Label) ? null : _labelId)"
+                   aria-label="@(string.IsNullOrEmpty(Label) ? PlaceHolder : null)"
+                   aria-invalid="@(IsInvalid ? "true" : null)"
+                   @bind:get="_text" @bind:set="CommitTextAsync" />
+            <button type="button" class="date-picker-toggle" aria-label="Choose date" aria-haspopup="dialog"
+                    aria-expanded="@(_isShowing ? "true" : "false")" disabled="@Disabled" @onclick="ToggleAsync">
+                <Icon IconType="IconTypes.Calendar" />
+            </button>
+        </div>
+        @if (_isShowing)
+        {
+            <LightDismiss IsOpen="true" Layer="@_backdropLayer" OnClose="CloseFromOutsideAsync" />
+            <div @ref="_popup" class="date-picker-popup" role="dialog" aria-label="Choose date" style="z-index: @_popupLayer">
+                <Calendar SelectedDate="SelectedDate"
+                          DisplayDate="_calendarDisplayDate"
+                          DisplayDateChanged="OnCalendarDisplayDateChangedAsync"
+                          DisplayDateStart="DisplayDateStart"
+                          DisplayDateEnd="DisplayDateEnd"
+                          BlackoutDates="BlackoutDates"
+                          FirstDayOfWeek="FirstDayOfWeek"
+                          IsTodayHighlighted="IsTodayHighlighted"
+                          Culture="Culture"
+                          OnDateActivated="OnDateActivatedAsync" />
+            </div>
+        }
+    </div>
+</div>

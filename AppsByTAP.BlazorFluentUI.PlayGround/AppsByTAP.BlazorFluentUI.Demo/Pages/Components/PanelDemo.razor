@@ -1,0 +1,132 @@
+@page "/components/panel"
+@using AppsByTAP.BlazorFluentUI.Components.Panel
+@using AppsByTAP.BlazorFluentUI.Components.Button
+@using AppsByTAP.BlazorFluentUI.Components.TextField
+
+<PageTitle>Panel</PageTitle>
+
+<h1>Panel Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Basic</h3>
+            <p>A small panel from the right, with a footer.</p>
+            <SubmitButton Text="Open panel" OnClick="() => _basicOpen = true" />
+        </div>
+
+        <div class="demo-card">
+            <h3>Sizes</h3>
+            <p>Small, Medium, Large, ExtraLarge or a custom width.</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                @foreach (var size in Enum.GetValues<PanelSize>())
+                {
+                    var current = size;
+                    <SubmitButton Text="@current.ToString()" OnClick="() => OpenSized(current)" />
+                }
+            </div>
+        </div>
+
+        <div class="demo-card">
+            <h3>From the left</h3>
+            <p>Position="PanelPosition.Left", for navigation.</p>
+            <SubmitButton Text="Open left panel" OnClick="() => _leftOpen = true" />
+        </div>
+
+        <div class="demo-card">
+            <h3>Non-blocking</h3>
+            <p>The page stays usable and scrollable; only the close button or Escape close it.</p>
+            <SubmitButton Text="Open non-blocking panel" OnClick="() => _nonBlockingOpen = true" />
+        </div>
+    </div>
+</section>
+
+<Panel @bind-IsOpen="_basicOpen" HeaderText="Edit profile">
+    <ChildContent>
+        <p>Change how other people see you.</p>
+        <TextField Label="Display name" @bind-Value="_name" />
+        <TextField Label="Job title" @bind-Value="_title" />
+    </ChildContent>
+    <Footer>
+        <SubmitButton Text="Save" IsPrimary="true" OnClick="() => _basicOpen = false" />
+        <SubmitButton Text="Cancel" OnClick="() => _basicOpen = false" />
+    </Footer>
+</Panel>
+
+<Panel @bind-IsOpen="_sizedOpen" HeaderText="@($"{_size} panel")" PanelSize="_size" Width="480px">
+    <p>This panel uses PanelSize.@_size@(_size == PanelSize.Custom ? " with Width=\"480px\"" : "").</p>
+    @for (var i = 1; i <= 40; i++)
+    {
+        <p>Line @i. The body scrolls while the header stays in place.</p>
+    }
+</Panel>
+
+<Panel @bind-IsOpen="_leftOpen" HeaderText="Navigation" Position="PanelPosition.Left">
+    <ul>
+        <li>Home</li>
+        <li>Reports</li>
+        <li>Settings</li>
+    </ul>
+</Panel>
+
+<Panel @bind-IsOpen="_nonBlockingOpen" HeaderText="Details" IsBlocking="false" CanLightDismiss="false">
+    <p>The page behind this panel still works.</p>
+</Panel>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>Panel is a sheet that slides in from the edge of the window. A blocking panel dims the page, locks its scrolling, keeps Tab inside the panel, and gives focus back to the button that opened it when it closes. Escape always closes it.</p>
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>IsOpen</code></td><td>bool</td><td>false</td><td>Open state (two-way binding)</td></tr>
+            <tr><td><code>HeaderText</code> / <code>Header</code></td><td>string / RenderFragment</td><td>—</td><td>Title; Header wins</td></tr>
+            <tr><td><code>ChildContent</code></td><td>RenderFragment</td><td>—</td><td>Scrolling body</td></tr>
+            <tr><td><code>Footer</code></td><td>RenderFragment</td><td>—</td><td>Pinned to the bottom</td></tr>
+            <tr><td><code>PanelSize</code></td><td>PanelSize</td><td>Small</td><td>340, 644, 940, 1366px or Custom</td></tr>
+            <tr><td><code>Width</code></td><td>string</td><td>340px</td><td>Width when PanelSize is Custom</td></tr>
+            <tr><td><code>Position</code></td><td>PanelPosition</td><td>Right</td><td>Right or Left</td></tr>
+            <tr><td><code>IsBlocking</code></td><td>bool</td><td>true</td><td>Dims and blocks the page</td></tr>
+            <tr><td><code>CanLightDismiss</code></td><td>bool</td><td>true</td><td>A click outside closes it</td></tr>
+            <tr><td><code>ShowCloseButton</code></td><td>bool</td><td>true</td><td>Shows the close button</td></tr>
+            <tr><td><code>OnDismiss</code></td><td>EventCallback</td><td>—</td><td>Fires when the user closes it</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="component-section">
+    <h2>Source Code</h2>
+    <pre class="code-block"><code>@SourceCode</code></pre>
+</section>
+
+@code {
+    private bool _basicOpen;
+    private bool _sizedOpen;
+    private bool _leftOpen;
+    private bool _nonBlockingOpen;
+    private PanelSize _size = PanelSize.Medium;
+    private string _name = "Ada Lovelace";
+    private string _title = "Engineer";
+
+    private void OpenSized(PanelSize size)
+    {
+        _size = size;
+        _sizedOpen = true;
+    }
+
+    private const string SourceCode = @"@using AppsByTAP.BlazorFluentUI.Components.Panel
+
+<Panel @bind-IsOpen=""open"" HeaderText=""Edit profile"" PanelSize=""PanelSize.Medium"">
+    <ChildContent>...</ChildContent>
+    <Footer>
+        <SubmitButton Text=""Save"" IsPrimary=""true"" OnClick=""Save"" />
+        <SubmitButton Text=""Cancel"" OnClick=""() => open = false"" />
+    </Footer>
+</Panel>";
+}

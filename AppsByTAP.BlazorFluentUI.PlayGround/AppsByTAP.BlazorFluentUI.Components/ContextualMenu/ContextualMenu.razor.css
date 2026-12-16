@@ -1,0 +1,148 @@
+/* The right-click area adds no box of its own, so it does not change the layout of its content. */
+.cm-area {
+    display: contents;
+}
+
+.cm-menu {
+    position: fixed;
+    left: 0;
+    top: 0;
+    visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    max-width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
+    padding: 4px 0;
+    background-color: var(--semanticColors-MenuBackground);
+    color: var(--semanticTextColors-MenuItemText);
+    border: 1px solid var(--semanticColors-MenuDivider);
+    border-radius: 2px;
+    font-size: 14px;
+    outline: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--semanticColors-ScrollbarThumb) var(--semanticColors-ScrollbarTrack);
+    animation: cm-fade 120ms ease-out;
+}
+
+.cm-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 8px 0 12px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+}
+
+.cm-item:hover,
+.cm-item:focus,
+.cm-item-expanded {
+    background-color: var(--semanticColors-MenuItemBackgroundHovered);
+    color: var(--semanticTextColors-MenuItemTextHovered);
+    outline: none;
+}
+
+.cm-item:focus-visible {
+    outline: 1px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}
+
+.cm-item:active {
+    background-color: var(--semanticColors-MenuItemBackgroundPressed);
+}
+
+.cm-item-disabled,
+.cm-item-disabled:hover,
+.cm-item-disabled:focus,
+.cm-item-disabled:active {
+    background: transparent;
+    color: var(--semanticTextColors-DisabledText);
+    cursor: default;
+}
+
+.cm-check,
+.cm-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+}
+
+.cm-icon {
+    color: var(--semanticColors-MenuIcon);
+}
+
+.cm-item-disabled .cm-icon {
+    color: var(--semanticTextColors-DisabledText);
+}
+
+.cm-check {
+    font-size: 12px;
+}
+
+.cm-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cm-secondary {
+    flex-shrink: 0;
+    padding-left: 24px;
+    color: var(--semanticTextColors-BodySubtext);
+}
+
+.cm-submenu-chevron {
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: 10px;
+    transform: rotate(-90deg);
+}
+
+.cm-divider {
+    flex-shrink: 0;
+    height: 1px;
+    margin: 4px 0;
+    background-color: var(--semanticColors-MenuDivider);
+}
+
+.cm-header {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    color: var(--semanticColors-MenuHeader);
+    font-weight: 600;
+    white-space: nowrap;
+    user-select: none;
+}
+
+@keyframes cm-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cm-menu {
+        animation: none;
+    }
+}

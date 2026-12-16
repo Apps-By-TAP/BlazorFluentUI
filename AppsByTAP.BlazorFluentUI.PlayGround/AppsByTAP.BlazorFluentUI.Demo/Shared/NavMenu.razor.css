@@ -4,11 +4,16 @@
 
 .top-row {
     height: 3.5rem;
-    background-color: rgba(0,0,0,0.4);
+    background-color: var(--semanticColors-MenuBackground);
 }
 
 .navbar-brand {
     font-size: 1.1rem;
+}
+
+.top-row .navbar-brand,
+.top-row .navbar-brand:hover {
+    color: var(--semanticTextColors-BodyText);
 }
 
 .oi {
@@ -32,7 +37,7 @@
     }
 
     .nav-item ::deep a {
-        color: #d7d7d7;
+        color: var(--semanticTextColors-BodyText);
         border-radius: 4px;
         height: 3rem;
         display: flex;
@@ -41,13 +46,13 @@
     }
 
 .nav-item ::deep a.active {
-    background-color: rgba(255,255,255,0.25);
-    color: white;
+    background-color: var(--semanticColors-ListItemBackgroundChecked);
+    color: var(--semanticTextColors-BodyText);
 }
 
 .nav-item ::deep a:hover {
-    background-color: rgba(255,255,255,0.1);
-    color: white;
+    background-color: var(--semanticColors-ListItemBackgroundHovered);
+    color: var(--semanticTextColors-BodyText);
 }
 
 @media (min-width: 641px) {

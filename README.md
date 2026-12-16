@@ -15,6 +15,8 @@ Blazor's `@bind-*` sugar works with all components — you don't need to manuall
 | **Toggle**, **CheckBox** | `IsChecked` + `IsCheckedChanged` | `@bind-IsChecked="@_value"` |
 | **DropDown**, **SplitButton**, **ChoiceGroup**, **BlankDropDown** | `SelectedItem` + `SelectedItemChanged` | `@bind-SelectedItem="@_value"` |
 | **TextField**, **SpinButton** | `Value` + `ValueChanged` | `@bind-Value="@_value"` |
+| **DatePicker**, **Calendar** | `SelectedDate` + `SelectedDateChanged` | `@bind-SelectedDate="@_date"` |
+| **Dialog**, **Panel**, **ContextualMenu**, **Tooltip**, **MessageBar** | `IsOpen` + `IsOpenChanged` | `@bind-IsOpen="@_open"` |
 
 ### Why the Difference?
 
@@ -29,7 +31,9 @@ Standard Blazor components use `Value`/`ValueChanged`, which works well when the
 - **Form validation** — integrates with Blazor's `EditForm` and validation infrastructure
 - **Office Fabric icons** — over 100 icons from the Office Fabric icon set are available through the `Icon` component
 - **Input masking** — the `TextField` component supports regex-based input masks via JavaScript interop
+- **Date selection** — `DatePicker` and `Calendar` with date limits, blackout dates, culture-aware formats, keyboard support, and `EditForm` validation
 - **Responsive modal and callout system** — with light-dismiss behavior and automatic z-index layering
+- **Overlays with keyboard support** — `Dialog`, `Panel`, `ContextualMenu`, and `Tooltip` move and trap focus, close on Escape, and return focus when they close; `IDialogService` shows confirm and alert dialogs from code
 
 ## Components
 
@@ -43,8 +47,15 @@ Standard Blazor components use `Value`/`ValueChanged`, which works well when the
 | **ChoiceGroup** | Radio button group for single-selection scenarios |
 | **Toggle** | Binary toggle switch with inline or stacked label |
 | **SpinButton** | Numeric spinner for integer or decimal values with configurable suffix and rounding |
+| **DatePicker** | Text box with a drop-down calendar: type or pick a date, with limits, blackout dates, and form validation |
+| **Calendar** | Always-visible date grid with month, year, and decade views |
 | **Modal** | Dialog window with header, close button, light-dismiss support, and configurable width |
 | **Callout** | Overlay panel for contextual content |
+| **Dialog** | Modal window for short decisions, plus `IDialogService` and `DialogHost` for confirm and alert prompts from code |
+| **Panel** | Sheet that slides in from the right or left edge, with a scrolling body and pinned footer |
+| **ContextualMenu** | Right-click or button drop-down menu with icons, check items, dividers, headers, links, and submenus |
+| **Tooltip** | Short description shown on hover or keyboard focus |
+| **MessageBar** | Banner for info, success, warning, and error messages, with actions and a dismiss button |
 | **Expander** | Collapsible section with header and chevron indicator |
 | **Tabs** | Tabbed content container with scrollable tab panels |
 | **TreeMenu** | Hierarchical menu built from branch components |
@@ -86,6 +97,8 @@ Standard Blazor components use `Value`/`ValueChanged`, which works well when the
 
    ```html
    <link href="_content/AppsByTAP.BlazorFluentUI.Components/css/fabric-icons-inline.css" rel="stylesheet" />
+   <!-- Your app's scoped CSS bundle, which includes the component styles -->
+   <link href="MyApp.styles.css" rel="stylesheet" />
    ```
 
 5. Use components in your Razor pages:
@@ -93,9 +106,11 @@ Standard Blazor components use `Value`/`ValueChanged`, which works well when the
    ```razor
    @using AppsByTAP.BlazorFluentUI.Components.Button
    @using AppsByTAP.BlazorFluentUI.Components.TextField
+   @using AppsByTAP.BlazorFluentUI.Components.DatePicker
 
    <DefaultButton Text="Click Me" OnClick="HandleClick" IsPrimary="true" />
    <TextField Label="Name" @bind-Value="name" PlaceHolder="Enter your name" />
+   <DatePicker Label="Start date" @bind-SelectedDate="startDate" />
    ```
 
 ## Documentation
@@ -117,6 +132,7 @@ BlazorFluentUI/
 │   │   ├── Button/                            # Button components
 │   │   ├── TextField/                         # Text input components
 │   │   ├── DropDown/                          # Dropdown components
+│   │   ├── DatePicker/                        # DatePicker and Calendar
 │   │   ├── CheckBox/                          # Checkbox component
 │   │   ├── CheckboxGroup/                     # Checkbox group component
 │   │   ├── ChoiceGroup/                       # Radio button group
@@ -140,6 +156,7 @@ BlazorFluentUI/
 │   │   ├── Theme/                             # Theming system
 │   │   ├── Common/                            # Shared enums and utilities
 │   │   └── wwwroot/                           # Static assets (CSS, JS)
+│   ├── AppsByTAP.BlazorFluentUI.Components.Tests/  # xunit tests for the date logic
 │   └── AppsByTAP.BlazorFluentUI.PlayGround.sln
 ├── docs/                                      # Documentation
 ├── LICENSE                                    # MIT License

@@ -1,0 +1,26 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Tooltip
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@inherits BaseComponentViewModel
+
+<span @ref="_host" id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="tooltip-host @ClassName" style="@Style"
+      aria-describedby="@(_visible ? _bubbleId : null)"
+      @onmouseenter="OnPointerEnterAsync" @onmouseleave="OnPointerLeaveAsync"
+      @onfocusin="OnPointerEnterAsync" @onfocusout="OnPointerLeaveAsync"
+      @onkeydown="OnKeyDownAsync">
+    @ChildContent
+    @if (_visible)
+    {
+        <span @ref="_bubble" id="@_bubbleId" role="tooltip" class="tooltip-bubble"
+              style="z-index: @_layer; max-width: @MaxWidth;">
+            <span class="tooltip-beak" aria-hidden="true"></span>
+            @if (ContentTemplate is not null)
+            {
+                @ContentTemplate
+            }
+            else
+            {
+                @Content
+            }
+        </span>
+    }
+</span>
