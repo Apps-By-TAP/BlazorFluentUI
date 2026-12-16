@@ -1,0 +1,106 @@
+@page "/components/tooltip"
+@using AppsByTAP.BlazorFluentUI.Components.Tooltip
+@using AppsByTAP.BlazorFluentUI.Components.Button
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+
+<PageTitle>Tooltip</PageTitle>
+
+<h1>Tooltip Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Basic</h3>
+            <p>Rest the pointer on the button, or Tab to it.</p>
+            <Tooltip Content="Saves your changes to the server">
+                <SubmitButton Text="Save" IsPrimary="true" />
+            </Tooltip>
+        </div>
+
+        <div class="demo-card">
+            <h3>Placement</h3>
+            <p>The tooltip moves to the other side when there is no room.</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <Tooltip Content="Above" Placement="TooltipPlacement.Top"><SubmitButton Text="Top" /></Tooltip>
+                <Tooltip Content="Below" Placement="TooltipPlacement.Bottom"><SubmitButton Text="Bottom" /></Tooltip>
+                <Tooltip Content="On the left" Placement="TooltipPlacement.Left"><SubmitButton Text="Left" /></Tooltip>
+                <Tooltip Content="On the right" Placement="TooltipPlacement.Right"><SubmitButton Text="Right" /></Tooltip>
+            </div>
+        </div>
+
+        <div class="demo-card">
+            <h3>Rich content</h3>
+            <p>ContentTemplate takes any markup.</p>
+            <Tooltip Placement="TooltipPlacement.Bottom">
+                <ChildContent>
+                    <span tabindex="0" style="font-size: 20px;"><Icon IconType="IconTypes.Settings" /></span>
+                </ChildContent>
+                <ContentTemplate>
+                    <strong>Settings</strong><br />
+                    Change the theme, language and notifications.
+                </ContentTemplate>
+            </Tooltip>
+        </div>
+
+        <div class="demo-card">
+            <h3>Controlled and delays</h3>
+            <p>Bind IsOpen to show it from code. This one opens at once and stays 1 second.</p>
+            <Tooltip Content="Opened from code or by hover" @bind-IsOpen="_controlledOpen" ShowDelay="0" HideDelay="1000">
+                <SubmitButton Text="Hover me" />
+            </Tooltip>
+            <p>
+                <label><input type="checkbox" @bind="_controlledOpen" /> IsOpen</label>
+            </p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Clipping container</h3>
+            <p>The tooltip escapes containers with overflow hidden.</p>
+            <div style="overflow: hidden; height: 48px; border: 1px dashed var(--palette-NeutralTertiary); padding: 8px;">
+                <Tooltip Content="This tooltip is not clipped by the dashed box." Placement="TooltipPlacement.Bottom">
+                    <SubmitButton Text="Inside a clipping box" />
+                </Tooltip>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>Tooltip shows a short description of its child content when the pointer rests on it or it has keyboard focus. Escape hides it. The pointer can move onto the tooltip without it closing, so its text can be selected.</p>
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>ChildContent</code></td><td>RenderFragment</td><td>—</td><td>The element the tooltip describes</td></tr>
+            <tr><td><code>Content</code></td><td>string</td><td>—</td><td>Tooltip text</td></tr>
+            <tr><td><code>ContentTemplate</code></td><td>RenderFragment</td><td>—</td><td>Rich tooltip content; wins over Content</td></tr>
+            <tr><td><code>Placement</code></td><td>TooltipPlacement</td><td>Top</td><td>Preferred side: Top, Bottom, Left or Right</td></tr>
+            <tr><td><code>ShowDelay</code></td><td>int</td><td>300</td><td>Milliseconds before it opens</td></tr>
+            <tr><td><code>HideDelay</code></td><td>int</td><td>150</td><td>Milliseconds before it closes</td></tr>
+            <tr><td><code>IsOpen</code></td><td>bool</td><td>false</td><td>Open state (two-way binding)</td></tr>
+            <tr><td><code>Disabled</code></td><td>bool</td><td>false</td><td>Never shows the tooltip</td></tr>
+            <tr><td><code>MaxWidth</code></td><td>string</td><td>364px</td><td>CSS maximum width of the bubble</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="component-section">
+    <h2>Source Code</h2>
+    <pre class="code-block"><code>@SourceCode</code></pre>
+</section>
+
+@code {
+    private bool _controlledOpen;
+
+    private const string SourceCode = @"@using AppsByTAP.BlazorFluentUI.Components.Tooltip
+
+<Tooltip Content=""Saves your changes"" Placement=""TooltipPlacement.Bottom"">
+    <SubmitButton Text=""Save"" IsPrimary=""true"" />
+</Tooltip>";
+}

@@ -346,6 +346,188 @@ Supports mouse wheel for increment/decrement.
 
 ---
 
+## DatePicker and Calendar
+
+Namespace: `AppsByTAP.BlazorFluentUI.Components.DatePicker`
+
+### Shared Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `SelectedDate` | `DateTime?` | `null` | Chosen date (supports `@bind-SelectedDate`) |
+| `DisplayDate` | `DateTime?` | `null` | Month shown (supports `@bind-DisplayDate`) |
+| `DisplayDateStart` / `DisplayDateEnd` | `DateTime?` | `null` | Inclusive limits |
+| `BlackoutDates` | `IEnumerable<CalendarDateRange>` | `null` | Days that cannot be chosen |
+| `FirstDayOfWeek` | `DayOfWeek?` | `null` | Null follows the culture |
+| `IsTodayHighlighted` | `bool` | `true` | Mark today |
+| `Culture` | `CultureInfo` | `null` | Null uses the current culture |
+| `Disabled` | `bool` | `false` | Disable the control |
+
+### DatePicker
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `Label` | `string` | — | Label above the box |
+| `PlaceHolder` | `string` | `"Select a date"` | Empty-box text |
+| `Width` | `string` | `"300px"` | CSS width |
+| `SelectedDateFormat` | `DatePickerFormat` | `Long` | `Long` or `Short` |
+| `IsDropDownOpen` | `bool` | `false` | Programmatic open/close (supports `@bind-IsDropDownOpen`) |
+| `CalendarOpened` / `CalendarClosed` | `EventCallback` | — | Popup events |
+| `DateValidationError` | `EventCallback<DatePickerDateValidationErrorEventArgs>` | — | Typed text was refused |
+
+### Calendar
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `DisplayMode` | `CalendarMode` | `Month` | `Month`, `Year`, `Decade` (supports `@bind-DisplayMode`) |
+| `OnDateActivated` | `EventCallback<DateTime>` | — | A day was chosen, even if already selected |
+
+### Example
+
+```razor
+<DatePicker Label="Appointment"
+            DisplayDateStart="DateTime.Today"
+            BlackoutDates="holidays"
+            @bind-SelectedDate="appointment" />
+
+@code {
+    private DateTime? appointment;
+
+    private readonly List<CalendarDateRange> holidays = new()
+    {
+        new CalendarDateRange(new DateTime(2027, 1, 1)),
+        new CalendarDateRange(new DateTime(2027, 12, 24), new DateTime(2027, 12, 26))
+    };
+}
+```
+
+---
+
+## Dialog
+
+Namespace: `AppsByTAP.BlazorFluentUI.Components.Dialog`
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `IsOpen` | `bool` | `false` | Open state (supports `@bind-IsOpen`) |
+| `Title` / `SubText` | `string` | — | Title and the message under it |
+| `ChildContent` / `Footer` | `RenderFragment` | — | Body and action buttons |
+| `IsBlocking` | `bool` | `false` | A click outside does not close it (Escape still does) |
+| `IsAlert` | `bool` | `false` | `role="alertdialog"` |
+| `ShowCloseButton` | `bool` | `false` | X button in the header |
+| `MinWidth` / `MaxWidth` | `string` | `"288px"` / `"340px"` | CSS width limits |
+| `OnDismiss` | `EventCallback` | — | Escape, X, or outside click |
+
+`IDialogService` (register `builder.Services.AddScoped<IDialogService, DialogService>()` and render one `<DialogHost />`) offers `ConfirmAsync`, `AlertAsync`, and `ShowAsync(DialogOptions)`, each completing with `true` only for the confirm button.
+
+```razor
+<Dialog @bind-IsOpen="open" Title="Discard draft?" SubText="Your changes will be lost.">
+    <Footer>
+        <SubmitButton Text="Discard" IsPrimary="true" OnClick="Discard" />
+        <SubmitButton Text="Cancel" OnClick="() => open = false" />
+    </Footer>
+</Dialog>
+
+@code {
+    // Or from code:
+    async Task DeleteAsync() { if (await DialogService.ConfirmAsync("Delete?", "This cannot be undone.", "Delete", "Keep")) { /* ... */ } }
+}
+```
+
+---
+
+## Panel
+
+Namespace: `AppsByTAP.BlazorFluentUI.Components.Panel`
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `IsOpen` | `bool` | `false` | Open state (supports `@bind-IsOpen`) |
+| `HeaderText` / `Header` | `string` / `RenderFragment` | — | Title; `Header` wins |
+| `ChildContent` / `Footer` | `RenderFragment` | — | Scrolling body and pinned footer |
+| `PanelSize` | `PanelSize` | `Small` | 340, 644, 940, 1366px, or `Custom` |
+| `Width` | `string` | `"340px"` | Used only with `PanelSize.Custom` |
+| `Position` | `PanelPosition` | `Right` | `Right` or `Left` |
+| `IsBlocking` | `bool` | `true` | Dim and block the page, lock scrolling, trap Tab |
+| `CanLightDismiss` | `bool` | `true` | A click outside closes it |
+| `ShowCloseButton` | `bool` | `true` | X button in the header |
+| `OnDismiss` | `EventCallback` | — | Close button, Escape, or outside click |
+
+---
+
+## ContextualMenu
+
+Namespace: `AppsByTAP.BlazorFluentUI.Components.ContextualMenu`
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `Items` | `List<ContextualMenuItem>` | — | Entries |
+| `ChildContent` | `RenderFragment` | — | Right-clicking it opens the menu at the pointer |
+| `IsOpen` | `bool` | `false` | Open state (supports `@bind-IsOpen`) |
+| `TargetID` | `string` | — | DOM id of the element it opens next to |
+| `Placement` | `ContextualMenuPlacement` | `BottomStart` | Flips to stay in the window |
+| `OnItemClick` | `EventCallback<ContextualMenuItem>` | — | After a command is chosen |
+| `MinWidth` | `string` | `"180px"` | Minimum menu width |
+| `AriaLabel` | `string` | — | Defaults to the target's label |
+
+`ContextualMenuItem` properties: `Key`, `Text`, `SecondaryText`, `Icon`, `ItemType` (`Normal`, `Divider`, `Header`), `Disabled`, `CanCheck`, `IsChecked`, `Href`, `Target`, `SubMenuItems`, `Data`, `OnClick`.
+
+```razor
+@* Right-click menu *@
+<ContextualMenu Items="items" OnItemClick="Chosen">
+    <div tabindex="0">Right-click me</div>
+</ContextualMenu>
+
+@* Drop-down menu *@
+<button type="button" id="file-menu" @onclick="() => open = !open">File</button>
+<ContextualMenu TargetID="file-menu" Items="items" @bind-IsOpen="open" />
+```
+
+---
+
+## Tooltip
+
+Namespace: `AppsByTAP.BlazorFluentUI.Components.Tooltip`
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `ChildContent` | `RenderFragment` | — | The element described |
+| `Content` / `ContentTemplate` | `string` / `RenderFragment` | — | Tooltip text or markup; template wins |
+| `Placement` | `TooltipPlacement` | `Top` | Flips when there is no room |
+| `ShowDelay` / `HideDelay` | `int` | `300` / `150` | Milliseconds |
+| `IsOpen` | `bool` | `false` | Supports `@bind-IsOpen` |
+| `Disabled` | `bool` | `false` | Never show |
+| `MaxWidth` | `string` | `"364px"` | Bubble max width |
+
+```razor
+<Tooltip Content="Save your changes"><SubmitButton Text="Save" /></Tooltip>
+```
+
+---
+
+## MessageBar
+
+Namespace: `AppsByTAP.BlazorFluentUI.Components.MessageBar`
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `ChildContent` | `RenderFragment` | — | The message |
+| `MessageBarType` | `MessageBarType` | `Info` | `Info`, `Error`, `Blocked`, `SevereWarning`, `Success`, `Warning` |
+| `Actions` | `RenderFragment` | — | Buttons shown with the message |
+| `IsMultiline` | `bool` | `true` | `false` keeps one line |
+| `Truncated` | `bool` | `false` | One line with an expand button |
+| `IsOpen` | `bool` | `true` | Supports `@bind-IsOpen` |
+| `CanDismiss` | `bool` | `false` | Close button |
+| `OnDismiss` | `EventCallback` | — | User closed the bar |
+
+```razor
+<MessageBar MessageBarType="MessageBarType.Error" CanDismiss="true" @bind-IsOpen="showError">
+    The server could not be reached.
+</MessageBar>
+```
+
+---
+
 ## Tabs
 
 **Namespace:** `AppsByTAP.BlazorFluentUI.Components.Tabs`

@@ -1,0 +1,150 @@
+@page "/components/dialog"
+@using AppsByTAP.BlazorFluentUI.Components.Dialog
+@using AppsByTAP.BlazorFluentUI.Components.Button
+@using AppsByTAP.BlazorFluentUI.Components.TextField
+@inject IDialogService DialogService
+
+<PageTitle>Dialog</PageTitle>
+
+<h1>Dialog Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Declarative</h3>
+            <p>Title, message, content and footer buttons.</p>
+            <SubmitButton Text="Rename file" OnClick="() => _renameOpen = true" />
+        </div>
+
+        <div class="demo-card">
+            <h3>Blocking with close button</h3>
+            <p>A click outside does nothing; Escape and the X still close it.</p>
+            <SubmitButton Text="Open blocking dialog" OnClick="() => _blockingOpen = true" />
+        </div>
+
+        <div class="demo-card">
+            <h3>ConfirmAsync from code</h3>
+            <p>IDialogService returns true for the confirm button.</p>
+            <SubmitButton Text="Delete item" OnClick="ConfirmDeleteAsync" />
+        </div>
+
+        <div class="demo-card">
+            <h3>AlertAsync from code</h3>
+            <p>One button; awaits until it closes.</p>
+            <SubmitButton Text="Show alert" OnClick="ShowAlertAsync" />
+        </div>
+    </div>
+
+    <p>Result: <strong>@(_result ?? "nothing yet")</strong></p>
+</section>
+
+<Dialog @bind-IsOpen="_renameOpen" Title="Rename file" SubText="Choose a new name. The extension stays the same.">
+    <ChildContent>
+        <TextField Label="Name" @bind-Value="_fileName" />
+    </ChildContent>
+    <Footer>
+        <SubmitButton Text="Rename" IsPrimary="true" OnClick="Rename" />
+        <SubmitButton Text="Cancel" OnClick="() => _renameOpen = false" />
+    </Footer>
+</Dialog>
+
+<Dialog @bind-IsOpen="_blockingOpen" Title="Unsaved changes" SubText="Leave this page without saving?"
+        IsBlocking="true" ShowCloseButton="true" OnDismiss="@(() => _result = "Blocking dialog dismissed")">
+    <Footer>
+        <SubmitButton Text="Leave" IsPrimary="true" OnClick="@(() => Close("Left the page"))" />
+        <SubmitButton Text="Stay" OnClick="@(() => Close("Stayed"))" />
+    </Footer>
+</Dialog>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>Dialog is a modal window for a short decision. It dims the page, locks its scrolling, keeps Tab inside, and gives focus back to the button that opened it. Escape closes it.</p>
+    <p>For a quick confirm or alert from code, register <code>IDialogService</code> and render one <code>&lt;DialogHost /&gt;</code> in the main layout:</p>
+    <pre class="code-block"><code>builder.Services.AddScoped&lt;IDialogService, DialogService&gt;();</code></pre>
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>IsOpen</code></td><td>bool</td><td>false</td><td>Open state (two-way binding)</td></tr>
+            <tr><td><code>Title</code></td><td>string</td><td>—</td><td>Dialog title</td></tr>
+            <tr><td><code>SubText</code></td><td>string</td><td>—</td><td>Message under the title</td></tr>
+            <tr><td><code>ChildContent</code></td><td>RenderFragment</td><td>—</td><td>Body content</td></tr>
+            <tr><td><code>Footer</code></td><td>RenderFragment</td><td>—</td><td>Action buttons</td></tr>
+            <tr><td><code>IsBlocking</code></td><td>bool</td><td>false</td><td>A click outside does not close it</td></tr>
+            <tr><td><code>IsAlert</code></td><td>bool</td><td>false</td><td>Uses role="alertdialog"</td></tr>
+            <tr><td><code>ShowCloseButton</code></td><td>bool</td><td>false</td><td>Shows an X button</td></tr>
+            <tr><td><code>MinWidth</code> / <code>MaxWidth</code></td><td>string</td><td>288px / 340px</td><td>CSS width limits</td></tr>
+            <tr><td><code>OnDismiss</code></td><td>EventCallback</td><td>—</td><td>Fires on Escape, the X, or a click outside</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="component-section">
+    <h2>Source Code</h2>
+    <pre class="code-block"><code>@SourceCode</code></pre>
+</section>
+
+@code {
+    private bool _renameOpen;
+    private bool _blockingOpen;
+    private string _fileName = "Quarterly report";
+    private string _result;
+
+    private void Rename()
+    {
+        _result = $"Renamed to \"{_fileName}\"";
+        _renameOpen = false;
+    }
+
+    private void Close(string result)
+    {
+        _result = result;
+        _blockingOpen = false;
+    }
+
+    private async Task ConfirmDeleteAsync()
+    {
+        var confirmed = await DialogService.ShowAsync(new DialogOptions
+        {
+            Title = "Delete item?",
+            Message = "This item will be removed for everyone. This cannot be undone.",
+            ConfirmText = "Delete",
+            CancelText = "Keep",
+            FocusCancel = true
+        });
+
+        _result = confirmed ? "Deleted" : "Kept";
+    }
+
+    private async Task ShowAlertAsync()
+    {
+        await DialogService.AlertAsync("Saved", "Your changes were saved.");
+        _result = "Alert closed";
+    }
+
+    private const string SourceCode = @"@using AppsByTAP.BlazorFluentUI.Components.Dialog
+@inject IDialogService DialogService
+
+<Dialog @bind-IsOpen=""open"" Title=""Rename file"" SubText=""Choose a new name."">
+    <ChildContent><TextField Label=""Name"" @bind-Value=""name"" /></ChildContent>
+    <Footer>
+        <SubmitButton Text=""Rename"" IsPrimary=""true"" OnClick=""Rename"" />
+        <SubmitButton Text=""Cancel"" OnClick=""() => open = false"" />
+    </Footer>
+</Dialog>
+
+@code {
+    async Task DeleteAsync()
+    {
+        if (await DialogService.ConfirmAsync(""Delete item?"", ""This cannot be undone."", ""Delete"", ""Keep""))
+        {
+            // delete
+        }
+    }
+}";
+}

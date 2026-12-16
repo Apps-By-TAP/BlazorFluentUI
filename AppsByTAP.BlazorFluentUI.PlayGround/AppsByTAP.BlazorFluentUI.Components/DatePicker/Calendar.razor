@@ -1,0 +1,54 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.DatePicker
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@inherits BaseComponentViewModel
+
+<div @ref="_root" id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="calendar @(Disabled ? "calendar-disabled" : "") @ClassName" style="@Style">
+    <div class="calendar-header">
+        <button type="button" class="calendar-title" id="@_titleId" aria-live="polite" disabled="@Disabled"
+                aria-disabled="@(_mode == CalendarMode.Decade ? "true" : null)" @onclick="ZoomOutFromHeaderAsync">@Title</button>
+        <button type="button" class="calendar-nav" aria-label="@PreviousLabel" disabled="@Disabled"
+                aria-disabled="@(CanMove(-1) ? null : "true")" @onclick="() => MovePeriodAsync(-1)">
+            <Icon IconType="IconTypes.ChevronUp" />
+        </button>
+        <button type="button" class="calendar-nav" aria-label="@NextLabel" disabled="@Disabled"
+                aria-disabled="@(CanMove(1) ? null : "true")" @onclick="() => MovePeriodAsync(1)">
+            <Icon IconType="IconTypes.ChevronDown" />
+        </button>
+    </div>
+    <div class="calendar-grid @(_mode == CalendarMode.Month ? "calendar-month" : "calendar-large")" role="grid"
+         aria-labelledby="@_titleId" @onkeydown="OnGridKeyDownAsync">
+        @if (_mode == CalendarMode.Month)
+        {
+            <div class="calendar-row" role="row">
+                @foreach (var day in WeekDays)
+                {
+                    <span class="calendar-weekday" role="columnheader" aria-label="@FormattingCulture.DateTimeFormat.GetDayName(day)">
+                        @FormattingCulture.DateTimeFormat.GetShortestDayName(day)
+                    </span>
+                }
+            </div>
+        }
+        @foreach (var row in BuildRows())
+        {
+            <div class="calendar-row" role="row">
+                @foreach (var cell in row)
+                {
+                    @if (cell is null)
+                    {
+                        <div role="gridcell"></div>
+                    }
+                    else
+                    {
+                        <div role="gridcell" aria-selected="@(cell.IsSelected ? "true" : "false")">
+                            <button type="button" class="@cell.CssClass" tabindex="@(cell.IsActive ? "0" : "-1")"
+                                    aria-label="@cell.Label" aria-current="@(cell.IsToday ? "date" : null)"
+                                    aria-disabled="@(cell.IsUnavailable ? "true" : null)" disabled="@Disabled"
+                                    @onclick="cell.Activate">@cell.Text</button>
+                        </div>
+                    }
+                }
+            </div>
+        }
+    </div>
+</div>

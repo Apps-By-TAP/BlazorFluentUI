@@ -1,0 +1,41 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Dialog
+@implements IDisposable
+
+@foreach (var request in DialogService.OpenDialogs)
+{
+    var current = request;
+    var hasCancel = !string.IsNullOrEmpty(current.Options.CancelText);
+    <Dialog @key="current" IsOpen="true" Title="@current.Options.Title" SubText="@current.Options.Message"
+            IsBlocking="current.Options.IsBlocking" IsAlert="current.Options.IsAlert"
+            OnDismiss="() => DialogService.Close(current, false)">
+        <Footer>
+            <button type="button" class="dialog-host-button dialog-host-primary"
+                    autofocus="@(!(hasCancel && current.Options.FocusCancel))"
+                    @onclick="() => DialogService.Close(current, true)">@current.Options.ConfirmText</button>
+            @if (hasCancel)
+            {
+                <button type="button" class="dialog-host-button"
+                        autofocus="@current.Options.FocusCancel"
+                        @onclick="() => DialogService.Close(current, false)">@current.Options.CancelText</button>
+            }
+        </Footer>
+    </Dialog>
+}
+
+@code {
+    [Inject] IDialogService DialogService { get; set; }
+
+    protected override void OnInitialized()
+    {
+        (DialogService as DialogService)?.AttachHost();
+        DialogService.DialogsChanged += OnDialogsChanged;
+    }
+
+    private void OnDialogsChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        DialogService.DialogsChanged -= OnDialogsChanged;
+        (DialogService as DialogService)?.DetachHost();
+    }
+}

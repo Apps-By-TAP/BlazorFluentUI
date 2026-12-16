@@ -1,6 +1,6 @@
 ---
 name: blazor-fluentui
-description: "Build Blazor UIs with the AppsByTAP.BlazorFluentUI component library. Use when: creating Blazor pages, implementing Fluent UI components, setting up theming, adding buttons/dropdowns/modals/forms, switching dark/light themes, customizing palettes, using CSS variables from the theme system."
+description: "Build Blazor UIs with the AppsByTAP.BlazorFluentUI component library. Use when: creating Blazor pages, implementing Fluent UI components, setting up theming, adding buttons/dropdowns/date pickers/calendars/modals/forms, switching dark/light themes, customizing palettes, using CSS variables from the theme system."
 argument-hint: "Describe the UI you want to build (e.g., 'a settings page with a form, dropdown, and dark theme toggle')"
 ---
 
@@ -11,7 +11,7 @@ Build Blazor Server UIs using the AppsByTAP.BlazorFluentUI component library wit
 ## When to Use
 
 - Creating new Blazor pages or layouts that use Fluent UI components
-- Adding buttons, dropdowns, modals, text fields, checkboxes, or other UI controls
+- Adding buttons, dropdowns, date pickers, calendars, modals, text fields, checkboxes, or other UI controls
 - Setting up or customizing the theme system (light/dark mode, custom palettes)
 - Styling components with the theme's CSS custom properties
 - Implementing forms with validation, input masking, or multi-select controls
@@ -33,6 +33,8 @@ This library was built to help WPF developers transition to web development. It 
 | **Toggle**, **CheckBox** | `IsChecked` + `IsCheckedChanged` | `@bind-IsChecked="@_value"` |
 | **DropDown**, **SplitButton**, **ChoiceGroup**, **BlankDropDown** | `SelectedItem` + `SelectedItemChanged` | `@bind-SelectedItem="@_value"` |
 | **TextField**, **SpinButton** | `Value` + `ValueChanged` | `@bind-Value="@_value"` |
+| **DatePicker**, **Calendar** | `SelectedDate` + `SelectedDateChanged` | `@bind-SelectedDate="@_date"` |
+| **Dialog**, **Panel**, **ContextualMenu**, **Tooltip**, **MessageBar** | `IsOpen` + `IsOpenChanged` | `@bind-IsOpen="@_open"` |
 
 Blazor's `@bind-*` sugar automatically generates the `*Changed` callback, so `@bind-IsChecked` works just like `@bind-Value` — but the underlying parameters are named for WPF familiarity, not Blazor convention.
 
@@ -80,6 +82,7 @@ Add to `_Imports.razor` or individual pages as needed:
 @using AppsByTAP.BlazorFluentUI.Components.Button
 @using AppsByTAP.BlazorFluentUI.Components.TextField
 @using AppsByTAP.BlazorFluentUI.Components.DropDown
+@using AppsByTAP.BlazorFluentUI.Components.DatePicker
 @using AppsByTAP.BlazorFluentUI.Components.CheckBox
 @using AppsByTAP.BlazorFluentUI.Components.CheckboxGroup
 @using AppsByTAP.BlazorFluentUI.Components.ChoiceGroup
@@ -88,6 +91,11 @@ Add to `_Imports.razor` or individual pages as needed:
 @using AppsByTAP.BlazorFluentUI.Components.Tabs
 @using AppsByTAP.BlazorFluentUI.Components.Modal
 @using AppsByTAP.BlazorFluentUI.Components.Callout
+@using AppsByTAP.BlazorFluentUI.Components.ContextualMenu
+@using AppsByTAP.BlazorFluentUI.Components.Dialog
+@using AppsByTAP.BlazorFluentUI.Components.MessageBar
+@using AppsByTAP.BlazorFluentUI.Components.Panel
+@using AppsByTAP.BlazorFluentUI.Components.Tooltip
 @using AppsByTAP.BlazorFluentUI.Components.Expander
 @using AppsByTAP.BlazorFluentUI.Components.Spinner
 @using AppsByTAP.BlazorFluentUI.Components.Icon
@@ -121,6 +129,8 @@ Full component API details: [Component Catalog](./references/components.md)
 | `TextField` | `Value`, `Label`, `Mask`, `Type`, `IsMultiLine`, `PlaceHolder`, `Width`, `MaxWidth`, `CharacterLimit` | Text input with masking |
 | `DropDown<T>` | `ItemsSource`, `SelectedItem`, `Label`, `IsMultiSelect`, `Width`, `ItemTemplate` | Single or multi-select dropdown |
 | `BlankDropDown` | `DisplayInfo`, `Content`, `Width` | Unstyled custom dropdown |
+| `DatePicker` | `SelectedDate`, `Label`, `DisplayDateStart`, `DisplayDateEnd`, `BlackoutDates`, `SelectedDateFormat`, `IsDropDownOpen` | Text box with drop-down calendar |
+| `Calendar` | `SelectedDate`, `DisplayDate`, `DisplayMode`, `BlackoutDates`, `FirstDayOfWeek` | Always-visible date grid |
 | `CheckBox` | `Label`, `IsChecked`, `BoxSide` | Checkbox with label positioning |
 | `CheckboxGroup<T>` | `ItemsSource`, `SelectedItems`, `UseToggleSwitches`, `GroupDirection`, `Label` | Multi-checkbox group |
 | `ChoiceGroup<T>` | `SelectedItem`, `SelectedItemChanged`, `Label`, `GroupDirection` | Radio-button group |
@@ -129,6 +139,12 @@ Full component API details: [Component Catalog](./references/components.md)
 | `Tabs` / `Tab` | `Width`, `Height`, `TabContentCanScroll`, `DefaultOpenTab` / `Header`, `Color` | Tabbed container |
 | `Modal` | `ShowWindow`, `Header`, `Content`, `CanLightDismiss`, `ShowHeader`, `Width` | Modal dialog |
 | `Callout` | `IsOpen`, `Width`, `CanLightDismiss`, `TargetID` | Positioned popup |
+| `Dialog` | `IsOpen`, `Title`, `SubText`, `Footer`, `IsBlocking`, `IsAlert`, `ShowCloseButton` | Modal decision window; focus trap, Escape closes |
+| `DialogHost` | — | Renders `IDialogService` dialogs; one per layout |
+| `Panel` | `IsOpen`, `HeaderText`, `Footer`, `PanelSize`, `Position`, `IsBlocking`, `CanLightDismiss` | Side drawer |
+| `ContextualMenu` | `ChildContent`, `Items`, `OnItemClick`, `IsOpen`, `TargetID`, `Placement` | Right-click menu around content, or button drop-down menu |
+| `Tooltip` | `Content`, `ContentTemplate`, `Placement`, `ShowDelay`, `HideDelay` | Wraps the element it describes |
+| `MessageBar` | `MessageBarType`, `Actions`, `IsMultiline`, `Truncated`, `CanDismiss`, `IsOpen` | Status banner |
 | `Expander` | `Header`, `ChildContent`, `IsOpen` | Collapsible section |
 | `Spinner` | `Label`, `Size`, `Position`, `IsLoading` | Loading indicator |
 | `Icon` | `IconType` (60+ FabricMDL2 icons) | Fabric icon |
@@ -230,6 +246,8 @@ Most components support `@bind-` syntax:
 <CheckBox @bind-IsChecked="isEnabled" />
 <DropDown ItemsSource="items" @bind-SelectedItem="selected" />
 <Toggle @bind-IsChecked="toggleState" />
+<DatePicker @bind-SelectedDate="dueDate" />
+<Calendar @bind-SelectedDate="day" />
 <Modal @bind-ShowWindow="showModal" />
 <Callout @bind-IsOpen="calloutOpen" />
 ```
@@ -292,6 +310,15 @@ List<DropDownItem<string>> items = new()
 | `SpinnerLabelPosition` | `Top`, `Left`, `Right`, `Bottom` | Spinner |
 | `ChipType` | `Input`, `Filter` | Chip, ChipSet |
 | `DropDownItemType` | `Item`, `Header` | DropDownItem |
+| `CalendarMode` | `Month`, `Year`, `Decade` | Calendar |
+| `DatePickerFormat` | `Long`, `Short` | DatePicker |
+| `TooltipPlacement` | `Top`, `Bottom`, `Left`, `Right` | Tooltip |
+| `MessageBarType` | `Info`, `Error`, `Blocked`, `SevereWarning`, `Success`, `Warning` | MessageBar |
+| `PanelSize` | `Small`, `Medium`, `Large`, `ExtraLarge`, `Custom` | Panel |
+| `PanelPosition` | `Right`, `Left` | Panel |
+| `ContextualMenuItemType` | `Normal`, `Divider`, `Header` | ContextualMenuItem |
+| `ContextualMenuPlacement` | `BottomStart`, `BottomEnd`, `TopStart`, `TopEnd` | ContextualMenu |
+| `DatePickerDateValidationErrorReason` | `InvalidFormat`, `OutOfRange`, `BlackoutDate` | DatePicker |
 | `IconTypes` | 60+ values (AlertSettings, Bank, Calendar, Cancel, CheckMark, ChevronDown, Delete, Edit, Filter, Mail, More, Search, Settings, PowerButton, etc.) | Icon, BaseButton |
 
 ## Full Example: Settings Page

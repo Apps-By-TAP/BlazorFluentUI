@@ -51,6 +51,24 @@ builder.Services.AddSingleton<IThemeProvider>(
 
 The parameterless `ThemeProvider()` constructor selects the dark palette. Pass a palette explicitly when initial appearance matters. See [Theme](components/theme.md) for runtime switching and custom palettes.
 
+## Register the dialog service (optional)
+
+`Dialog` works on its own. To show confirm and alert dialogs from code with `IDialogService`, register the service and render one `DialogHost`, usually in the main layout. Use scoped lifetime so each Blazor Server circuit has its own dialogs:
+
+```csharp
+using AppsByTAP.BlazorFluentUI.Components.Dialog;
+
+builder.Services.AddScoped<IDialogService, DialogService>();
+```
+
+```razor
+@using AppsByTAP.BlazorFluentUI.Components.Dialog
+
+<DialogHost />
+```
+
+Calls to `IDialogService` throw `InvalidOperationException` while no `DialogHost` is rendered. See [DialogHost](components/dialog-host.md).
+
 ## Load Fabric icons
 
 Add the bundled stylesheet to the host page or document head:
@@ -58,6 +76,16 @@ Add the bundled stylesheet to the host page or document head:
 ```html
 <link href="_content/AppsByTAP.BlazorFluentUI.Components/css/fabric-icons-inline.css" rel="stylesheet" />
 ```
+
+## Load component styles
+
+Link the application's scoped CSS bundle, which includes the library's component styles. Replace `MyApp` with your assembly name:
+
+```html
+<link href="MyApp.styles.css" rel="stylesheet" />
+```
+
+## JavaScript modules
 
 Components import their own JavaScript modules through Razor class library URLs; do not copy those files into the host. Masking loads `Mask.js`, which in turn depends on the bundled IMask script.
 

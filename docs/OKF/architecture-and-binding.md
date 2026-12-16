@@ -32,7 +32,12 @@ The library deliberately favors descriptive WPF-style state names:
 | DropDown/ChoiceGroup/SplitButton | `SelectedItem` | `SelectedItemChanged` | `@bind-SelectedItem` |
 | Multi-select DropDown | `SelectedItems` | `SelectedItemsChanged` | `@bind-SelectedItems` |
 | Overlay/Expander | `IsOpen` | `IsOpenChanged` | `@bind-IsOpen` |
+| Dialog/Panel/ContextualMenu/Tooltip/MessageBar | `IsOpen` | `IsOpenChanged` | `@bind-IsOpen` |
 | Modal | `ShowWindow` | `ShowWindowChanged` | `@bind-ShowWindow` |
+| DatePicker/Calendar | `SelectedDate` | `SelectedDateChanged` | `@bind-SelectedDate` |
+| DatePicker/Calendar view | `DisplayDate` | `DisplayDateChanged` | `@bind-DisplayDate` |
+| DatePicker popup | `IsDropDownOpen` | `IsDropDownOpenChanged` | `@bind-IsDropDownOpen` |
+| Calendar view | `DisplayMode` | `DisplayModeChanged` | `@bind-DisplayMode` |
 | Whole SpinButton | `WholeValue` | `WholeValueChanged` | `@bind-WholeValue` |
 | Decimal SpinButton | `DecimalValue` | `DecimalValueChanged` | `@bind-DecimalValue` |
 | Text inputs/InputBase | `Value` | `ValueChanged` | `@bind-Value` |
@@ -58,11 +63,11 @@ Nullable reference types are not enabled consistently in the library. A C# decla
 
 ## Events and side effects
 
-Several state parameters use setters that invoke callbacks, producing BL0007 analyzer warnings. Several internal handlers are `async void`. Consumers should avoid reassigning state redundantly and must handle exceptions inside their own callbacks. Current behavior is documented rather than refactored in 0.1.0.
+Several state parameters use setters that invoke callbacks, producing BL0007 analyzer warnings. Several internal handlers are `async void`. Consumers should avoid reassigning state redundantly and must handle exceptions inside their own callbacks. Current behavior is documented rather than refactored in 0.1.0. `DatePicker`, `Calendar`, `Dialog`, `Panel`, `ContextualMenu`, and `Tooltip` do not share this pattern: their state parameters are auto-properties, a passed value is applied only when it changes, and callbacks are invoked from event handlers.
 
 ## Accessibility baseline
 
-Many button, checkbox, toggle, tab, and expander surfaces use `div` markup rather than native interactive elements. Do not assume keyboard activation, focus management, ARIA state, or native disabled behavior. Modal/callout components do not provide a complete focus trap. Treat each page's accessibility section as a minimum implementation warning.
+Many button, checkbox, toggle, tab, and expander surfaces use `div` markup rather than native interactive elements. Do not assume keyboard activation, focus management, ARIA state, or native disabled behavior. Modal/callout components do not provide a complete focus trap. Treat each page's accessibility section as a minimum implementation warning. [DatePicker](components/date-picker.md) and [Calendar](components/calendar.md) are exceptions: they use native buttons with keyboard navigation, focus management, and ARIA grid and dialog roles. [Dialog](components/dialog.md), [Panel](components/panel.md), [ContextualMenu](components/contextual-menu.md), [Tooltip](components/tooltip.md), and [MessageBar](components/message-bar.md) are also exceptions: they use native buttons, ARIA dialog, menu, tooltip, and live-region roles, and the overlays move, trap, and restore focus and close on Escape.
 
 ## Styling
 

@@ -1,0 +1,46 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Panel
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@inherits BaseComponentViewModel
+
+@if (_isOpen)
+{
+    @if (HasOverlay)
+    {
+        <div class="panel-overlay @(IsBlocking ? "panel-overlay-dim" : "")" style="z-index: @_layer;" @onclick="OnOverlayClickAsync"></div>
+    }
+    <div @ref="_surface" id="@(string.IsNullOrEmpty(ID) ? null : ID)"
+         class="panel-surface panel-@(Position == PanelPosition.Left ? "left" : "right") @ClassName"
+         style="z-index: @(_layer + 1); width: @EffectiveWidth; @Style"
+         role="dialog" aria-modal="@(IsBlocking ? "true" : null)"
+         aria-labelledby="@(HasHeader ? _headerId : null)" aria-label="@(HasHeader ? null : AriaLabel)"
+         tabindex="-1" @onkeydown="OnKeyDownAsync" @onkeydown:stopPropagation="true">
+        <div class="panel-header">
+            <div id="@_headerId" class="panel-title">
+                @if (Header is not null)
+                {
+                    @Header
+                }
+                else
+                {
+                    @HeaderText
+                }
+            </div>
+            @if (ShowCloseButton)
+            {
+                <button type="button" class="panel-close" aria-label="@CloseButtonAriaLabel" @onclick="DismissAsync">
+                    <Icon IconType="IconTypes.Cancel" />
+                </button>
+            }
+        </div>
+        <div class="panel-body">
+            @ChildContent
+        </div>
+        @if (Footer is not null)
+        {
+            <div class="panel-footer">
+                @Footer
+            </div>
+        }
+    </div>
+}

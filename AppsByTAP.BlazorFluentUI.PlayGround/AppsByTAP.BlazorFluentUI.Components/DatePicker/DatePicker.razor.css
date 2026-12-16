@@ -1,0 +1,87 @@
+.date-picker {
+    display: block;
+}
+
+.date-picker-anchor {
+    position: relative;
+}
+
+.date-picker-field {
+    display: flex;
+    align-items: stretch;
+    box-sizing: border-box;
+    height: 32px;
+    border: 1px solid var(--semanticColors-InputBorder);
+    border-radius: 2px;
+    background-color: var(--semanticColors-InputBackground);
+}
+
+.date-picker-field:hover:not(.date-picker-disabled) {
+    border-color: var(--semanticColors-InputBorderHovered);
+}
+
+.date-picker-field:focus-within:not(.date-picker-disabled) {
+    border-color: var(--semanticColors-InputFocusBorderAlt);
+}
+
+.date-picker-field.invalid,
+.date-picker-field.invalid:hover {
+    border-color: var(--semanticTextColors-ErrorText);
+}
+
+.date-picker-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 8px;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: var(--semanticTextColors-InputText);
+    font: inherit;
+}
+
+.date-picker-input::placeholder {
+    color: var(--semanticTextColors-InputPlaceholderText);
+}
+
+.date-picker-toggle {
+    padding: 0 8px;
+    border: none;
+    background-color: transparent;
+    color: var(--semanticTextColors-InputText);
+    cursor: pointer;
+}
+
+.date-picker-toggle:focus-visible {
+    outline: 2px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}
+
+.date-picker-disabled {
+    border-color: transparent;
+    background-color: var(--semanticColors-DisabledBackground);
+}
+
+.date-picker-disabled .date-picker-input,
+.date-picker-disabled .date-picker-toggle {
+    color: var(--semanticTextColors-DisabledText);
+    cursor: default;
+}
+
+/* Hidden until DatePicker.js has chosen which way it opens. */
+.date-picker-popup {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    visibility: hidden;
+}
+
+.date-picker-popup-above {
+    top: auto;
+    bottom: 100%;
+}
+
+.date-picker-popup-end {
+    left: auto;
+    right: 0;
+}

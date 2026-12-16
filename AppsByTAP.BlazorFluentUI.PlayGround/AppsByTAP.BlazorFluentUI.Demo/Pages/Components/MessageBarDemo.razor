@@ -1,0 +1,100 @@
+@page "/components/messagebar"
+@using AppsByTAP.BlazorFluentUI.Components.MessageBar
+@using AppsByTAP.BlazorFluentUI.Components.Button
+
+<PageTitle>MessageBar</PageTitle>
+
+<h1>MessageBar Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+
+    <h3>Types</h3>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+        <MessageBar>Info: your session is about to expire.</MessageBar>
+        <MessageBar MessageBarType="MessageBarType.Success">Success: the file was uploaded.</MessageBar>
+        <MessageBar MessageBarType="MessageBarType.Warning">Warning: the report uses data from yesterday.</MessageBar>
+        <MessageBar MessageBarType="MessageBarType.SevereWarning">Severe warning: this action deletes every version.</MessageBar>
+        <MessageBar MessageBarType="MessageBarType.Error">Error: the server could not be reached.</MessageBar>
+        <MessageBar MessageBarType="MessageBarType.Blocked">Blocked: your administrator turned this feature off.</MessageBar>
+    </div>
+
+    <h3>Dismissible</h3>
+    @if (_dismissibleOpen)
+    {
+        <MessageBar MessageBarType="MessageBarType.Success" CanDismiss="true" @bind-IsOpen="_dismissibleOpen" OnDismiss="() => _dismissCount++">
+            Close me with the button at the right.
+        </MessageBar>
+    }
+    else
+    {
+        <p>Dismissed @_dismissCount time(s). <SubmitButton Text="Show again" OnClick="() => _dismissibleOpen = true" /></p>
+    }
+
+    <h3>Single line with actions</h3>
+    <MessageBar MessageBarType="MessageBarType.Warning" IsMultiline="false" CanDismiss="true">
+        <ChildContent>An update is ready. Restart to finish installing it.</ChildContent>
+        <Actions>
+            <SubmitButton Text="Restart" />
+            <SubmitButton Text="Later" />
+        </Actions>
+    </MessageBar>
+
+    <h3>Truncated</h3>
+    <div style="max-width: 480px;">
+        <MessageBar IsMultiline="false" Truncated="true">
+            This message is too long to fit on one line, so it is cut off with an ellipsis. Use the arrow button to read the rest of it, and again to fold it.
+        </MessageBar>
+    </div>
+
+    <h3>Multiline with actions</h3>
+    <MessageBar MessageBarType="MessageBarType.Error">
+        <ChildContent>
+            We could not save your changes because another user changed the same record. Copy your changes, reload the page, and apply them again.
+        </ChildContent>
+        <Actions>
+            <SubmitButton Text="Reload" IsPrimary="true" />
+            <SubmitButton Text="Copy my changes" />
+        </Actions>
+    </MessageBar>
+</section>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>MessageBar shows a banner with an information, success, warning or error message. Error, blocked and severe warning messages use role="alert" so screen readers announce them at once; the others use role="status".</p>
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>ChildContent</code></td><td>RenderFragment</td><td>—</td><td>The message</td></tr>
+            <tr><td><code>MessageBarType</code></td><td>MessageBarType</td><td>Info</td><td>Info, Error, Blocked, SevereWarning, Success or Warning</td></tr>
+            <tr><td><code>Actions</code></td><td>RenderFragment</td><td>—</td><td>Buttons shown with the message</td></tr>
+            <tr><td><code>IsMultiline</code></td><td>bool</td><td>true</td><td>Wrap long text; false keeps one line</td></tr>
+            <tr><td><code>Truncated</code></td><td>bool</td><td>false</td><td>On one line, adds an expand button</td></tr>
+            <tr><td><code>IsOpen</code></td><td>bool</td><td>true</td><td>Whether the bar is shown (two-way binding)</td></tr>
+            <tr><td><code>CanDismiss</code></td><td>bool</td><td>false</td><td>Shows a close button</td></tr>
+            <tr><td><code>OnDismiss</code></td><td>EventCallback</td><td>—</td><td>Fires when the user closes the bar</td></tr>
+            <tr><td><code>DismissButtonAriaLabel</code></td><td>string</td><td>Close</td><td>Accessible name of the close button</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="component-section">
+    <h2>Source Code</h2>
+    <pre class="code-block"><code>@SourceCode</code></pre>
+</section>
+
+@code {
+    private bool _dismissibleOpen = true;
+    private int _dismissCount;
+
+    private const string SourceCode = @"@using AppsByTAP.BlazorFluentUI.Components.MessageBar
+
+<MessageBar MessageBarType=""MessageBarType.Error"" CanDismiss=""true"" @bind-IsOpen=""showError"">
+    <ChildContent>The server could not be reached.</ChildContent>
+    <Actions><SubmitButton Text=""Retry"" OnClick=""Retry"" /></Actions>
+</MessageBar>";
+}

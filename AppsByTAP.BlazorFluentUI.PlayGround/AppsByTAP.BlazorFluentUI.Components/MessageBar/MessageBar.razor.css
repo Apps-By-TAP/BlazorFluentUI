@@ -1,0 +1,128 @@
+.message-bar {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 32px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--semanticTextColors-BodyText);
+    background-color: var(--palette-NeutralLighter);
+    overflow-wrap: break-word;
+}
+
+.message-bar-content {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.message-bar-icon {
+    display: flex;
+    flex-shrink: 0;
+    padding: 8px 0 8px 12px;
+    color: var(--palette-NeutralSecondary);
+}
+
+.message-bar-icon svg {
+    display: block;
+    margin-top: 2px;
+}
+
+.message-bar-text {
+    flex: 1;
+    min-width: 0;
+    margin: 8px 12px;
+}
+
+.message-bar-single .message-bar-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.message-bar-single.message-bar-expanded .message-bar-text {
+    white-space: normal;
+    overflow: visible;
+}
+
+.message-bar-button {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--semanticTextColors-BodyText);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.message-bar-button:hover {
+    background-color: var(--semanticColors-ButtonBackgroundHovered);
+}
+
+.message-bar-button:active {
+    background-color: var(--semanticColors-ButtonBackgroundPressed);
+}
+
+.message-bar-button:focus-visible {
+    outline: 1px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}
+
+.message-bar-actions-single {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 12px 4px 0;
+}
+
+.message-bar-actions-multi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 0 12px 8px 12px;
+}
+
+.message-bar-error,
+.message-bar-blocked {
+    background-color: var(--semanticColors-ErrorBackground);
+}
+
+.message-bar-error .message-bar-icon,
+.message-bar-blocked .message-bar-icon {
+    color: var(--semanticTextColors-ErrorText);
+}
+
+.message-bar-severe-warning {
+    background-color: var(--semanticColors-BlockingBackground);
+}
+
+.message-bar-severe-warning .message-bar-icon {
+    color: var(--palette-Orange);
+}
+
+/* The dark theme's warning background is a bright yellow that body text cannot be read on,
+   so blend it with the page background. */
+.message-bar-warning {
+    background-color: var(--semanticColors-WarningBackground);
+    background-color: color-mix(in srgb, var(--semanticColors-WarningBackground) 50%, var(--semanticColors-BodyBackground));
+}
+
+.message-bar-warning .message-bar-icon {
+    color: var(--semanticTextColors-BodyText);
+}
+
+.message-bar-success {
+    background-color: var(--semanticColors-SuccessBackground);
+}
+
+.message-bar-success .message-bar-icon {
+    color: var(--semanticTextColors-SuccessText);
+}

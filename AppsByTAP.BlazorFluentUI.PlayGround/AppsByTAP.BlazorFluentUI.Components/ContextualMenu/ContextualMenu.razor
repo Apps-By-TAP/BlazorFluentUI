@@ -1,0 +1,118 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.ContextualMenu
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@using AppsByTAP.BlazorFluentUI.Components.LightDismiss
+@inherits BaseComponentViewModel
+
+@if (ChildContent is not null)
+{
+    <div class="cm-area" @oncontextmenu="OnContextMenuAsync"
+         @oncontextmenu:preventDefault="HasItems" @oncontextmenu:stopPropagation="HasItems">
+        @ChildContent
+    </div>
+}
+
+@if (_isOpen)
+{
+    <div @ref="_root" class="cm-root">
+        <LightDismiss IsOpen="true" Layer="@_layer" OnClose="DismissAsync" />
+        @RenderLevel(Items, 0, null)
+        @for (var level = 0; level < _openPath.Count; level++)
+        {
+            var parent = _openPath[level];
+            @RenderLevel(parent.SubMenuItems, level + 1, parent)
+        }
+    </div>
+}
+
+@code {
+    private RenderFragment RenderLevel(IReadOnlyList<ContextualMenuItem> items, int level, ContextualMenuItem parent) => __builder =>
+    {
+        var showChecks = items != null && items.Any(i => i.CanCheck);
+        var showIcons = items != null && items.Any(i => i.Icon != IconTypes.None);
+        var parentIndex = level == 0 ? -1 : IndexInLevel(level - 1, parent);
+
+        <div @key="parent ?? (object)_rootKey" id="@LevelId(level)"
+             class="cm-menu @(level == 0 ? ClassName : "")"
+             style="z-index: @(_layer + 1 + level); min-width: @MinWidth; @(level == 0 ? Style : "")"
+             role="menu" tabindex="-1"
+             aria-labelledby="@(level == 0 ? RootLabelledBy : ItemId(level - 1, parentIndex))"
+             aria-label="@(level == 0 ? RootLabel : null)"
+             @onmouseenter="() => CancelHover()"
+             @onkeydown="args => OnLevelKeyDownAsync(args, level)" @onkeydown:stopPropagation="true">
+            @if (items != null)
+            {
+                for (var index = 0; index < items.Count; index++)
+                {
+                    var item = items[index];
+                    var itemIndex = index;
+
+                    if (item.ItemType == ContextualMenuItemType.Divider)
+                    {
+                        <div class="cm-divider" role="separator"></div>
+                    }
+                    else if (item.ItemType == ContextualMenuItemType.Header)
+                    {
+                        <div class="cm-header" role="presentation">@item.Text</div>
+                    }
+                    else if (!string.IsNullOrEmpty(item.Href) && !item.Disabled && !item.HasSubMenu)
+                    {
+                        <a id="@ItemId(level, itemIndex)" class="cm-item" role="menuitem" tabindex="-1"
+                           href="@item.Href" target="@item.Target"
+                           @onclick="() => ActivateAsync(level, item)"
+                           @onmouseenter="() => OnItemHoverAsync(level, item)">
+                            @RenderItemContent(item, showChecks, showIcons)
+                        </a>
+                    }
+                    else
+                    {
+                        var expanded = level < _openPath.Count && ReferenceEquals(_openPath[level], item);
+                        <button type="button" id="@ItemId(level, itemIndex)"
+                                class="cm-item @(item.Disabled ? "cm-item-disabled" : "") @(expanded ? "cm-item-expanded" : "")"
+                                role="@(item.CanCheck ? "menuitemcheckbox" : "menuitem")" tabindex="-1"
+                                aria-checked="@(item.CanCheck ? (item.IsChecked ? "true" : "false") : null)"
+                                aria-haspopup="@(item.HasSubMenu ? "menu" : null)"
+                                aria-expanded="@(item.HasSubMenu ? (expanded ? "true" : "false") : null)"
+                                aria-disabled="@(item.Disabled ? "true" : null)"
+                                @onclick="() => ActivateAsync(level, item)"
+                                @onkeydown="args => OnItemKeyDownAsync(args, level, item)"
+                                @onmouseenter="() => OnItemHoverAsync(level, item)">
+                            @RenderItemContent(item, showChecks, showIcons)
+                        </button>
+                    }
+                }
+            }
+        </div>
+    };
+
+    private RenderFragment RenderItemContent(ContextualMenuItem item, bool showChecks, bool showIcons) => __builder =>
+    {
+        if (showChecks)
+        {
+            <span class="cm-check" aria-hidden="true">
+                @if (item.CanCheck && item.IsChecked)
+                {
+                    <Icon IconType="IconTypes.CheckMark" />
+                }
+            </span>
+        }
+        if (showIcons)
+        {
+            <span class="cm-icon" aria-hidden="true">
+                @if (item.Icon != IconTypes.None)
+                {
+                    <Icon IconType="item.Icon" />
+                }
+            </span>
+        }
+        <span class="cm-text">@item.Text</span>
+        if (!string.IsNullOrEmpty(item.SecondaryText))
+        {
+            <span class="cm-secondary" aria-hidden="true">@item.SecondaryText</span>
+        }
+        if (item.HasSubMenu)
+        {
+            <span class="cm-submenu-chevron" aria-hidden="true"><Icon IconType="IconTypes.ChevronDown" /></span>
+        }
+    };
+}
