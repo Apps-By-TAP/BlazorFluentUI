@@ -1,0 +1,33 @@
+@using AppsByTAP.BlazorFluentUI.Components.Toast
+
+@* A custom toast body: it gets its parameters from ToastParameters and closes itself through ToastInstance. *@
+<div style="display: flex; align-items: center; gap: 12px;">
+    <span style="flex: 1;"><strong>@FileName</strong> was deleted.</span>
+    <button type="button" class="undo-button" @onclick="UndoAsync">Undo</button>
+</div>
+
+<style>
+    .undo-button {
+        border: 1px solid var(--semanticColors-ButtonBorder);
+        border-radius: 2px;
+        background-color: var(--semanticColors-ButtonBackground);
+        color: var(--semanticTextColors-ButtonText);
+        padding: 2px 12px;
+        font: inherit;
+        cursor: pointer;
+    }
+</style>
+
+@code {
+    [CascadingParameter] public ToastInstance Toast { get; set; }
+
+    [Parameter] public string FileName { get; set; }
+
+    [Parameter] public EventCallback<string> OnUndo { get; set; }
+
+    private async Task UndoAsync()
+    {
+        await OnUndo.InvokeAsync(FileName);
+        Toast.Close();
+    }
+}

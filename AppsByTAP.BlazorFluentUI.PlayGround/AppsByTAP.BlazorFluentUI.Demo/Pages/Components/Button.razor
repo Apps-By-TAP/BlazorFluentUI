@@ -262,7 +262,7 @@
 <section class="component-section">
     <h2>Source Code</h2>
     <button class="btn-toggle-code" @onclick="() => _showCode = !_showCode">
-        @_showCode ? "Hide Code" : "Show Code"
+        @(_showCode ? "Hide Code" : "Show Code")
     </button>
     
     @if (_showCode)

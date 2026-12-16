@@ -16,10 +16,10 @@
             <p>Mobile-style bottom navigation bar.</p>
             <div class="bottom-nav-demo">
                 <BottomNavigationBar>
-                    <NavigationItem Label="Home" Icon="IconTypes.Mail" />
-                    <NavigationItem Label="Search" Icon="IconTypes.Search" />
-                    <NavigationItem Label="Profile" Icon="IconTypes.Mail" />
-                    <NavigationItem Label="Settings" Icon="IconTypes.Settings" />
+                    <NavigationItem Text="Home" Url="components/bottomnavigationbar" Icon="IconTypes.Mail" />
+                    <NavigationItem Text="Search" Url="components/bottomnavigationbar" Icon="IconTypes.Search" />
+                    <NavigationItem Text="Profile" Url="components/bottomnavigationbar" Icon="IconTypes.Mail" />
+                    <NavigationItem Text="Settings" Url="components/bottomnavigationbar" Icon="IconTypes.Settings" />
                 </BottomNavigationBar>
             </div>
         </div>
@@ -29,10 +29,10 @@
             <p>Bottom navigation with notification badges.</p>
             <div class="bottom-nav-demo">
                 <BottomNavigationBar>
-                    <NavigationItem Label="Messages" Icon="IconTypes.Mail" />
-                    <NavigationItem Label="Notifications" Icon="IconTypes.AlertSolid" />
-                    <NavigationItem Label="Calendar" Icon="IconTypes.Calendar" />
-                    <NavigationItem Label="Tasks" Icon="IconTypes.CheckMark" />
+                    <NavigationItem Text="Messages" Url="components/bottomnavigationbar" Icon="IconTypes.Mail" />
+                    <NavigationItem Text="Notifications" Url="components/bottomnavigationbar" Icon="IconTypes.AlertSolid" />
+                    <NavigationItem Text="Calendar" Url="components/bottomnavigationbar" Icon="IconTypes.Calendar" />
+                    <NavigationItem Text="Tasks" Url="components/bottomnavigationbar" Icon="IconTypes.CheckMark" />
                 </BottomNavigationBar>
             </div>
         </div>
@@ -42,11 +42,11 @@
             <p>Bottom navigation styled as a tab bar.</p>
             <div class="bottom-nav-demo">
                 <BottomNavigationBar>
-                    <NavigationItem Label="Home" Icon="IconTypes.Mail" />
-                    <NavigationItem Label="Explore" Icon="IconTypes.Search" />
-                    <NavigationItem Label="Create" Icon="IconTypes.Cancel" />
-                    <NavigationItem Label="Liked" Icon="IconTypes.FavoriteStar" />
-                    <NavigationItem Label="Profile" Icon="IconTypes.Mail" />
+                    <NavigationItem Text="Home" Url="components/bottomnavigationbar" Icon="IconTypes.Mail" />
+                    <NavigationItem Text="Explore" Url="components/bottomnavigationbar" Icon="IconTypes.Search" />
+                    <NavigationItem Text="Create" Url="components/bottomnavigationbar" Icon="IconTypes.Cancel" />
+                    <NavigationItem Text="Liked" Url="components/bottomnavigationbar" Icon="IconTypes.FavoriteStar" />
+                    <NavigationItem Text="Profile" Url="components/bottomnavigationbar" Icon="IconTypes.Mail" />
                 </BottomNavigationBar>
             </div>
         </div>
@@ -56,11 +56,11 @@
             <p>Bottom navigation for shopping app.</p>
             <div class="bottom-nav-demo">
                 <BottomNavigationBar>
-                    <NavigationItem Label="Shop" Icon="IconTypes.ReceiptProcessing" />
-                    <NavigationItem Label="Categories" Icon="IconTypes.BulletedListText" />
-                    <NavigationItem Label="Cart" Icon="IconTypes.More" />
-                    <NavigationItem Label="Wishlist" Icon="IconTypes.FavoriteStar" />
-                    <NavigationItem Label="Account" Icon="IconTypes.Mail" />
+                    <NavigationItem Text="Shop" Url="components/bottomnavigationbar" Icon="IconTypes.ReceiptProcessing" />
+                    <NavigationItem Text="Categories" Url="components/bottomnavigationbar" Icon="IconTypes.BulletedListText" />
+                    <NavigationItem Text="Cart" Url="components/bottomnavigationbar" Icon="IconTypes.More" />
+                    <NavigationItem Text="Wishlist" Url="components/bottomnavigationbar" Icon="IconTypes.FavoriteStar" />
+                    <NavigationItem Text="Account" Url="components/bottomnavigationbar" Icon="IconTypes.Mail" />
                 </BottomNavigationBar>
             </div>
         </div>
@@ -70,10 +70,10 @@
             <p>Bottom navigation for media application.</p>
             <div class="bottom-nav-demo">
                 <BottomNavigationBar>
-                    <NavigationItem Label="Now Playing" Icon="IconTypes.PlaySolid" />
-                    <NavigationItem Label="Library" Icon="IconTypes.Bank" />
-                    <NavigationItem Label="Browse" Icon="IconTypes.Search" />
-                    <NavigationItem Label="Playlist" Icon="IconTypes.BulletedListText" />
+                    <NavigationItem Text="Now Playing" Url="components/bottomnavigationbar" Icon="IconTypes.PlaySolid" />
+                    <NavigationItem Text="Library" Url="components/bottomnavigationbar" Icon="IconTypes.Bank" />
+                    <NavigationItem Text="Browse" Url="components/bottomnavigationbar" Icon="IconTypes.Search" />
+                    <NavigationItem Text="Playlist" Url="components/bottomnavigationbar" Icon="IconTypes.BulletedListText" />
                 </BottomNavigationBar>
             </div>
         </div>
@@ -133,7 +133,7 @@
         </thead>
         <tbody>
             <tr>
-                <td><code>Label</code></td>
+                <td><code>Text</code></td>
                 <td>string</td>
                 <td>Display label for the navigation item</td>
             </tr>
@@ -150,7 +150,7 @@
 <section class="component-section">
     <h2>Source Code</h2>
     <button class="btn-toggle-code" @onclick="() => _showCode = !_showCode">
-        @_showCode ? "Hide Code" : "Show Code"
+        @(_showCode ? "Hide Code" : "Show Code")
     </button>
     
     @if (_showCode)
@@ -166,8 +166,8 @@
 
 @* Basic Bottom Navigation *@
 <BottomNavigationBar>
-    <NavigationItem Label=""Home"" Icon=""IconTypes.Mail"" />
-    <NavigationItem Label=""Search"" Icon=""IconTypes.Search"" />
-    <NavigationItem Label=""Profile"" Icon=""IconTypes.Mail"" />
+    <NavigationItem Text=""Home"" Icon=""IconTypes.Mail"" />
+    <NavigationItem Text=""Search"" Icon=""IconTypes.Search"" />
+    <NavigationItem Text=""Profile"" Icon=""IconTypes.Mail"" />
 </BottomNavigationBar>";
 }

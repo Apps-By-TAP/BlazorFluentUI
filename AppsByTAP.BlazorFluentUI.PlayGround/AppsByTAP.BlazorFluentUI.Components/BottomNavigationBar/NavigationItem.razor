@@ -33,7 +33,11 @@
 
     private void Navigate()
     {
-        NavigationManager.NavigateTo(Url);
+        // Without a Url there is nowhere to go; NavigateTo(null) would throw.
+        if (!string.IsNullOrEmpty(Url))
+        {
+            NavigationManager.NavigateTo(Url);
+        }
     }
 }
 

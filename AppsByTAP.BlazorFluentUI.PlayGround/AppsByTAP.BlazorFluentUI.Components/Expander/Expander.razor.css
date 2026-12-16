@@ -20,6 +20,14 @@
     transform: rotate(0deg);
 }
 
+/* Keep the header on the same line as the chevron, even when the Header fragment is a block element such as h4. */
+.headerContent {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    cursor: pointer;
+}
+
 .headerContent:hover {
     background-color: var(--semanticColors-ButtonBackgroundHovered);
 }
@@ -31,6 +39,13 @@
     -moz-user-select: none; /* Old versions of Firefox */
     -ms-user-select: none; /* Internet Explorer/Edge */
     font-size: 15px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Headings passed as the Header keep their size but lose their outer margins, so they center on the chevron. */
+.header ::deep :is(h1, h2, h3, h4, h5, h6, p) {
+    margin: 0;
 }
 
 .headerOpen{

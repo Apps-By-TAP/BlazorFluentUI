@@ -39,6 +39,16 @@ Kind: **enum**.
 - `Single`
 - `Multi`
 
+## `AppsByTAP.BlazorFluentUI.Components.Breadcrumb.BreadcrumbItem`
+
+Kind: **class**.
+
+- `Data: object`
+- `Href: string`
+- `Key: string`
+- `OnClick: Func<BreadcrumbItem, Task>`
+- `Text: string`
+
 ## `AppsByTAP.BlazorFluentUI.Components.Button.BaseButtonViewModel`
 
 Kind: **class**.
@@ -203,6 +213,7 @@ Kind: **class**.
 - `HasSubMenu: bool`
 - `Href: string`
 - `Icon: IconTypes`
+- `IconOnly: bool`
 - `IsChecked: bool`
 - `ItemType: ContextualMenuItemType`
 - `Key: string`
@@ -922,6 +933,69 @@ Kind: **class**.
 - `VariantBorderHovered: string`
 - `WarningBackground: string`
 - `WarningHighlight: string`
+
+## `AppsByTAP.BlazorFluentUI.Components.Toast.IToastService`
+
+Kind: **interface**.
+
+No declared public properties, events, or enum members.
+
+## `AppsByTAP.BlazorFluentUI.Components.Toast.ToastInstance`
+
+Kind: **class**.
+
+- `Id: Guid`
+- `Level: ToastLevel?`
+
+## `AppsByTAP.BlazorFluentUI.Components.Toast.ToastLevel`
+
+Kind: **enum**.
+
+- `Info`
+- `Success`
+- `Warning`
+- `Error`
+
+## `AppsByTAP.BlazorFluentUI.Components.Toast.ToastParameters`
+
+Kind: **class**.
+
+- `Count: int`
+- `Item: object`
+
+## `AppsByTAP.BlazorFluentUI.Components.Toast.ToastPosition`
+
+Kind: **enum**.
+
+- `TopLeft`
+- `TopCenter`
+- `TopRight`
+- `BottomLeft`
+- `BottomCenter`
+- `BottomRight`
+
+## `AppsByTAP.BlazorFluentUI.Components.Toast.ToastService`
+
+Kind: **class**.
+
+No declared public properties, events, or enum members.
+
+## `AppsByTAP.BlazorFluentUI.Components.Toast.ToastSettings`
+
+Kind: **class**.
+
+- `AdditionalClasses: string`
+- `DisableTimeout: bool?`
+- `ExtendedTimeout: int?`
+- `Icon: RenderFragment`
+- `OnClick: Func<Task>`
+- `PauseProgressOnHover: bool?`
+- `Position: ToastPosition?`
+- `ShowCloseButton: bool?`
+- `ShowIcon: bool?`
+- `ShowProgressBar: bool?`
+- `Timeout: int?`
+- `Title: string`
 
 ## `AppsByTAP.BlazorFluentUI.Components.Tooltip.TooltipPlacement`
 

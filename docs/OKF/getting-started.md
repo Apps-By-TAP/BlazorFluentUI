@@ -69,6 +69,24 @@ builder.Services.AddScoped<IDialogService, DialogService>();
 
 Calls to `IDialogService` throw `InvalidOperationException` while no `DialogHost` is rendered. See [DialogHost](components/dialog-host.md).
 
+## Register the toast service (optional)
+
+To show toast notifications from code, register `IToastService` and render one `ToastHost`, usually in the main layout. Its parameters (position, timeout, progress bar, queue size and more) are the defaults for every toast:
+
+```csharp
+using AppsByTAP.BlazorFluentUI.Components.Toast;
+
+builder.Services.AddScoped<IToastService, ToastService>();
+```
+
+```razor
+@using AppsByTAP.BlazorFluentUI.Components.Toast
+
+<ToastHost Position="ToastPosition.BottomRight" ShowProgressBar="true" />
+```
+
+Toasts shown before the host renders wait and appear when it does. See [ToastHost](components/toast-host.md).
+
 ## Load Fabric icons
 
 Add the bundled stylesheet to the host page or document head:
@@ -87,7 +105,7 @@ Link the application's scoped CSS bundle, which includes the library's component
 
 ## JavaScript modules
 
-Components import their own JavaScript modules through Razor class library URLs; do not copy those files into the host. Masking loads `Mask.js`, which in turn depends on the bundled IMask script.
+Components import their own JavaScript modules through Razor class library URLs; do not copy those files into the host. Masking loads `Mask.js`, which loads the bundled IMask script itself on first use.
 
 ## Wrap the application
 

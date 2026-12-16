@@ -17,6 +17,7 @@ Blazor's `@bind-*` sugar works with all components — you don't need to manuall
 | **TextField**, **SpinButton** | `Value` + `ValueChanged` | `@bind-Value="@_value"` |
 | **DatePicker**, **Calendar** | `SelectedDate` + `SelectedDateChanged` | `@bind-SelectedDate="@_date"` |
 | **Dialog**, **Panel**, **ContextualMenu**, **Tooltip**, **MessageBar** | `IsOpen` + `IsOpenChanged` | `@bind-IsOpen="@_open"` |
+| **SearchBox** | `Value` + `ValueChanged` | `@bind-Value="@_query"` |
 
 ### Why the Difference?
 
@@ -55,6 +56,11 @@ Standard Blazor components use `Value`/`ValueChanged`, which works well when the
 | **Panel** | Sheet that slides in from the right or left edge, with a scrolling body and pinned footer |
 | **ContextualMenu** | Right-click or button drop-down menu with icons, check items, dividers, headers, links, and submenus |
 | **Tooltip** | Short description shown on hover or keyboard focus |
+| **CommandBar** | Toolbar of commands that moves what does not fit into a "more" menu |
+| **Breadcrumb** | Path of links that folds its middle steps when they do not fit |
+| **SearchBox** | Search box with a clear button, Enter to search and optional search-as-you-type |
+| **ProgressBar** | WPF-style progress bar (`Value`, `Minimum`, `Maximum`, `IsIndeterminate`) |
+| **Toast** | Configurable notifications from code through `IToastService` and `ToastHost`: position, timeouts, progress bar, pause on hover, queueing, custom components |
 | **MessageBar** | Banner for info, success, warning, and error messages, with actions and a dismiss button |
 | **Expander** | Collapsible section with header and chevron indicator |
 | **Tabs** | Tabbed content container with scrollable tab panels |

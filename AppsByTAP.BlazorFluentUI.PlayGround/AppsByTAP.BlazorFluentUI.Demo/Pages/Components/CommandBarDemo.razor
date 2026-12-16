@@ -1,0 +1,83 @@
+@page "/components/commandbar"
+@using AppsByTAP.BlazorFluentUI.Components.CommandBar
+@using AppsByTAP.BlazorFluentUI.Components.ContextualMenu
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+
+<PageTitle>CommandBar</PageTitle>
+
+<h1>CommandBar Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+    <p>Drag the handle at the bottom-right of the box to make it narrower: commands move into the "…" menu from the end. Tab moves into the bar; the arrow keys move between commands.</p>
+    <div class="cb-demo-frame">
+        <CommandBar Items="_items" OverflowItems="_overflowItems" FarItems="_farItems" AriaLabel="File commands" OnItemClick="item => _last = item.Text" />
+    </div>
+    <p>Last command: <strong>@(_last ?? "nothing yet")</strong></p>
+</section>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>CommandBar is a <code>role="toolbar"</code> of commands that uses the same <code>ContextualMenuItem</code> objects as ContextualMenu: icons, check (toggle) items, dividers, links and submenus. <code>IconOnly</code> shows just the icon and uses the text as the accessible name and tooltip.</p>
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>Items</code></td><td>List&lt;ContextualMenuItem&gt;</td><td>—</td><td>Commands at the start; overflow from the end</td></tr>
+            <tr><td><code>OverflowItems</code></td><td>List&lt;ContextualMenuItem&gt;</td><td>—</td><td>Always in the "…" menu</td></tr>
+            <tr><td><code>FarItems</code></td><td>List&lt;ContextualMenuItem&gt;</td><td>—</td><td>Commands at the end; never overflow</td></tr>
+            <tr><td><code>OnItemClick</code></td><td>EventCallback&lt;ContextualMenuItem&gt;</td><td>—</td><td>After any command runs</td></tr>
+            <tr><td><code>AriaLabel</code> / <code>OverflowButtonAriaLabel</code></td><td>string</td><td>Commands / More commands</td><td>Accessible names</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<style>
+    .cb-demo-frame {
+        resize: horizontal;
+        overflow: hidden;
+        width: 100%;
+        min-width: 160px;
+        max-width: 100%;
+        border: 1px solid var(--semanticColors-BodyDivider);
+    }
+</style>
+
+@code {
+    private string _last;
+
+    private readonly List<ContextualMenuItem> _items = new()
+    {
+        new()
+        {
+            Text = "New", Icon = IconTypes.Edit,
+            SubMenuItems = new()
+            {
+                new() { Text = "Email message", Icon = IconTypes.Mail },
+                new() { Text = "Calendar event", Icon = IconTypes.Calendar }
+            }
+        },
+        new() { Text = "Upload", Icon = IconTypes.SyncStatus },
+        new() { Text = "Share", Icon = IconTypes.Mail },
+        new() { ItemType = ContextualMenuItemType.Divider },
+        new() { Text = "Filter", Icon = IconTypes.Filter, CanCheck = true },
+        new() { Text = "Download", Icon = IconTypes.DrillDown },
+        new() { Text = "Delete", Icon = IconTypes.Delete, Disabled = true }
+    };
+
+    private readonly List<ContextualMenuItem> _overflowItems = new()
+    {
+        new() { Text = "Move to…" },
+        new() { Text = "Copy to…" },
+        new() { Text = "Help (link)", Href = "https://github.com/AppsByTAP/BlazorFluentUI", Target = "_blank" }
+    };
+
+    private readonly List<ContextualMenuItem> _farItems = new()
+    {
+        new() { Text = "Sort", Icon = IconTypes.BulletedListText, IconOnly = true },
+        new() { Text = "Settings", Icon = IconTypes.Settings, IconOnly = true }
+    };
+}

@@ -38,6 +38,8 @@ The library deliberately favors descriptive WPF-style state names:
 | DatePicker/Calendar view | `DisplayDate` | `DisplayDateChanged` | `@bind-DisplayDate` |
 | DatePicker popup | `IsDropDownOpen` | `IsDropDownOpenChanged` | `@bind-IsDropDownOpen` |
 | Calendar view | `DisplayMode` | `DisplayModeChanged` | `@bind-DisplayMode` |
+| ProgressBar | `Value` (with `Minimum`, `Maximum`) | — | one-way |
+| SearchBox | `Value` | `ValueChanged` | `@bind-Value` |
 | Whole SpinButton | `WholeValue` | `WholeValueChanged` | `@bind-WholeValue` |
 | Decimal SpinButton | `DecimalValue` | `DecimalValueChanged` | `@bind-DecimalValue` |
 | Text inputs/InputBase | `Value` | `ValueChanged` | `@bind-Value` |

@@ -12,6 +12,11 @@ export function getNewLeftLocation(guid, targetDiv) {
     var div = document.getElementById(guid);
     var targetDiv = document.getElementById(targetDiv);
 
+    // Without the callout or its target there is nothing to measure; keep the default position.
+    if (!div || !targetDiv) {
+        return 0;
+    }
+
     // Get the width of the div
     var divWidth = div.offsetWidth;
 
@@ -39,6 +44,10 @@ export function getNewLeftLocation(guid, targetDiv) {
 }
 
 window.addEventListener('resize', () => {
+    if (!dotnetRef || typeof dotnetRef.invokeMethodAsync !== "function") {
+        return;
+    }
+
     var left = getNewLeftLocation(guid, targetID);
-    dotnetRef.invokeMethodAsync("LeftChanged", left);
+    dotnetRef.invokeMethodAsync("LeftChanged", left).catch(() => { });
 });

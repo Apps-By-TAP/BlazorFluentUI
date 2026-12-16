@@ -1,0 +1,94 @@
+.search-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    box-sizing: border-box;
+    height: 32px;
+    border: 1px solid var(--semanticColors-InputBorder);
+    border-radius: 2px;
+    background-color: var(--semanticColors-InputBackground);
+    color: var(--semanticTextColors-InputText);
+}
+
+.search-box:hover {
+    border-color: var(--semanticColors-InputBorderHovered);
+}
+
+.search-box:focus-within {
+    border-color: var(--semanticColors-InputFocusBorderAlt);
+    box-shadow: inset 0 0 0 1px var(--semanticColors-InputFocusBorderAlt);
+}
+
+.search-box-underlined {
+    border-width: 0 0 1px 0;
+    border-radius: 0;
+    background-color: transparent;
+}
+
+.search-box-underlined:focus-within {
+    box-shadow: inset 0 -1px 0 0 var(--semanticColors-InputFocusBorderAlt);
+}
+
+.search-box-disabled,
+.search-box-disabled:hover {
+    border-color: var(--semanticColors-DisabledBorder);
+    background-color: var(--semanticColors-DisabledBackground);
+    color: var(--semanticTextColors-DisabledText);
+}
+
+.search-box-icon {
+    display: flex;
+    flex-shrink: 0;
+    padding: 0 8px;
+    color: var(--semanticColors-InputIcon);
+    font-size: 14px;
+}
+
+.search-box-disabled .search-box-icon {
+    color: var(--semanticColors-InputIconDisabled);
+}
+
+.search-box-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 8px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+}
+
+.search-box-icon + .search-box-input {
+    padding-left: 0;
+}
+
+.search-box-input::placeholder {
+    color: var(--semanticTextColors-InputPlaceholderText);
+}
+
+.search-box-clear {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--semanticTextColors-ButtonText);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.search-box-clear:hover {
+    background-color: var(--semanticColors-ButtonBackgroundHovered);
+}
+
+.search-box-clear:focus-visible {
+    outline: 1px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}

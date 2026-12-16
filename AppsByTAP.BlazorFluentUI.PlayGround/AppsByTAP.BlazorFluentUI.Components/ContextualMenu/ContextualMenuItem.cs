@@ -20,6 +20,9 @@ namespace AppsByTAP.BlazorFluentUI.Components.ContextualMenu
 
         public IconTypes Icon { get; set; } = IconTypes.None;
 
+        /// <summary>In a CommandBar, shows only the icon; Text becomes the button's accessible name and tooltip. Menus ignore it.</summary>
+        public bool IconOnly { get; set; }
+
         public ContextualMenuItemType ItemType { get; set; } = ContextualMenuItemType.Normal;
 
         public bool Disabled { get; set; }

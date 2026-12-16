@@ -1,0 +1,75 @@
+@page "/components/breadcrumb"
+@using AppsByTAP.BlazorFluentUI.Components.Breadcrumb
+
+<PageTitle>Breadcrumb</PageTitle>
+
+<h1>Breadcrumb Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+
+    <h3>Folds to fit</h3>
+    <p>Make the box narrower with its handle: the middle steps fold into the "…" menu, keeping the first one.</p>
+    <div class="bc-demo-frame">
+        <Breadcrumb Items="_path" OverflowIndex="1" OnItemClick="item => _last = item.Text" />
+    </div>
+
+    <h3>At most three steps</h3>
+    <Breadcrumb Items="_path" MaxDisplayedItems="3" OnItemClick="item => _last = item.Text" />
+
+    <h3>Links</h3>
+    <Breadcrumb Items="_links" />
+
+    <p>Last chosen: <strong>@(_last ?? "nothing yet")</strong></p>
+</section>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>Breadcrumb is a <code>nav</code> with an ordered list of steps; the last one is the current page (<code>aria-current="page"</code>). Steps with an <code>Href</code> are links; the others are buttons when there is a click handler.</p>
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>Items</code></td><td>List&lt;BreadcrumbItem&gt;</td><td>—</td><td>The path; the last is the current page</td></tr>
+            <tr><td><code>MaxDisplayedItems</code></td><td>int</td><td>0</td><td>Most steps shown; 0 shows as many as fit</td></tr>
+            <tr><td><code>OverflowIndex</code></td><td>int</td><td>0</td><td>Steps kept before the "…" menu</td></tr>
+            <tr><td><code>OnItemClick</code></td><td>EventCallback&lt;BreadcrumbItem&gt;</td><td>—</td><td>A step was chosen</td></tr>
+            <tr><td><code>AriaLabel</code> / <code>OverflowAriaLabel</code></td><td>string</td><td>Breadcrumb / More links</td><td>Accessible names</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<style>
+    .bc-demo-frame {
+        resize: horizontal;
+        overflow: hidden;
+        width: 100%;
+        min-width: 160px;
+        max-width: 100%;
+        border: 1px solid var(--semanticColors-BodyDivider);
+    }
+</style>
+
+@code {
+    private string _last;
+
+    private readonly List<BreadcrumbItem> _path = new()
+    {
+        new() { Text = "Home" },
+        new() { Text = "Projects" },
+        new() { Text = "2026" },
+        new() { Text = "Fluent components" },
+        new() { Text = "Design reviews" },
+        new() { Text = "Toast notifications" }
+    };
+
+    private readonly List<BreadcrumbItem> _links = new()
+    {
+        new() { Text = "Home", Href = "/" },
+        new() { Text = "Components", Href = "/components/button" },
+        new() { Text = "Breadcrumb", Href = "/components/breadcrumb" }
+    };
+}

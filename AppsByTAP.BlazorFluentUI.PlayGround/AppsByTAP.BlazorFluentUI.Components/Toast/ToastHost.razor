@@ -1,0 +1,66 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Toast
+@using AppsByTAP.BlazorFluentUI.Components.Common
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+
+@foreach (var position in AllPositions)
+{
+    var toasts = ToastsAt(position);
+    <div class="fui-toast-container fui-toast-@PositionClass(position)" style="width: @Width;" aria-live="polite" aria-label="@AriaLabel">
+        @foreach (var toast in toasts)
+        {
+            var current = toast;
+            <div @key="current.Request.Id"
+                 class="fui-toast fui-toast-@LevelClass(current.Request.Level) @current.Classes"
+                 role="@(current.Request.Level == ToastLevel.Error ? "alert" : null)"
+                 @onmouseenter="() => PauseAsync(current)" @onmouseleave="() => ResumeAsync(current)"
+                 @onfocusin="() => PauseAsync(current)" @onfocusout="() => ResumeAsync(current)">
+                @if (current.ShowIcon)
+                {
+                    <span class="fui-toast-icon" aria-hidden="true">@current.Icon</span>
+                }
+                <div class="fui-toast-body @(current.IsClickable ? "fui-toast-clickable" : "")"
+                     role="@(current.IsKeyboardClickable ? "button" : null)"
+                     tabindex="@(current.IsKeyboardClickable ? "0" : null)"
+                     @onclick="() => OnBodyClickAsync(current)"
+                     @onkeydown="args => OnBodyKeyDownAsync(args, current)">
+                    @if (!string.IsNullOrEmpty(current.Request.Settings.Title))
+                    {
+                        <div class="fui-toast-title">@current.Request.Settings.Title</div>
+                    }
+                    <div class="fui-toast-message">
+                        @if (current.Request.IsCustom)
+                        {
+                            <CascadingValue Value="current.Instance" IsFixed="true">
+                                <DynamicComponent Type="current.Request.ComponentType" Parameters="current.Parameters" />
+                            </CascadingValue>
+                        }
+                        else
+                        {
+                            @current.Request.Message
+                        }
+                    </div>
+                </div>
+                @if (current.ShowCloseButton)
+                {
+                    <button type="button" class="fui-toast-close" aria-label="@CloseButtonAriaLabel" @onclick="() => Close(current.Request.Id)">
+                        @if (CloseButtonContent is not null)
+                        {
+                            @CloseButtonContent
+                        }
+                        else
+                        {
+                            <Icon IconType="IconTypes.Cancel" />
+                        }
+                    </button>
+                }
+                @if (current.ShowProgressBar && current.HasTimeout)
+                {
+                    <div class="fui-toast-progress-track" aria-hidden="true">
+                        <div @key="current.ProgressRun" class="fui-toast-progress"
+                             style="animation-duration: @(current.ProgressDurationMs)ms; animation-play-state: @(current.Paused ? "paused" : "running");"></div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,117 @@
+.command-bar {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    padding: 0 14px 0 24px;
+    overflow: hidden;
+    background-color: var(--semanticColors-BodyBackground);
+    color: var(--semanticTextColors-ButtonText);
+}
+
+.cb-section {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    min-width: 0;
+}
+
+.cb-primary {
+    flex: 1 1 auto;
+}
+
+.cb-far {
+    flex: 0 0 auto;
+}
+
+.cb-item {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 100%;
+    margin: 0;
+    padding: 0 8px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.cb-item:hover {
+    background-color: var(--semanticColors-ButtonBackgroundHovered);
+    color: var(--semanticTextColors-ButtonTextHovered);
+}
+
+.cb-item:active,
+.cb-item[aria-expanded="true"],
+.cb-item-checked {
+    background-color: var(--semanticColors-ButtonBackgroundPressed);
+    color: var(--semanticTextColors-ButtonTextPressed);
+}
+
+.cb-item:focus-visible {
+    outline: 1px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}
+
+.cb-item[aria-disabled="true"],
+.cb-item[aria-disabled="true"]:hover {
+    background: transparent;
+    color: var(--semanticTextColors-DisabledText);
+    cursor: default;
+}
+
+.cb-icon {
+    display: inline-flex;
+    color: var(--palette-ThemePrimary);
+}
+
+.cb-item[aria-disabled="true"] .cb-icon {
+    color: var(--semanticTextColors-DisabledText);
+}
+
+.cb-chevron {
+    display: inline-flex;
+    font-size: 10px;
+}
+
+.cb-overflow {
+    padding: 0 12px;
+}
+
+.cb-divider {
+    flex-shrink: 0;
+    width: 1px;
+    margin: 10px 4px;
+    background-color: var(--semanticColors-BodyDivider);
+}
+
+.cb-header {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    padding: 0 8px;
+    color: var(--semanticColors-MenuHeader);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ovf-measure {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    display: flex;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: nowrap;
+}

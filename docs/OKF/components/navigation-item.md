@@ -126,7 +126,7 @@ No exception is thrown explicitly in the component source. Consumer callbacks, i
 
 - Icon is the corrected 0.1.0 parameter name; the former `ICon` spelling was removed.
 - ImageUrl takes visual precedence over Icon; ActiveImageUrl is used only when IsActive is true.
-- Navigation is unconditional when clicked and uses NavigationManager.NavigateTo(Url).
+- A click calls NavigationManager.NavigateTo(Url); without a Url the click does nothing.
 
 ## Related knowledge
 

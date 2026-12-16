@@ -132,7 +132,8 @@ No exception is thrown explicitly in the component source. Consumer callbacks, i
 ## Gotchas and current limitations
 
 - ChildContent must contain Choice<T> children using the same T.
-- SelectedItem changes invoke both SelectedItemChanged and SelectionChanged.
+- A user selection invokes both SelectedItemChanged and SelectionChanged. Setting SelectedItem from the parent reports SelectedItemChanged only when the value actually changes.
+- A Choice whose Value equals SelectedItem shows as selected even when it renders after SelectedItem was set.
 - The internal child notification path uses async void.
 
 ## Related knowledge

@@ -89,7 +89,7 @@ Configured/composed:
 
 ## Rendered structure
 
-- HTML elements observed in the Razor source: `button`, `circle`, `div`, `path`, `span`, `svg`.
+- HTML elements observed in the Razor source: `button`, `div`, `span`.
 - Composed component elements observed in the Razor source: `Icon`.
 - Elements may be conditional on parameters and internal state. Attribute forwarding is limited to the parameters shown in the contract table; do not assume arbitrary attributes reach the root.
 

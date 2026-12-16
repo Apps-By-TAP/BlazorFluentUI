@@ -1,0 +1,140 @@
+.fui-toast-container {
+    position: fixed;
+    z-index: 2000000000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: calc(100vw - 32px);
+    pointer-events: none;
+}
+
+.fui-toast-top-left { top: 16px; left: 16px; }
+.fui-toast-top-right { top: 16px; right: 16px; }
+.fui-toast-top-center { top: 16px; left: 50%; transform: translateX(-50%); }
+.fui-toast-bottom-left { bottom: 16px; left: 16px; justify-content: flex-end; }
+.fui-toast-bottom-right { bottom: 16px; right: 16px; justify-content: flex-end; }
+.fui-toast-bottom-center { bottom: 16px; left: 50%; transform: translateX(-50%); justify-content: flex-end; }
+
+.fui-toast {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--semanticColors-MenuDivider);
+    border-left-width: 4px;
+    border-radius: 2px;
+    background-color: var(--semanticColors-MenuBackground);
+    color: var(--semanticTextColors-BodyText);
+    font-size: 14px;
+    line-height: 20px;
+    pointer-events: auto;
+    animation: fui-toast-in 200ms cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+.fui-toast-info { border-left-color: var(--palette-NeutralSecondary); }
+.fui-toast-success { border-left-color: var(--semanticTextColors-SuccessText); }
+.fui-toast-warning { border-left-color: var(--semanticColors-WarningHighlight); }
+.fui-toast-error { border-left-color: var(--semanticTextColors-ErrorText); }
+.fui-toast-custom { border-left-color: var(--palette-ThemePrimary); }
+
+.fui-toast-icon {
+    display: flex;
+    flex-shrink: 0;
+    padding: 12px 0 12px 12px;
+}
+
+.fui-toast-icon ::deep svg {
+    display: block;
+    margin-top: 2px;
+}
+
+.fui-toast-info .fui-toast-icon { color: var(--palette-NeutralSecondary); }
+.fui-toast-success .fui-toast-icon { color: var(--semanticTextColors-SuccessText); }
+.fui-toast-warning .fui-toast-icon { color: var(--semanticTextColors-BodyText); }
+.fui-toast-error .fui-toast-icon { color: var(--semanticTextColors-ErrorText); }
+
+.fui-toast-body {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    overflow-wrap: break-word;
+}
+
+.fui-toast-clickable {
+    cursor: pointer;
+}
+
+.fui-toast-clickable:focus-visible {
+    outline: 1px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}
+
+.fui-toast-title {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.fui-toast-close {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 6px 6px 0 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--semanticTextColors-ButtonText);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.fui-toast-close:hover {
+    background-color: var(--semanticColors-ButtonBackgroundHovered);
+}
+
+.fui-toast-close:active {
+    background-color: var(--semanticColors-ButtonBackgroundPressed);
+}
+
+.fui-toast-close:focus-visible {
+    outline: 1px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}
+
+.fui-toast-progress-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+}
+
+.fui-toast-progress {
+    height: 100%;
+    background-color: var(--palette-ThemePrimary);
+    transform-origin: left center;
+    animation-name: fui-toast-countdown;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+@keyframes fui-toast-countdown {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+@keyframes fui-toast-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fui-toast {
+        animation: none;
+    }
+}

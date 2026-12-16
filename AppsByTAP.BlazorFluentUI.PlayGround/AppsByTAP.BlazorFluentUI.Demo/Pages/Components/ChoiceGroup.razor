@@ -177,7 +177,7 @@
 <section class="component-section">
     <h2>Source Code</h2>
     <button class="btn-toggle-code" @onclick="() => _showCode = !_showCode">
-        @_showCode ? "Hide Code" : "Show Code"
+        @(_showCode ? "Hide Code" : "Show Code")
     </button>
     
     @if (_showCode)
@@ -213,9 +213,9 @@
     private string _medium = "Medium";
     private string _low = "Low";
 
-    private string _charA = "A";
-    private string _charB = "B";
-    private string _charC = "C";
+    private char _charA = 'A';
+    private char _charB = 'B';
+    private char _charC = 'C';
 
     private void OnOptionChanged(string option) => _selectedOption = option;
     private void OnColorChanged(string color) => _selectedColor = color;

@@ -1,0 +1,32 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.ProgressBar
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@inherits BaseComponentViewModel
+
+<div id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="fui-progress-bar @ClassName" style="@Style">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <div id="@_labelId" class="fui-progress-label">@Label</div>
+    }
+    <div class="fui-progress-track" style="height: @(BarHeight)px;"
+         role="progressbar"
+         aria-labelledby="@(string.IsNullOrEmpty(Label) ? null : _labelId)"
+         aria-label="@(string.IsNullOrEmpty(Label) ? AriaLabel : null)"
+         aria-describedby="@(string.IsNullOrEmpty(Description) ? null : _descriptionId)"
+         aria-valuemin="@(IsIndeterminate ? null : "0")"
+         aria-valuemax="@(IsIndeterminate ? null : "100")"
+         aria-valuenow="@(IsIndeterminate ? null : Percent.ToString(System.Globalization.CultureInfo.InvariantCulture))"
+         aria-valuetext="@(IsIndeterminate ? null : AriaValueText)">
+        @if (IsIndeterminate)
+        {
+            <div class="fui-progress-fill fui-progress-indeterminate"></div>
+        }
+        else
+        {
+            <div class="fui-progress-fill" style="width: @(Percent.ToString(System.Globalization.CultureInfo.InvariantCulture))%;"></div>
+        }
+    </div>
+    @if (!string.IsNullOrEmpty(Description))
+    {
+        <div id="@_descriptionId" class="fui-progress-description">@Description</div>
+    }
+</div>

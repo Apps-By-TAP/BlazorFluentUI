@@ -35,6 +35,7 @@ This library was built to help WPF developers transition to web development. It 
 | **TextField**, **SpinButton** | `Value` + `ValueChanged` | `@bind-Value="@_value"` |
 | **DatePicker**, **Calendar** | `SelectedDate` + `SelectedDateChanged` | `@bind-SelectedDate="@_date"` |
 | **Dialog**, **Panel**, **ContextualMenu**, **Tooltip**, **MessageBar** | `IsOpen` + `IsOpenChanged` | `@bind-IsOpen="@_open"` |
+| **SearchBox** | `Value` + `ValueChanged` | `@bind-Value="@_query"` |
 
 Blazor's `@bind-*` sugar automatically generates the `*Changed` callback, so `@bind-IsChecked` works just like `@bind-Value` — but the underlying parameters are named for WPF familiarity, not Blazor convention.
 
@@ -91,10 +92,15 @@ Add to `_Imports.razor` or individual pages as needed:
 @using AppsByTAP.BlazorFluentUI.Components.Tabs
 @using AppsByTAP.BlazorFluentUI.Components.Modal
 @using AppsByTAP.BlazorFluentUI.Components.Callout
+@using AppsByTAP.BlazorFluentUI.Components.Breadcrumb
+@using AppsByTAP.BlazorFluentUI.Components.CommandBar
 @using AppsByTAP.BlazorFluentUI.Components.ContextualMenu
 @using AppsByTAP.BlazorFluentUI.Components.Dialog
 @using AppsByTAP.BlazorFluentUI.Components.MessageBar
 @using AppsByTAP.BlazorFluentUI.Components.Panel
+@using AppsByTAP.BlazorFluentUI.Components.ProgressBar
+@using AppsByTAP.BlazorFluentUI.Components.SearchBox
+@using AppsByTAP.BlazorFluentUI.Components.Toast
 @using AppsByTAP.BlazorFluentUI.Components.Tooltip
 @using AppsByTAP.BlazorFluentUI.Components.Expander
 @using AppsByTAP.BlazorFluentUI.Components.Spinner
@@ -144,6 +150,11 @@ Full component API details: [Component Catalog](./references/components.md)
 | `Panel` | `IsOpen`, `HeaderText`, `Footer`, `PanelSize`, `Position`, `IsBlocking`, `CanLightDismiss` | Side drawer |
 | `ContextualMenu` | `ChildContent`, `Items`, `OnItemClick`, `IsOpen`, `TargetID`, `Placement` | Right-click menu around content, or button drop-down menu |
 | `Tooltip` | `Content`, `ContentTemplate`, `Placement`, `ShowDelay`, `HideDelay` | Wraps the element it describes |
+| `CommandBar` | `Items`, `OverflowItems`, `FarItems`, `OnItemClick` | Toolbar; overflow menu; uses `ContextualMenuItem` (`IconOnly` for icon buttons) |
+| `Breadcrumb` | `Items` (`BreadcrumbItem`), `MaxDisplayedItems`, `OverflowIndex`, `OnItemClick` | Path; folds the middle |
+| `SearchBox` | `Value`, `OnSearch`, `OnClear`, `SearchDelay`, `PlaceHolder`, `Underlined` | Search input |
+| `ProgressBar` | `Value`, `Minimum`, `Maximum`, `IsIndeterminate`, `Label`, `Description` | WPF-style progress bar |
+| `ToastHost` | `Position`, `Timeout`, `MaxToastCount`, `ShowProgressBar`, `PauseProgressOnHover`, `ExtendedTimeout`, `RemoveToastsOnNavigation` | One per layout; show toasts with `IToastService` |
 | `MessageBar` | `MessageBarType`, `Actions`, `IsMultiline`, `Truncated`, `CanDismiss`, `IsOpen` | Status banner |
 | `Expander` | `Header`, `ChildContent`, `IsOpen` | Collapsible section |
 | `Spinner` | `Label`, `Size`, `Position`, `IsLoading` | Loading indicator |
@@ -313,6 +324,8 @@ List<DropDownItem<string>> items = new()
 | `CalendarMode` | `Month`, `Year`, `Decade` | Calendar |
 | `DatePickerFormat` | `Long`, `Short` | DatePicker |
 | `TooltipPlacement` | `Top`, `Bottom`, `Left`, `Right` | Tooltip |
+| `ToastLevel` | `Info`, `Success`, `Warning`, `Error` | IToastService |
+| `ToastPosition` | `TopLeft`, `TopCenter`, `TopRight`, `BottomLeft`, `BottomCenter`, `BottomRight` | ToastHost, ToastSettings |
 | `MessageBarType` | `Info`, `Error`, `Blocked`, `SevereWarning`, `Success`, `Warning` | MessageBar |
 | `PanelSize` | `Small`, `Medium`, `Large`, `ExtraLarge`, `Custom` | Panel |
 | `PanelPosition` | `Right`, `Left` | Panel |

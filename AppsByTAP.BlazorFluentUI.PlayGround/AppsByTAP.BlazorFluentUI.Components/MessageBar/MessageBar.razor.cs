@@ -1,4 +1,5 @@
 using AppsByTAP.BlazorFluentUI.Components.BaseComponent;
+using AppsByTAP.BlazorFluentUI.Components.Common;
 using Microsoft.AspNetCore.Components;
 using System;
 using System.Threading.Tasks;
@@ -55,6 +56,15 @@ namespace AppsByTAP.BlazorFluentUI.Components.MessageBar
         private string TypeClass => TypeCssClass(MessageBarType);
 
         private string Role => RoleFor(MessageBarType);
+
+        private string Glyph => MessageBarType switch
+        {
+            MessageBarType.Error => StatusIcons.Error,
+            MessageBarType.Blocked => StatusIcons.Blocked,
+            MessageBarType.Warning or MessageBarType.SevereWarning => StatusIcons.Warning,
+            MessageBarType.Success => StatusIcons.Success,
+            _ => StatusIcons.Info
+        };
 
         private string AriaLive => IsUrgent(MessageBarType) ? "assertive" : "polite";
 
