@@ -1,6 +1,8 @@
-# BlazorFluentUI
+# BlazorFluentUI — Blazor Components for WPF Developers
 
-A Blazor component library that provides [Fluent UI](https://developer.microsoft.com/en-us/fluentui) inspired components for Blazor Server applications. Built by [Apps-By-TAP](https://github.com/Apps-By-TAP).
+BlazorFluentUI by [Apps By TAP](https://github.com/Apps-By-TAP) is an open-source Blazor component library for WPF developers moving to the web. Build Blazor Server and WebAssembly applications with familiar WPF-style APIs, strongly typed data binding, and [Fluent UI](https://developer.microsoft.com/en-us/fluentui)-inspired controls and themes.
+
+Use native Razor components with familiar concepts such as `ItemsSource`, `SelectedItem`, and `IsChecked`. Start with the [WPF-to-Blazor migration guide](docs/wpf-to-blazor.md) for examples and component equivalents.
 
 ## WPF-Style API Design
 
@@ -8,15 +10,16 @@ This library was **purpose-built for WPF developers transitioning to the web**. 
 
 ### Data Binding
 
-Blazor's `@bind-*` sugar works with all components — you don't need to manually wire up change callbacks. However, the underlying parameter names differ from standard Blazor:
+Blazor's `@bind-*` syntax connects a component's bindable parameter to its change callback. The parameter names reflect each component's API:
 
 | Components | Parameters | Binding |
 |---|---|---|
 | **Toggle**, **CheckBox** | `IsChecked` + `IsCheckedChanged` | `@bind-IsChecked="@_value"` |
-| **DropDown**, **SplitButton**, **ChoiceGroup**, **BlankDropDown** | `SelectedItem` + `SelectedItemChanged` | `@bind-SelectedItem="@_value"` |
-| **TextField**, **SpinButton** | `Value` + `ValueChanged` | `@bind-Value="@_value"` |
+| **DropDown**, **SplitButton**, **ChoiceGroup** | `SelectedItem` + `SelectedItemChanged` | `@bind-SelectedItem="@_value"` |
+| **TextField** | `Value` + `ValueChanged` | `@bind-Value="@_value"` |
+| **SpinButton** | `WholeValue` + `WholeValueChanged` or `DecimalValue` + `DecimalValueChanged` | `@bind-WholeValue="@_quantity"` or `@bind-DecimalValue="@_decimal"` |
 | **DatePicker**, **Calendar** | `SelectedDate` + `SelectedDateChanged` | `@bind-SelectedDate="@_date"` |
-| **Dialog**, **Panel**, **ContextualMenu**, **Tooltip**, **MessageBar** | `IsOpen` + `IsOpenChanged` | `@bind-IsOpen="@_open"` |
+| **BlankDropDown**, **Dialog**, **Panel**, **ContextualMenu**, **Tooltip**, **MessageBar** | `IsOpen` + `IsOpenChanged` | `@bind-IsOpen="@_open"` |
 | **SearchBox** | `Value` + `ValueChanged` | `@bind-Value="@_query"` |
 
 ### Why the Difference?
@@ -85,9 +88,11 @@ Standard Blazor components use `Value`/`ValueChanged`, which works well when the
    using AppsByTAP.BlazorFluentUI.Components.Theme.Models;
    using AppsByTAP.BlazorFluentUI.Components.Theme.Themes.Light;
 
-   // Register with a light theme
-   builder.Services.AddSingleton<IThemeProvider>(new ThemeProvider(new LightThemePalette()));
+   // Scoped keeps each Blazor Server circuit's theme independent.
+   builder.Services.AddScoped<IThemeProvider>(_ => new ThemeProvider(new LightThemePalette()));
    ```
+
+   In WebAssembly, a singleton is application-local and may also be used. See [Getting Started](docs/OKF/getting-started.md) for details.
 
 3. Wrap your application content with the `Theme` component in your root layout:
 
@@ -117,6 +122,12 @@ Standard Blazor components use `Value`/`ValueChanged`, which works well when the
    <DefaultButton Text="Click Me" OnClick="HandleClick" IsPrimary="true" />
    <TextField Label="Name" @bind-Value="name" PlaceHolder="Enter your name" />
    <DatePicker Label="Start date" @bind-SelectedDate="startDate" />
+
+   @code {
+       private string name = "";
+       private DateTime? startDate;
+       private Task HandleClick() => Task.CompletedTask;
+   }
    ```
 
 ## Documentation
@@ -124,6 +135,7 @@ Standard Blazor components use `Value`/`ValueChanged`, which works well when the
 The source-verified [OKF knowledge bundle](docs/OKF/index.md) is the canonical documentation for people and coding agents.
 
 - [Getting Started](docs/OKF/getting-started.md) - installation, project setup, services, and assets
+- [WPF to Blazor Migration Guide](docs/wpf-to-blazor.md) - component equivalents, binding, and a practical Razor example
 - [Component Index](docs/OKF/components/) - a dedicated contract page for every compiled component
 - [Theme Reference](docs/OKF/components/theme.md) - palette creation, runtime switching, and all 141 generated CSS variables
 - [0.1.0 Migration](docs/OKF/references/migration-0.1.0.md) - corrected public symbol and token names
@@ -171,8 +183,8 @@ BlazorFluentUI/
 
 ## Requirements
 
-- [.NET 6.0 SDK](https://dotnet.microsoft.com/download/dotnet/6.0) or later
-- A Blazor Server project
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) or later
+- A Blazor Server or Blazor WebAssembly project
 
 ## License
 

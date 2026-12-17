@@ -3,11 +3,25 @@
   <PropertyGroup>
 	  <TargetFrameworks>net8.0</TargetFrameworks>
     <Version>0.1.0</Version>
+    <PackageId>AppsByTAP.BlazorFluentUI.Components</PackageId>
+    <Title>BlazorFluentUI - Blazor Components for WPF Developers</Title>
+    <Authors>Apps By TAP</Authors>
+    <Description>An open-source Blazor component library for WPF developers moving to the web, with familiar WPF-style APIs, data binding, and Fluent UI-inspired controls.</Description>
+    <PackageTags>blazor;wpf;xaml;mvvm;fluentui;components;wpf-migration;dotnet;aspnetcore;webassembly</PackageTags>
+    <PackageProjectUrl>https://github.com/Apps-By-TAP/BlazorFluentUI</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Apps-By-TAP/BlazorFluentUI.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>PACKAGE-README.md</PackageReadmeFile>
   </PropertyGroup>
 
   
   <ItemGroup>
     <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\docs\PACKAGE-README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
   <ItemGroup>
