@@ -23,13 +23,16 @@
 * [DataGridTextColumn<TItem, TValue>](data-grid-text-column.md) - A DataGrid column that shows the formatted text of a bound value, as WPF's DataGridTextColumn.
 * [DataPager](data-pager.md) - Page navigation and an optional page-size picker for a PaginationState shared with a DataGrid, as Silverlight's DataPager.
 * [DatePicker](date-picker.md) - A WPF-style date input: a text box with a drop-down Calendar, bindable SelectedDate, and EditForm validation.
+* [DateTimePicker](date-time-picker.md) - A DatePicker and a TimePicker side by side bound to one DateTime? SelectedDateTime, with DefaultTime for a date chosen without a time.
 * [DefaultButton](default-button.md) - The standard primary or secondary action button wrapper.
 * [Dialog](dialog.md) - A modal window with a title, message, content, and action buttons, with focus trapping and Escape to close.
 * [DialogHost](dialog-host.md) - Renders the confirm and alert dialogs requested through IDialogService; place one in the main layout.
-* [DropDown<TItem>](drop-down.md) - A generic single- or multi-select dropdown with optional item templates and grouped DropDownItem data.
+* [DropDown<TItem>](drop-down.md) - A generic single- or multi-select dropdown with optional item templates and grouped DropDownItem data; IsEditable turns it into a type-to-filter combobox, and with IsMultiSelect a tag or people picker.
 * [Expander](expander.md) - A collapsible header/body container with bindable open state.
 * [FitText](fit-text.md) - A JavaScript-assisted text container that scales content to fit configured bounds.
 * [FloatingActionButton](floating-action-button.md) - A floating action surface that can render an image, icon, text content, or a combination.
+* [Grid](grid.md) - A responsive 12-column grid; each GridItem sets how many columns it spans at each breakpoint.
+* [GridItem](grid-item.md) - One cell of a Grid, spanning 1-12 columns per breakpoint (Xs, Sm, Md, Lg, Xl, Xxl).
 * [HyperLinkButton](hyper-link-button.md) - An anchor-based button with target selection and optional busy animation.
 * [Icon](icon.md) - A wrapper for the bundled Office Fabric icon font using IconTypes.
 * [IconButton](icon-button.md) - A compact icon-only clickable control.
@@ -37,16 +40,22 @@
 * [LightDismiss](light-dismiss.md) - A fixed backdrop layer that closes its owning overlay when clicked.
 * [MessageBar](message-bar.md) - A banner for information, success, warning, and error messages, with optional actions and a dismiss button.
 * [Modal](modal.md) - A JavaScript-assisted modal with header/content fragments and optional light dismissal.
+* [Nav](nav.md) - Side navigation: NavItem links and collapsible NavGroup sections that highlight the current page, with an optional icon-only rail.
 * [NavButton](nav-button.md) - A BaseButton wrapped in an anchor when Href is provided.
+* [NavGroup](nav-group.md) - A collapsible section of a Nav that opens by itself when it contains the current page; groups can be nested.
 * [NavigationItem](navigation-item.md) - A clickable bottom-navigation entry that renders an icon or image and navigates to a URL.
+* [NavItem](nav-item.md) - A Nav link highlighted when its Href matches the current page; without Href it is a button that runs OnClick.
 * [Panel](panel.md) - A sheet that slides in from the right or left edge of the window, with a header, a scrolling body, and a pinned footer.
 * [Persona](persona.md) - A user identity display with initials or image, name, title, and configurable sizing.
 * [PostButton](post-button.md) - A native form-posting button that submits hidden name/value fields to a URL.
 * [ProgressBar](progress-bar.md) - A WPF-style progress bar with Value, Minimum, and Maximum, or an indeterminate animation.
 * [SearchBox](search-box.md) - A search text box with a clear button; Enter searches, Escape clears, and SearchDelay searches as you type.
+* [Slider](slider.md) - A WPF-style slider for one whole or decimal value, or a start and end with IsSelectionRangeEnabled, with ticks, snapping, and vertical layout.
+* [Spacer](spacer.md) - An empty gap: a fixed Size, or all free space when used without one inside a Stack.
 * [SpinButton](spin-button.md) - A whole-number or decimal input with buttons and mouse-wheel increment/decrement behavior.
 * [Spinner](spinner.md) - A loading indicator with size and label-position options.
 * [SplitButton<TItem>](split-button.md) - A generic primary action plus callout menu for choosing an item.
+* [Stack](stack.md) - Lays its children out in a row or a column with even spacing and alignment, as WPF's StackPanel.
 * [SubmitButton](submit-button.md) - A native HTML submit button for Blazor forms with shared button styling, icon, disabled, click, and busy-state parameters.
 * [Tab](tab.md) - A child tab page registered with a parent Tabs component through a cascading parameter.
 * [Tabs](tabs.md) - A tab header and content host with an index-based initial selection.
@@ -54,6 +63,7 @@
 * [TextField](forms-text-field.md) - An InputBase<string>-derived text field for EditForm validation and optional masking.
 * [TextField](text-field.md) - The standalone WPF-style text input with binding, masking, input types, and character limits.
 * [Theme](theme.md) - The application theme boundary that emits palette and semantic CSS custom properties.
+* [TimePicker](time-picker.md) - A time-of-day input: a text box that reads typed times such as 2pm or 14:30 and a drop-down list of times, with a bindable TimeSpan? SelectedTime and EditForm validation.
 * [TinySpinner](tiny-spinner.md) - A compact spinner variant that shares the Spinner parameter contract but omits label markup.
 * [ToastHost](toast-host.md) - Shows the toast notifications raised through IToastService, with configurable position, timeouts, progress bar, queueing, and icons.
 * [Toggle](toggle.md) - A WPF-style binary toggle switch with bindable IsChecked state.

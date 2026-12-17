@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace AppsByTAP.BlazorFluentUI.Components.DropDown
 {
-    public class DropDownViewModel<T> : BaseComponentViewModel
+    public partial class DropDownViewModel<T> : BaseComponentViewModel
     {
         private T _selectedItem;
         [Parameter]
@@ -88,14 +88,15 @@ namespace AppsByTAP.BlazorFluentUI.Components.DropDown
                     _selectedDisplayText = SelectedItems.Select(x => x.ToString()).Aggregate((x, y) => $"{x}, {y}");
 
 
-                    Items.ForEach(x => x.IsSelected = SelectedItems.Contains(x.Item));
+                    // Items is null until ItemsSource is set (an editable DropDown with ItemsProvider never sets it).
+                    Items?.ForEach(x => x.IsSelected = SelectedItems.Contains(x.Item));
 
                 }
                 else
                 {
                     _selectedDisplayText = "Select Options";
 
-                    Items.ForEach(x => x.IsSelected = false);
+                    Items?.ForEach(x => x.IsSelected = false);
                 }
             }
         }
@@ -131,7 +132,8 @@ namespace AppsByTAP.BlazorFluentUI.Components.DropDown
 
         protected override Task OnInitializedAsync()
         {
-            if(IsMultiSelect)
+            // Parameters are set before this runs, so keep a selection the parent passed in.
+            if(IsMultiSelect && (SelectedItems is null || !SelectedItems.Any()))
             {
                 _selectedDisplayText = "Select Options";
                 SelectedItems = new List<T>();

@@ -11,13 +11,24 @@
             <TextField @bind-Value=@DisplayValue DisplayBorder="false" Width="@TextFieldWidth" />
         </div>
         <div class="arrowContainer">
-            <IconButton Icon="IconTypes.ChevronUp" OnClick="Increment" Class="arrowBtn" />
-            <IconButton Icon="IconTypes.ChevronDown" OnClick="Decrement" Class="arrowBtn" />
+            <div class="spinArrow" @onpointerdown="() => BeginRepeat(1)" @onpointerup="EndRepeat" @onpointerleave="EndRepeat" @onpointercancel="EndRepeat">
+                <IconButton Icon="IconTypes.ChevronUp" Class="arrowBtn" />
+            </div>
+            <div class="spinArrow" @onpointerdown="() => BeginRepeat(-1)" @onpointerup="EndRepeat" @onpointerleave="EndRepeat" @onpointercancel="EndRepeat">
+                <IconButton Icon="IconTypes.ChevronDown" Class="arrowBtn" />
+            </div>
         </div>
     </div>
 </div>
 
 <style>
+/* Only the arrow reports the press; the wrapper adds no box of its own. */
+.spinArrow {
+    display: contents;
+    user-select: none;
+    touch-action: none;
+}
+
 .arrowBtn {
     font-size: .5em !important;
     padding: 2px !important;

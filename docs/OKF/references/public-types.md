@@ -503,6 +503,27 @@ Kind: **enum**.
 - `Long`
 - `Short`
 
+## `AppsByTAP.BlazorFluentUI.Components.DatePicker.TimePickerFormat`
+
+Kind: **enum**.
+
+- `Short`
+- `Long`
+
+## `AppsByTAP.BlazorFluentUI.Components.DatePicker.TimePickerTimeValidationErrorEventArgs`
+
+Kind: **class**.
+
+- `Reason: TimePickerTimeValidationErrorReason`
+- `Text: string`
+
+## `AppsByTAP.BlazorFluentUI.Components.DatePicker.TimePickerTimeValidationErrorReason`
+
+Kind: **enum**.
+
+- `InvalidFormat`
+- `OutOfRange`
+
 ## `AppsByTAP.BlazorFluentUI.Components.Dialog.DialogOptions`
 
 Kind: **class**.
@@ -537,6 +558,14 @@ Kind: **interface**.
 - `DialogsChanged: Action`
 - `OpenDialogs: IReadOnlyList<DialogRequest>`
 
+## `AppsByTAP.BlazorFluentUI.Components.DropDown.DropDownFilterMode`
+
+Kind: **enum**.
+
+- `Contains`
+- `StartsWith`
+- `None`
+
 ## `AppsByTAP.BlazorFluentUI.Components.DropDown.DropDownItemType`
 
 Kind: **enum**.
@@ -556,18 +585,33 @@ Kind: **class**.
 
 Kind: **class**.
 
+- `AllowCustomValue: bool`
+- `CreateNewItem: Func<string, T>`
 - `Disabled: bool`
+- `EmptyText: string`
+- `FilterMode: DropDownFilterMode`
+- `IsEditable: bool`
 - `IsMultiSelect: bool`
 - `IsOpen: bool`
 - `IsOpenChanged: EventCallback<bool>`
 - `ItemTemplate: RenderFragment<T>`
+- `ItemText: Func<T, string>`
+- `ItemsProvider: Func<string, CancellationToken, Task<IEnumerable<T>>>`
 - `ItemsSource: List<T>`
 - `Label: string`
+- `LoadingText: string`
+- `MaxDropDownHeight: string`
 - `OnClickStopPropagation: bool`
+- `PlaceHolder: string`
+- `RemoveItemAriaLabel: string`
+- `SearchDelay: int`
 - `SelectedItem: T`
 - `SelectedItemChanged: EventCallback<T>`
+- `SelectedItemTemplate: RenderFragment<T>`
 - `SelectedItems: IEnumerable<T>`
 - `SelectedItemsChanged: EventCallback<IEnumerable<T>>`
+- `Text: string`
+- `TextChanged: EventCallback<string>`
 - `Width: string`
 
 ## `AppsByTAP.BlazorFluentUI.Components.Expander.ExpanderViewModel`
@@ -664,6 +708,15 @@ Kind: **class**.
 
 - `IconType: IconTypes`
 
+## `AppsByTAP.BlazorFluentUI.Components.Layout.VerticalAlignment`
+
+Kind: **enum**.
+
+- `Top`
+- `Center`
+- `Bottom`
+- `Stretch`
+
 ## `AppsByTAP.BlazorFluentUI.Components.MessageBar.MessageBarType`
 
 Kind: **enum**.
@@ -717,6 +770,22 @@ Kind: **class**.
 - `Size: int`
 - `Title: string`
 - `UserImage: string`
+
+## `AppsByTAP.BlazorFluentUI.Components.Slider.SliderType`
+
+Kind: **enum**.
+
+- `Whole`
+- `Decimal`
+
+## `AppsByTAP.BlazorFluentUI.Components.Slider.TickPlacement`
+
+Kind: **enum**.
+
+- `None`
+- `TopLeft`
+- `BottomRight`
+- `Both`
 
 ## `AppsByTAP.BlazorFluentUI.Components.SpinButton.SpinButtonType`
 

@@ -1,0 +1,82 @@
+@page "/components/slider"
+@using System.ComponentModel.DataAnnotations
+@using AppsByTAP.BlazorFluentUI.Components.Slider
+@using AppsByTAP.BlazorFluentUI.Components.Common
+@using AppsByTAP.BlazorFluentUI.Components.Layout
+
+<PageTitle>Slider</PageTitle>
+
+<h1>Slider Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Whole value</h3>
+            <Slider Label="Volume" @bind-WholeValue="_volume" ShowValue="true" />
+            <p>Volume: <strong>@_volume</strong></p>
+        </div>
+        <div class="demo-card">
+            <h3>Decimal with ticks and snapping</h3>
+            <Slider Label="Opacity" Type="SliderType.Decimal" MinValue="0" MaxValue="1" TickFrequency="0.25"
+                    TickPlacement="TickPlacement.BottomRight" IsSnapToTickEnabled="true" RoundingPlaces="2"
+                    @bind-DecimalValue="_opacity" ShowValue="true" />
+            <p>Opacity: <strong>@_opacity</strong></p>
+        </div>
+        <div class="demo-card">
+            <h3>Range</h3>
+            <Slider Label="Price" IsSelectionRangeEnabled="true" MinValue="0" MaxValue="500" IncrementAmount="10"
+                    TickFrequency="50" TickPlacement="TickPlacement.Both"
+                    @bind-WholeSelectionStart="_priceFrom" @bind-WholeSelectionEnd="_priceTo" ShowValue="true" />
+            <p>From <strong>@_priceFrom</strong> to <strong>@_priceTo</strong></p>
+        </div>
+        <div class="demo-card">
+            <h3>Vertical, label on the left, reversed, disabled</h3>
+            <Stack Orientation="GroupDirection.Horizontal" Spacing="32px">
+                <Slider Label="Level" Orientation="GroupDirection.Vertical" Height="160px" @bind-WholeValue="_level" ShowValue="true" />
+                <Slider Label="Reversed" LabelPosition="LabelPosition.Left" IsDirectionReversed="true" Width="160px" @bind-WholeValue="_level" />
+                <Slider Label="Disabled" Disabled="true" Width="160px" WholeValue="30" />
+            </Stack>
+        </div>
+        <div class="demo-card">
+            <h3>In an EditForm</h3>
+            <EditForm Model="_model">
+                <DataAnnotationsValidator />
+                <Slider Label="Rating (at least 3)" MinValue="0" MaxValue="5" TickPlacement="TickPlacement.BottomRight"
+                        @bind-WholeValue="_model.Rating" ShowValue="true" />
+                <ValidationMessage For="() => _model.Rating" />
+            </EditForm>
+        </div>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>Type</code></td><td>SliderType</td><td>Whole</td><td>Whole binds <code>WholeValue</code>; Decimal binds <code>DecimalValue</code></td></tr>
+            <tr><td><code>IsSelectionRangeEnabled</code></td><td>bool</td><td>false</td><td>Two thumbs: <code>WholeSelectionStart/End</code> or <code>DecimalSelectionStart/End</code></td></tr>
+            <tr><td><code>MinValue</code> / <code>MaxValue</code></td><td>double</td><td>0 / 100</td><td>Range</td></tr>
+            <tr><td><code>IncrementAmount</code> / <code>RoundingPlaces</code></td><td>double / int</td><td>1 / 1</td><td>Step and decimal places</td></tr>
+            <tr><td><code>TickFrequency</code> / <code>TickPlacement</code> / <code>IsSnapToTickEnabled</code></td><td>double / TickPlacement / bool</td><td>1 / None / false</td><td>Tick marks</td></tr>
+            <tr><td><code>Orientation</code> / <code>IsDirectionReversed</code></td><td>GroupDirection / bool</td><td>Horizontal / false</td><td>Layout</td></tr>
+            <tr><td><code>Width</code> / <code>Height</code></td><td>string</td><td>300px / 200px</td><td>Length when horizontal / vertical</td></tr>
+        </tbody>
+    </table>
+</section>
+
+@code {
+    private int _volume = 40;
+    private double _opacity = 0.75;
+    private int _priceFrom = 100;
+    private int _priceTo = 300;
+    private int _level = 60;
+    private readonly RatingModel _model = new();
+
+    private class RatingModel
+    {
+        [Range(3, 5, ErrorMessage = "Pick at least 3.")]
+        public int Rating { get; set; } = 1;
+    }
+}

@@ -1,0 +1,149 @@
+.side-nav {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: var(--semanticColors-BodyBackground);
+    color: var(--semanticTextColors-BodyText);
+    transition: width 0.15s ease;
+}
+
+.side-nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.side-nav-toggle:hover {
+    background-color: var(--semanticColors-ListItemBackgroundHovered);
+}
+
+.side-nav-toggle:focus-visible {
+    outline: 2px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}
+
+.side-nav-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Shared by NavItem links and NavGroup headers, which render inside this component. */
+.side-nav ::deep .side-nav-entry {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.side-nav ::deep .side-nav-group-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.side-nav ::deep .side-nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    border: none;
+    background: transparent;
+    color: var(--semanticTextColors-BodyText);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.side-nav ::deep .side-nav-link:hover:not(:disabled) {
+    background-color: var(--semanticColors-ListItemBackgroundHovered);
+    color: var(--semanticTextColors-BodyText);
+    text-decoration: none;
+}
+
+.side-nav ::deep .side-nav-link:focus-visible {
+    outline: 2px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}
+
+.side-nav ::deep .side-nav-link:disabled {
+    color: var(--semanticTextColors-DisabledText);
+    cursor: default;
+}
+
+.side-nav ::deep .side-nav-link-active {
+    background-color: var(--semanticColors-ListItemBackgroundChecked);
+    font-weight: 600;
+}
+
+.side-nav ::deep .side-nav-link-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 2px;
+    background-color: var(--palette-ThemePrimary);
+}
+
+.side-nav ::deep .side-nav-group-header-active {
+    font-weight: 600;
+}
+
+.side-nav ::deep .side-nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 24px;
+    width: 24px;
+    font-size: 16px;
+}
+
+.side-nav ::deep .side-nav-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Hidden from view but still the accessible name. */
+.side-nav ::deep .side-nav-text-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.side-nav ::deep .side-nav-chevron {
+    display: inline-flex;
+    font-size: 12px;
+    transition: transform 0.15s ease;
+}
+
+.side-nav ::deep .side-nav-chevron-open {
+    transform: rotate(180deg);
+}
+
+.side-nav-collapsed ::deep .side-nav-link {
+    justify-content: center;
+    padding: 0;
+}

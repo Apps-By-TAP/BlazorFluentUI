@@ -6,51 +6,159 @@
 @typeparam TItem
 @inherits DropDownViewModel<TItem>
 
-<BlankDropDown Label="@Label" Disabled=@Disabled ClassName="@ClassName" Width=@Width Style=@Style @bind-IsOpen=@IsOpen ItemsPanelHeight="250" OnClickStopPropagation="OnClickStopPropagation">
-    <DisplayInfo>
-        @_selectedDisplayText
-    </DisplayInfo>
-    <Content>
-        @if (ItemsSource is not null)
-        {
-            @foreach (DropDownItem<TItem> item in Items)
+@if (!IsEditable)
+{
+    <BlankDropDown Label="@Label" Disabled=@Disabled ClassName="@ClassName" Width=@Width Style=@Style @bind-IsOpen=@IsOpen ItemsPanelHeight="250" OnClickStopPropagation="OnClickStopPropagation">
+        <DisplayInfo>
+            @_selectedDisplayText
+        </DisplayInfo>
+        <Content>
+            @if (ItemsSource is not null)
             {
-                if (item.Type == DropDownItemType.Item)
+                @foreach (DropDownItem<TItem> item in Items)
                 {
-                    if (IsMultiSelect)
+                    if (item.Type == DropDownItemType.Item)
                     {
-                        <div class="item">
-                            <CheckBox Label="@item.ToString()" OnChanged="MultiSelectChanged" @bind-IsChecked="item.IsSelected" />
-                        </div>
+                        if (IsMultiSelect)
+                        {
+                            <div class="item">
+                                <CheckBox Label="@item.ToString()" OnChanged="MultiSelectChanged" @bind-IsChecked="item.IsSelected" />
+                            </div>
+                        }
+                        else
+                        {
+                            @if (ItemTemplate is not null)
+                            {
+                                <div class="item" @onclick="() => SelectItem(item)">
+                                    @ItemTemplate(item.Item)
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="item" @onclick="() => SelectItem(item)">@item.Item</div>
+                            }
+                        }
                     }
                     else
                     {
                         @if (ItemTemplate is not null)
                         {
-                            <div class="item" @onclick="() => SelectItem(item)">
+                            <div class="header" @onclick="() => SelectItem(item)">
                                 @ItemTemplate(item.Item)
                             </div>
                         }
                         else
                         {
-                            <div class="item" @onclick="() => SelectItem(item)">@item.Item</div>
+                            <div class="header" @onclick="() => SelectItem(item)">@item.Item</div>
                         }
                     }
                 }
-                else
+            }
+        </Content>
+    </BlankDropDown>
+}
+else
+{
+    <div class="dropdown-editable @ClassName" style="width: @Width; @Style">
+        <AppsByTAP.BlazorFluentUI.Components.Label.Label ID="@_editLabelId" Text="@Label" Disabled="Disabled" />
+        <div @ref="_editAnchor" class="dropdown-editable-anchor">
+            <div class="dropdown-editable-field @(Disabled ? "dropdown-editable-disabled" : "")" @onclick="FocusEditInputAsync">
+                @if (IsMultiSelect)
                 {
-                    @if (ItemTemplate is not null)
+                    @foreach (TItem chosen in SelectedList)
                     {
-                        <div class="header" @onclick="() => SelectItem(item)">
-                            @ItemTemplate(item.Item)
-                        </div>
-                    }
-                    else
-                    {
-                        <div class="header" @onclick="() => SelectItem(item)">@item.Item</div>
+                        <span class="dropdown-chip">
+                            <span class="dropdown-chip-text">
+                                @if (SelectedItemTemplate is not null)
+                                {
+                                    @SelectedItemTemplate(chosen)
+                                }
+                                else
+                                {
+                                    @TextOf(chosen)
+                                }
+                            </span>
+                            <button type="button" class="dropdown-chip-remove" aria-label="@RemoveLabel(chosen)" title="@RemoveLabel(chosen)"
+                                    disabled="@Disabled" @onclick="() => RemoveAsync(chosen)" @onclick:stopPropagation="true">
+                                <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false">
+                                    <path d="M2.2 1.4L6 5.2l3.8-3.8.8.8L6.8 6l3.8 3.8-.8.8L6 6.8l-3.8 3.8-.8-.8L5.2 6 1.4 2.2z" fill="currentColor" />
+                                </svg>
+                            </button>
+                        </span>
                     }
                 }
+                <input @ref="_editInput" type="text" class="dropdown-editable-input" autocomplete="off"
+                       role="combobox" aria-autocomplete="list" data-tag-entry="@(IsMultiSelect && AllowCustomValue ? "true" : null)"
+                       aria-expanded="@(IsEditOpen ? "true" : "false")"
+                       aria-controls="@_editListId"
+                       aria-activedescendant="@(IsEditOpen && _highlight >= 0 ? OptionId(_highlight) : null)"
+                       aria-labelledby="@(string.IsNullOrEmpty(Label) ? null : _editLabelId)"
+                       aria-label="@(string.IsNullOrEmpty(Label) ? PlaceHolder : null)"
+                       placeholder="@(IsMultiSelect && SelectedList.Any() ? null : PlaceHolder)" disabled="@Disabled"
+                       value="@_editText" @oninput="OnEditInputAsync" @onkeydown="OnEditKeyDownAsync" @onblur="OnEditBlurAsync" />
+                <button type="button" class="dropdown-editable-toggle" tabindex="-1" aria-hidden="true" disabled="@Disabled"
+                        @onmousedown:preventDefault="true" @onclick="ToggleEditAsync" @onclick:stopPropagation="true">
+                    <AppsByTAP.BlazorFluentUI.Components.Icon.Icon IconType="IconTypes.ChevronDown" />
+                </button>
+            </div>
+            @if (IsEditOpen)
+            {
+                <AppsByTAP.BlazorFluentUI.Components.LightDismiss.LightDismiss IsOpen="true" Layer="@_editBackdropLayer" OnClose="CloseEditFromOutsideAsync" />
             }
-        }
-    </Content>
-</BlankDropDown>
+            <div @ref="_editPopup" id="@_editListId" role="listbox" aria-multiselectable="@(IsMultiSelect ? "true" : null)"
+                 aria-labelledby="@(string.IsNullOrEmpty(Label) ? null : _editLabelId)" aria-label="@(string.IsNullOrEmpty(Label) ? PlaceHolder : null)"
+                 class="dropdown-editable-popup @(IsEditOpen ? "" : "dropdown-editable-popup-closed")"
+                 style="z-index: @_editPopupLayer; max-height: @MaxDropDownHeight;">
+                @if (IsEditOpen)
+                {
+                    @if (_loading)
+                    {
+                        <div class="dropdown-editable-status" role="status">@LoadingText</div>
+                    }
+                    else if (!_entries.Any(entry => entry.Type == DropDownItemType.Item))
+                    {
+                        <div class="dropdown-editable-status" role="status">@EmptyText</div>
+                    }
+                    @for (int i = 0; i < _entries.Count; i++)
+                    {
+                        int index = i;
+                        DropDownItem<TItem> entry = _entries[index];
+                        if (entry.Type == DropDownItemType.Header)
+                        {
+                            <div class="header dropdown-editable-header" role="presentation">
+                                @if (ItemTemplate is not null)
+                                {
+                                    @ItemTemplate(entry.Item)
+                                }
+                                else
+                                {
+                                    @TextOf(entry.Item)
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            bool chosen = IsChosen(entry.Item);
+                            <div id="@OptionId(index)" role="option" aria-selected="@(chosen ? "true" : "false")"
+                                 class="dropdown-editable-option @(chosen ? "dropdown-editable-option-chosen" : "") @(index == _highlight ? "dropdown-editable-option-active" : "")"
+                                 @onmousedown:preventDefault="true" @onclick="() => ChooseAsync(index)">
+                                @if (IsMultiSelect)
+                                {
+                                    <span class="dropdown-editable-check" aria-hidden="true">@(chosen ? "✓" : "")</span>
+                                }
+                                @if (ItemTemplate is not null)
+                                {
+                                    @ItemTemplate(entry.Item)
+                                }
+                                else
+                                {
+                                    @TextOf(entry.Item)
+                                }
+                            </div>
+                        }
+                    }
+                }
+            </div>
+        </div>
+    </div>
+}

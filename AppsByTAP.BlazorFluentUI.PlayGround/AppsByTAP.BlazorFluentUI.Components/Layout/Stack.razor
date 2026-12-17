@@ -1,0 +1,7 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Layout
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@inherits BaseComponentViewModel
+
+<div id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="stack @ClassName" style="@RootStyle">
+    @ChildContent
+</div>

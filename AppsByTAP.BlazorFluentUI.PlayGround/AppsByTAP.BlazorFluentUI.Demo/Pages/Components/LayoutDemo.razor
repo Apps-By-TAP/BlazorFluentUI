@@ -1,0 +1,79 @@
+@page "/components/layout"
+@using AppsByTAP.BlazorFluentUI.Components.Layout
+@using AppsByTAP.BlazorFluentUI.Components.Common
+@using AppsByTAP.BlazorFluentUI.Components.DataGrid
+
+<PageTitle>Layout</PageTitle>
+
+<h1>Stack, Spacer and Grid</h1>
+
+<section class="component-section">
+    <h2>Stack</h2>
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Vertical (default)</h3>
+            <Stack Spacing="8px">
+                <div class="layout-box">One</div>
+                <div class="layout-box">Two</div>
+                <div class="layout-box">Three</div>
+            </Stack>
+        </div>
+        <div class="demo-card">
+            <h3>Horizontal, centered, wrapping</h3>
+            <Stack Orientation="GroupDirection.Horizontal" HorizontalAlignment="HorizontalAlignment.Center" VerticalAlignment="VerticalAlignment.Center" Wrap="true" Spacing="12px">
+                @for (int i = 1; i <= 7; i++)
+                {
+                    <div class="layout-box">Item @i</div>
+                }
+            </Stack>
+        </div>
+        <div class="demo-card">
+            <h3>Toolbar with a Spacer</h3>
+            <Stack Orientation="GroupDirection.Horizontal" VerticalAlignment="VerticalAlignment.Center">
+                <strong>Title</strong>
+                <Spacer />
+                <div class="layout-box">Edit</div>
+                <Spacer Size="24px" />
+                <div class="layout-box">Delete</div>
+            </Stack>
+        </div>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>Responsive Grid</h2>
+    <p>Resize the window: full width on phones, halves from 600px, then quarters from 960px.</p>
+    <Grid Spacing="12px">
+        @for (int i = 1; i <= 8; i++)
+        {
+            <GridItem Xs="12" Sm="6" Md="3"><div class="layout-box">Card @i</div></GridItem>
+        }
+        <GridItem Md="8"><div class="layout-box">Main (8 of 12 from 960px)</div></GridItem>
+        <GridItem Xs="0" Md="4"><div class="layout-box">Side (hidden under 960px)</div></GridItem>
+    </Grid>
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Component</th><th>Parameter</th><th>Type</th><th>Default</th></tr></thead>
+        <tbody>
+            <tr><td>Stack</td><td><code>Orientation</code></td><td>GroupDirection</td><td>Vertical</td></tr>
+            <tr><td>Stack</td><td><code>Spacing</code></td><td>string</td><td>8px</td></tr>
+            <tr><td>Stack</td><td><code>HorizontalAlignment</code> / <code>VerticalAlignment</code></td><td>enums</td><td>Stretch</td></tr>
+            <tr><td>Stack</td><td><code>Wrap</code>, <code>Width</code>, <code>Height</code></td><td>bool, string</td><td>false, —</td></tr>
+            <tr><td>Spacer</td><td><code>Size</code></td><td>string</td><td>— (fills free space)</td></tr>
+            <tr><td>Grid</td><td><code>Spacing</code></td><td>string</td><td>16px</td></tr>
+            <tr><td>GridItem</td><td><code>Xs</code> <code>Sm</code> <code>Md</code> <code>Lg</code> <code>Xl</code> <code>Xxl</code></td><td>int?</td><td>Xs 12; others inherit</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<style>
+    .layout-box {
+        padding: 8px 12px;
+        border: 1px solid var(--semanticColors-BodyDivider);
+        background-color: var(--semanticColors-BodyStandoutBackground);
+        border-radius: 2px;
+    }
+</style>

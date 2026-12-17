@@ -1,0 +1,67 @@
+@page "/components/nav"
+@page "/components/nav/{Section}"
+@using AppsByTAP.BlazorFluentUI.Components.Nav
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@using AppsByTAP.BlazorFluentUI.Components.Toggle
+
+<PageTitle>Nav</PageTitle>
+
+<h1>Nav Component</h1>
+
+<p>This site's own sidebar is a <code>Nav</code>: the group holding the current page opens by itself, and the menu button shrinks it to an icon rail.</p>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Nested groups, icons and a disabled item</h3>
+            <Toggle Label="Icon rail" @bind-IsChecked="_collapsed" />
+            <div class="nav-demo-frame">
+                <Nav @bind-IsCollapsed="_collapsed" Width="240px" AriaLabel="Demo">
+                    <NavItem Text="Overview" Href="/components/nav" Match="NavLinkMatch.All" Icon="IconTypes.BulletedListText" />
+                    <NavGroup Text="Settings" Icon="IconTypes.Settings" @bind-IsExpanded="_settingsOpen">
+                        <NavItem Text="Profile" Href="/components/nav/profile" />
+                        <NavGroup Text="Notifications">
+                            <NavItem Text="Email" Href="/components/nav/email" />
+                            <NavItem Text="Push" Href="/components/nav/push" />
+                        </NavGroup>
+                        <NavItem Text="Billing (locked)" Href="/components/nav/billing" Disabled="true" />
+                    </NavGroup>
+                    <NavItem Text="Calendar" Href="/components/nav/calendar" Icon="IconTypes.Calendar" />
+                    <NavItem Text="Say hello" Icon="IconTypes.Mail" OnClick="() => _clicks++" />
+                </Nav>
+            </div>
+            <p>Section: <strong>@(Section ?? "overview")</strong> · Settings open: <strong>@_settingsOpen</strong> · Clicks: <strong>@_clicks</strong></p>
+        </div>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Component</th><th>Parameter</th><th>Type</th><th>Default</th></tr></thead>
+        <tbody>
+            <tr><td>Nav</td><td><code>IsCollapsed</code> (bindable)</td><td>bool</td><td>false</td></tr>
+            <tr><td>Nav</td><td><code>Width</code> / <code>CollapsedWidth</code></td><td>string</td><td>250px / 48px</td></tr>
+            <tr><td>Nav</td><td><code>ShowCollapseButton</code></td><td>bool</td><td>false</td></tr>
+            <tr><td>NavGroup</td><td><code>Text</code>, <code>Icon</code>, <code>IsExpanded</code> (bindable)</td><td>string, IconTypes, bool</td><td>—</td></tr>
+            <tr><td>NavItem</td><td><code>Text</code>, <code>Href</code>, <code>Icon</code>, <code>Match</code>, <code>OnClick</code></td><td>—</td><td>Match: Prefix</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<style>
+    .nav-demo-frame {
+        margin-top: 12px;
+        border: 1px solid var(--semanticColors-BodyDivider);
+        display: inline-block;
+    }
+</style>
+
+@code {
+    [Parameter] public string Section { get; set; }
+
+    private bool _collapsed;
+    private bool _settingsOpen;
+    private int _clicks;
+}

@@ -1,0 +1,250 @@
+.slider {
+    display: inline-flex;
+    gap: 4px 12px;
+    box-sizing: border-box;
+}
+
+.slider-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.slider-vertical .slider-body {
+    flex-direction: column;
+}
+
+/* The rail holds the drawn track, the ticks, and the native inputs stacked on top of each other. */
+.slider-rail {
+    position: relative;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+}
+
+.slider-horizontal .slider-rail {
+    height: 32px;
+}
+
+.slider-vertical .slider-rail {
+    width: 32px;
+}
+
+.slider-track {
+    position: absolute;
+    border-radius: 2px;
+    background-color: var(--semanticColors-InputBorder);
+}
+
+.slider-horizontal .slider-track {
+    left: 0;
+    right: 0;
+    top: 14px;
+    height: 4px;
+}
+
+.slider-vertical .slider-track {
+    top: 0;
+    bottom: 0;
+    left: 14px;
+    width: 4px;
+}
+
+.slider-fill {
+    position: absolute;
+    border-radius: 2px;
+    background-color: var(--palette-ThemePrimary);
+}
+
+.slider-horizontal .slider-fill {
+    top: 0;
+    bottom: 0;
+}
+
+.slider-vertical .slider-fill {
+    left: 0;
+    right: 0;
+}
+
+.slider:hover:not(.slider-disabled) .slider-fill {
+    background-color: var(--palette-ThemeDarkAlt);
+}
+
+.slider-ticks {
+    position: absolute;
+}
+
+.slider-horizontal .slider-ticks {
+    left: 0;
+    right: 0;
+    height: 6px;
+}
+
+.slider-horizontal .slider-ticks-before {
+    top: 4px;
+}
+
+.slider-horizontal .slider-ticks-after {
+    bottom: 4px;
+}
+
+.slider-vertical .slider-ticks {
+    top: 0;
+    bottom: 0;
+    width: 6px;
+}
+
+.slider-vertical .slider-ticks-before {
+    left: 4px;
+}
+
+.slider-vertical .slider-ticks-after {
+    right: 4px;
+}
+
+.slider-tick {
+    position: absolute;
+    background-color: var(--semanticColors-InputBorder);
+}
+
+.slider-horizontal .slider-tick {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    transform: translateX(-50%);
+}
+
+.slider-horizontal.slider-reversed .slider-tick {
+    transform: translateX(50%);
+}
+
+.slider-vertical .slider-tick {
+    left: 0;
+    right: 0;
+    height: 1px;
+    transform: translateY(50%);
+}
+
+.slider-vertical.slider-reversed .slider-tick {
+    transform: translateY(-50%);
+}
+
+/* Native range inputs give keyboard, touch, and screen-reader support; only their thumbs are drawn. */
+.slider-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.slider-reversed .slider-input {
+    direction: rtl;
+}
+
+.slider-vertical .slider-input {
+    writing-mode: vertical-lr;
+    direction: rtl;
+}
+
+.slider-vertical.slider-reversed .slider-input {
+    direction: ltr;
+}
+
+.slider-input:disabled {
+    cursor: default;
+}
+
+.slider-input::-webkit-slider-runnable-track {
+    background: transparent;
+}
+
+.slider-input::-moz-range-track {
+    background: transparent;
+}
+
+.slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--semanticColors-InputBorderHovered);
+    border-radius: 50%;
+    background-color: var(--semanticColors-BodyBackground);
+}
+
+.slider-input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--semanticColors-InputBorderHovered);
+    border-radius: 50%;
+    background-color: var(--semanticColors-BodyBackground);
+}
+
+.slider-input:hover:not(:disabled)::-webkit-slider-thumb {
+    border-color: var(--palette-ThemePrimary);
+}
+
+.slider-input:hover:not(:disabled)::-moz-range-thumb {
+    border-color: var(--palette-ThemePrimary);
+}
+
+.slider-input:focus-visible {
+    outline: none;
+}
+
+.slider-input:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--semanticColors-FocusBorder);
+    outline-offset: 2px;
+}
+
+.slider-input:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--semanticColors-FocusBorder);
+    outline-offset: 2px;
+}
+
+/* In range mode the two inputs overlap; only the thumbs take the pointer, so either can be grabbed. */
+.slider-input-range {
+    pointer-events: none;
+}
+
+.slider-input-top {
+    z-index: 1;
+}
+
+.slider-input-range::-webkit-slider-thumb {
+    pointer-events: auto;
+}
+
+.slider-input-range::-moz-range-thumb {
+    pointer-events: auto;
+}
+
+.slider-disabled .slider-fill,
+.slider-disabled .slider-track {
+    background-color: var(--semanticColors-DisabledBorder);
+}
+
+.slider-disabled .slider-input::-webkit-slider-thumb {
+    border-color: var(--semanticColors-DisabledBorder);
+}
+
+.slider-disabled .slider-input::-moz-range-thumb {
+    border-color: var(--semanticColors-DisabledBorder);
+}
+
+.slider-value {
+    min-width: 2em;
+    color: var(--semanticTextColors-BodyText);
+    font-variant-numeric: tabular-nums;
+}
+
+.slider.invalid .slider-track {
+    background-color: var(--semanticTextColors-ErrorText);
+}

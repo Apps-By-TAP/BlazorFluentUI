@@ -1,0 +1,53 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Nav
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@using AppsByTAP.BlazorFluentUI.Components.Tooltip
+@inherits BaseComponentViewModel
+
+<li class="side-nav-entry side-nav-group @ClassName" style="@Style">
+    @if (IsCollapsed)
+    {
+        <Tooltip Content="@Text" Placement="TooltipPlacement.Right" ShowDelay="200" Style="display: block;">
+            @RenderHeader()
+        </Tooltip>
+    }
+    else
+    {
+        @RenderHeader()
+    }
+    @* Children stay rendered while closed so they can report the current page and open the group. *@
+    <ul id="@_listId" class="side-nav-group-list" hidden="@(!_expanded || IsCollapsed)">
+        <CascadingValue Value="this" IsFixed="true">
+            @ChildContent
+        </CascadingValue>
+    </ul>
+</li>
+
+@code {
+    private RenderFragment RenderHeader() => __builder =>
+    {
+        <button type="button" id="@(string.IsNullOrEmpty(ID) ? null : ID)"
+                class="side-nav-link side-nav-group-header @(ContainsActive ? (IsCollapsed ? "side-nav-link-active" : "side-nav-group-header-active") : "")"
+                style="@IndentStyle" disabled="@Disabled"
+                aria-expanded="@(_expanded && !IsCollapsed ? "true" : "false")" aria-controls="@_listId"
+                @onclick="ToggleAsync">
+            <span class="side-nav-icon" aria-hidden="true">
+                @if (Icon != IconTypes.None)
+                {
+                    <Icon IconType="@Icon" />
+                }
+                else if (IsCollapsed && !string.IsNullOrEmpty(Text))
+                {
+                    @Text.Substring(0, 1)
+                }
+            </span>
+            <span class="@(IsCollapsed ? "side-nav-text-hidden" : "side-nav-text")">@Text</span>
+            @if (!IsCollapsed)
+            {
+                <span class="side-nav-chevron @(_expanded ? "side-nav-chevron-open" : "")" aria-hidden="true">
+                    <Icon IconType="IconTypes.ChevronDown" />
+                </span>
+            }
+        </button>
+    };
+}

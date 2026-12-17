@@ -51,8 +51,9 @@
         flex-direction: row;
     }
 
+    /* The width comes from the Nav, which shrinks to an icon rail when collapsed. */
     .sidebar {
-        width: 250px;
+        width: auto;
         height: 100vh;
         position: sticky;
         top: 0;

@@ -1,0 +1,23 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Nav
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@inherits BaseComponentViewModel
+
+<nav id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="side-nav @(_collapsed ? "side-nav-collapsed" : "") @ClassName"
+     style="width: @(_collapsed ? CollapsedWidth : Width); @Style" aria-label="@AriaLabel">
+    @if (ShowCollapseButton)
+    {
+        <button type="button" class="side-nav-toggle" aria-label="@CollapseButtonAriaLabel" aria-expanded="@(_collapsed ? "false" : "true")"
+                title="@CollapseButtonAriaLabel" @onclick="ToggleCollapsedAsync">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                <path d="M1 3h14v1.2H1zm0 4.4h14v1.2H1zm0 4.4h14V13H1z" fill="currentColor" />
+            </svg>
+        </button>
+    }
+    <ul class="side-nav-list">
+        <CascadingValue Value="this" IsFixed="true">
+            <CascadingValue Value="_collapsed" Name="NavIsCollapsed">
+                @ChildContent
+            </CascadingValue>
+        </CascadingValue>
+    </ul>
+</nav>

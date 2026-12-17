@@ -1,218 +1,79 @@
-﻿<div class="top-row pl-4 navbar navbar-dark">
-    <a class="navbar-brand" href="">BlazorFluentUI Playground</a>
+﻿@using AppsByTAP.BlazorFluentUI.Components.Nav
+
+<div class="top-row pl-4 navbar navbar-dark">
+    @if (!_railOnly)
+    {
+        <a class="navbar-brand" href="">BlazorFluentUI Playground</a>
+    }
     <button class="navbar-toggler" @onclick="ToggleNavMenu">
         <span class="navbar-toggler-icon"></span>
     </button>
 </div>
 
-<div class="@NavMenuCssClass" @onclick="ToggleNavMenu">
-    <nav class="sidebar-nav">
-        <ul class="nav flex-column">
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                    <span class="oi oi-home" aria-hidden="true"></span> Home
-                </NavLink>
-            </li>
-
-            <li class="nav-section">Inputs</li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/textfield">
-                    <span class="oi oi-pencil" aria-hidden="true"></span> TextField
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/dropdown">
-                    <span class="oi oi-list-rich" aria-hidden="true"></span> DropDown
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/blankdropdown">
-                    <span class="oi oi-list-rich" aria-hidden="true"></span> BlankDropDown
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/spinbutton">
-                    <span class="oi oi-plus" aria-hidden="true"></span> SpinButton
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/datepicker">
-                    <span class="oi oi-calendar" aria-hidden="true"></span> DatePicker
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/calendar">
-                    <span class="oi oi-calendar" aria-hidden="true"></span> Calendar
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/searchbox">
-                    <span class="oi oi-magnifying-glass" aria-hidden="true"></span> SearchBox
-                </NavLink>
-            </li>
-
-            <li class="nav-section">Selection</li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/checkbox">
-                    <span class="oi oi-check" aria-hidden="true"></span> CheckBox
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/checkboxgroup">
-                    <span class="oi oi-list" aria-hidden="true"></span> CheckboxGroup
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/toggledemo">
-                    <span class="oi oi-circle-check" aria-hidden="true"></span> Toggle
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/choicegroup">
-                    <span class="oi oi-clipboard" aria-hidden="true"></span> ChoiceGroup
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/chipset">
-                    <span class="oi oi-tag" aria-hidden="true"></span> ChipSet
-                </NavLink>
-            </li>
-
-            <li class="nav-section">Buttons</li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/button">
-                    <span class="oi oi-pencil" aria-hidden="true"></span> Button
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/contextualmenu">
-                    <span class="oi oi-menu" aria-hidden="true"></span> ContextualMenu
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/commandbar">
-                    <span class="oi oi-grid-three-up" aria-hidden="true"></span> CommandBar
-                </NavLink>
-            </li>
-
-            <li class="nav-section">Layout</li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/breadcrumb">
-                    <span class="oi oi-chevron-right" aria-hidden="true"></span> Breadcrumb
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/tabs">
-                    <span class="oi oi-tag" aria-hidden="true"></span> Tabs
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/expander">
-                    <span class="oi oi-chevron-bottom" aria-hidden="true"></span> Expander
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/treemenu">
-                    <span class="oi oi-list-rich" aria-hidden="true"></span> TreeMenu
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/bottomnavigationbar">
-                    <span class="oi oi-people" aria-hidden="true"></span> BottomNavigationBar
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/fittext">
-                    <span class="oi oi-pencil" aria-hidden="true"></span> FitText
-                </NavLink>
-            </li>
-
-            <li class="nav-section">Overlays</li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/modal">
-                    <span class="oi oi-layers" aria-hidden="true"></span> Modal
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/callout">
-                    <span class="oi oi-comment-square" aria-hidden="true"></span> Callout
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/lightdismiss">
-                    <span class="oi oi-fullscreen-enter" aria-hidden="true"></span> LightDismiss
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/dialog">
-                    <span class="oi oi-chat" aria-hidden="true"></span> Dialog
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/panel">
-                    <span class="oi oi-browser" aria-hidden="true"></span> Panel
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/tooltip">
-                    <span class="oi oi-info" aria-hidden="true"></span> Tooltip
-                </NavLink>
-            </li>
-
-            <li class="nav-section">Data</li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/datagrid">
-                    <span class="oi oi-spreadsheet" aria-hidden="true"></span> DataGrid
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/datapager">
-                    <span class="oi oi-media-skip-forward" aria-hidden="true"></span> DataPager
-                </NavLink>
-            </li>
-
-            <li class="nav-section">Display</li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/messagebar">
-                    <span class="oi oi-warning" aria-hidden="true"></span> MessageBar
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/toast">
-                    <span class="oi oi-bell" aria-hidden="true"></span> Toast
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/progressbar">
-                    <span class="oi oi-timer" aria-hidden="true"></span> ProgressBar
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/spinner">
-                    <span class="oi oi-loop" aria-hidden="true"></span> Spinner
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/icon">
-                    <span class="oi oi-people" aria-hidden="true"></span> Icon
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/persona">
-                    <span class="oi oi-person" aria-hidden="true"></span> Persona
-                </NavLink>
-            </li>
-            <li class="nav-item px-3">
-                <NavLink class="nav-link" href="/components/label">
-                    <span class="oi oi-pencil" aria-hidden="true"></span> Label
-                </NavLink>
-            </li>
-        </ul>
-    </nav>
+<div class="@NavMenuCssClass" @onclick="CloseOnPhone">
+    @* The demo sidebar is the library's own Nav: the group holding the current page opens by itself. *@
+    <Nav ShowCollapseButton="true" Width="250px" CollapsedWidth="48px" @bind-IsCollapsed="_railOnly" AriaLabel="Components">
+        <NavItem Text="Home" Href="" Match="NavLinkMatch.All" />
+        <NavGroup Text="Inputs">
+            <NavItem Text="TextField" Href="/components/textfield" />
+            <NavItem Text="DropDown" Href="/components/dropdown" />
+            <NavItem Text="BlankDropDown" Href="/components/blankdropdown" />
+            <NavItem Text="SpinButton" Href="/components/spinbutton" />
+            <NavItem Text="Slider" Href="/components/slider" />
+            <NavItem Text="DatePicker" Href="/components/datepicker" />
+            <NavItem Text="Calendar" Href="/components/calendar" />
+            <NavItem Text="TimePicker" Href="/components/timepicker" />
+            <NavItem Text="SearchBox" Href="/components/searchbox" />
+        </NavGroup>
+        <NavGroup Text="Selection">
+            <NavItem Text="CheckBox" Href="/components/checkbox" />
+            <NavItem Text="CheckboxGroup" Href="/components/checkboxgroup" />
+            <NavItem Text="Toggle" Href="/components/toggledemo" />
+            <NavItem Text="ChoiceGroup" Href="/components/choicegroup" />
+            <NavItem Text="ChipSet" Href="/components/chipset" />
+        </NavGroup>
+        <NavGroup Text="Buttons">
+            <NavItem Text="Button" Href="/components/button" />
+            <NavItem Text="ContextualMenu" Href="/components/contextualmenu" />
+            <NavItem Text="CommandBar" Href="/components/commandbar" />
+        </NavGroup>
+        <NavGroup Text="Layout">
+            <NavItem Text="Breadcrumb" Href="/components/breadcrumb" />
+            <NavItem Text="Nav" Href="/components/nav" />
+            <NavItem Text="Tabs" Href="/components/tabs" />
+            <NavItem Text="Expander" Href="/components/expander" />
+            <NavItem Text="TreeMenu" Href="/components/treemenu" />
+            <NavItem Text="BottomNavigationBar" Href="/components/bottomnavigationbar" />
+            <NavItem Text="FitText" Href="/components/fittext" />
+            <NavItem Text="Stack &amp; Grid" Href="/components/layout" />
+        </NavGroup>
+        <NavGroup Text="Overlays">
+            <NavItem Text="Modal" Href="/components/modal" />
+            <NavItem Text="Callout" Href="/components/callout" />
+            <NavItem Text="LightDismiss" Href="/components/lightdismiss" />
+            <NavItem Text="Dialog" Href="/components/dialog" />
+            <NavItem Text="Panel" Href="/components/panel" />
+            <NavItem Text="Tooltip" Href="/components/tooltip" />
+        </NavGroup>
+        <NavGroup Text="Data">
+            <NavItem Text="DataGrid" Href="/components/datagrid" />
+            <NavItem Text="DataPager" Href="/components/datapager" />
+        </NavGroup>
+        <NavGroup Text="Display">
+            <NavItem Text="MessageBar" Href="/components/messagebar" />
+            <NavItem Text="Toast" Href="/components/toast" />
+            <NavItem Text="ProgressBar" Href="/components/progressbar" />
+            <NavItem Text="Spinner" Href="/components/spinner" />
+            <NavItem Text="Icon" Href="/components/icon" />
+            <NavItem Text="Persona" Href="/components/persona" />
+            <NavItem Text="Label" Href="/components/label" />
+        </NavGroup>
+    </Nav>
 </div>
 
 @code {
     private bool collapseNavMenu = true;
+    private bool _railOnly;
 
     private string NavMenuCssClass => collapseNavMenu ? "collapse" : null;
 
@@ -220,4 +81,7 @@
     {
         collapseNavMenu = !collapseNavMenu;
     }
+
+    // On a phone the menu covers the page, so close it after a link is chosen (the class has no effect on wide screens).
+    private void CloseOnPhone() => collapseNavMenu = true;
 }
