@@ -278,19 +278,20 @@ namespace AppsByTAP.BlazorFluentUI.Components.DatePicker
                 case "Tab":
                     if (_isShowing)
                     {
+                        await CommitTextAsync(_text);
                         await SetDropDownOpenAsync(false);
                     }
                     break;
             }
         }
 
+        // While the list is open, leaving the box is not the end of the edit: pressing an option blurs the box before the
+        // click lands. The list closes from the backdrop, Tab, or Escape, and those paths commit the text.
         private async Task OnBlurAsync(FocusEventArgs e)
         {
-            await CommitTextAsync(_text);
-
-            if (_isShowing)
+            if (!_isShowing)
             {
-                await SetDropDownOpenAsync(false);
+                await CommitTextAsync(_text);
             }
         }
 

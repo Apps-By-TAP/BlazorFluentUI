@@ -369,6 +369,15 @@ namespace AppsByTAP.BlazorFluentUI.Components.DropDown
                     {
                         await ChooseAsync(_highlight);
                     }
+                    else if (IsEditOpen)
+                    {
+                        if (!IsMultiSelect)
+                        {
+                            await CommitTextAsync(_editText);
+                        }
+
+                        CloseEdit();
+                    }
                     break;
                 case "Backspace":
                     if (IsMultiSelect && string.IsNullOrEmpty(_editText) && SelectedList.Any())
@@ -379,8 +388,15 @@ namespace AppsByTAP.BlazorFluentUI.Components.DropDown
             }
         }
 
+        // While the list is open, leaving the box is not the end of the edit: pressing an option blurs the box before the
+        // click lands. The list closes from the backdrop, Tab, or Escape, and those paths commit the text.
         protected async Task OnEditBlurAsync(FocusEventArgs e)
         {
+            if (IsEditOpen)
+            {
+                return;
+            }
+
             if (!IsMultiSelect)
             {
                 await CommitTextAsync(_editText);
