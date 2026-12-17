@@ -86,9 +86,10 @@ Exact enum members and model properties are listed in the [public supporting typ
 
 ## Lifecycle and callback behavior
 
-- Lifecycle methods implemented by this component: `OnAfterRenderAsync`, `OnInitializedAsync`.
+- Lifecycle methods implemented by this component: `DisposeAsync`, `OnAfterRenderAsync`, `OnInitializedAsync`.
 - After-render work requires an interactive renderer; server prerendering alone cannot complete DOM or JavaScript work.
 - The implementation contains a ``firstRender`` branch; initialization performed there is not repeated on ordinary re-renders.
+- The component owns disposable state; allow the renderer to dispose it instead of retaining detached instances.
 
 No EventCallback parameters are exposed.
 
@@ -128,6 +129,8 @@ No exception is thrown explicitly in the component source. Consumer callbacks, i
 ## Gotchas and current limitations
 
 - The FitText JS module must be available from the Razor class library static assets.
+- The text refits whenever the element width changes, including when a parent resizes, through a ResizeObserver; height changes are ignored.
+- Style is applied after the computed font size, so an inline font-size in Style overrides the fit.
 - Compressor participates in the calculated font size; invalid or zero values can produce unusable output.
 - SetElementBounds is JS-invokable async void.
 

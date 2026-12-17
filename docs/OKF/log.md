@@ -1,5 +1,11 @@
 # OKF Update Log
 
+## 2026-12-17 (SpinButton and FitText)
+
+* **Update**: `SpinButton` arrows repeat while held: one step on press, then after 400 ms every 60 ms until the limit or release. The arrows are now driven by pointer events, not `OnClick`.
+* **Update**: `FitText` refits whenever its own width changes, through a `ResizeObserver`, so it follows a resizing parent and not only window resizes. `FitText.js` gains `Unregister`, and the component now disposes it.
+* **Fix**: The FitText demo's resizable container had a width without a unit and its text kept an inline `font-size`; both are corrected in the demo.
+
 ## 2026-12-16 (Editable DropDown)
 
 * **Update**: `DropDown<TItem>` gains an editable mode (`IsEditable`, after WPF's `ComboBox.IsEditable`): typing filters the list (`FilterMode`, `ItemText`), `Text` binds the typed text, `ItemsProvider` searches remotely with `SearchDelay`, `AllowCustomValue` with `CreateNewItem` keeps new values, and with `IsMultiSelect` chosen items show as removable chips (`SelectedItemTemplate`), covering tag and people pickers. Without `IsEditable` the component renders and behaves as before.

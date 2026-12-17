@@ -2,12 +2,13 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using System;
+using System.Threading;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace AppsByTAP.BlazorFluentUI.Components.SpinButton
 {
-    public partial class SpinButton : ComponentBase
+    public partial class SpinButton : ComponentBase, IDisposable
     {
         [Parameter]
         public double MinValue { get; set; } = double.MinValue;
@@ -122,60 +123,87 @@ namespace AppsByTAP.BlazorFluentUI.Components.SpinButton
             _displayValue = Type == SpinButtonType.Whole ? WholeValue.ToString() : DecimalValue.ToString();
         }
 
-        private void OnMouseWheel(WheelEventArgs args)
+        private void OnMouseWheel(WheelEventArgs args) => Step(args.DeltaY < 0 ? 1 : -1);
+
+        // Holding an arrow: one step at once, then after RepeatDelayMs a step every RepeatIntervalMs until the limit or release.
+        private const int RepeatDelayMs = 400;
+        private const int RepeatIntervalMs = 60;
+        private CancellationTokenSource _repeatCts;
+
+        private void BeginRepeat(int direction)
         {
-            if(args.DeltaY < 0)
+            EndRepeat();
+
+            if (!Step(direction))
             {
-                Increment();
+                return;
             }
-            else
+
+            _repeatCts = new CancellationTokenSource();
+            _ = RepeatAsync(direction, _repeatCts.Token);
+        }
+
+        private async Task RepeatAsync(int direction, CancellationToken token)
+        {
+            try
             {
-                Decrement();
+                await Task.Delay(RepeatDelayMs, token);
+
+                while (!token.IsCancellationRequested)
+                {
+                    if (!Step(direction))
+                    {
+                        break;
+                    }
+
+                    await InvokeAsync(StateHasChanged);
+                    await Task.Delay(RepeatIntervalMs, token);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // Released or disposed.
             }
         }
 
-        private async void Increment()
+        private void EndRepeat()
         {
-            if(Type == SpinButtonType.Whole)
-            {
-                if(WholeValue + IncrementAmount <= MaxValue)
-                {
-                    WholeValue += (int)Math.Round(IncrementAmount);
-                    //await OnIncrement.InvokeAsync(WholeValue);
-                    DisplayValue = WholeValue.ToString();
-                }
-            }
-            else
-            {
-                if(DecimalValue + IncrementAmount <= MaxValue)
-                {
-                    DecimalValue += IncrementAmount;
-                    //await OnIncrement.InvokeAsync(DecimalValue);
-                    DisplayValue = DecimalValue.ToString();
-                }
-            }
+            _repeatCts?.Cancel();
+            _repeatCts?.Dispose();
+            _repeatCts = null;
         }
 
-        private async void Decrement()
+        public void Dispose() => EndRepeat();
+
+        // Moves one IncrementAmount up (direction 1) or down (-1). Returns false when the limit stops it.
+        private bool Step(int direction)
         {
             if (Type == SpinButtonType.Whole)
             {
-                if(WholeValue - IncrementAmount >= MinValue)
+                double next = WholeValue + direction * IncrementAmount;
+
+                if (next < MinValue || next > MaxValue)
                 {
-                    WholeValue -= (int)Math.Round(IncrementAmount);
-                   // await OnDecrement.InvokeAsync(WholeValue);
-                    DisplayValue = WholeValue.ToString();
+                    return false;
                 }
+
+                WholeValue += direction * (int)Math.Round(IncrementAmount);
+                DisplayValue = WholeValue.ToString();
             }
             else
             {
-                if(DecimalValue - IncrementAmount >= MinValue)
+                double next = DecimalValue + direction * IncrementAmount;
+
+                if (next < MinValue || next > MaxValue)
                 {
-                    DecimalValue -= IncrementAmount;
-                   // await OnDecrement.InvokeAsync(DecimalValue);
-                    DisplayValue = DecimalValue.ToString();
+                    return false;
                 }
+
+                DecimalValue += direction * IncrementAmount;
+                DisplayValue = DecimalValue.ToString();
             }
+
+            return true;
         }
 
     }

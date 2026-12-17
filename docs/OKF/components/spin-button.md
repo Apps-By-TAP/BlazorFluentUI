@@ -96,7 +96,8 @@ Exact enum members and model properties are listed in the [public supporting typ
 
 ## Lifecycle and callback behavior
 
-- Lifecycle methods implemented by this component: `OnParametersSet`.
+- Lifecycle methods implemented by this component: `Dispose`, `OnParametersSet`.
+- The component owns disposable state; allow the renderer to dispose it instead of retaining detached instances.
 
 - `DecimalValueChanged` (`EventCallback<double>`) is invoked with `DecimalValue`.
 - `OnDecrement` is declared as `EventCallback<double>`; no direct InvokeAsync call is observable in this component's source files. A wrapper/base implementation may invoke it, or the current API may be inert.
@@ -145,6 +146,7 @@ No exception is thrown explicitly in the component source. Consumer callbacks, i
 - SpinButtonType members are Whole and Decimal.
 - OnIncrement and OnDecrement are declared but their invocations are commented out in current source.
 - Parsing uses current-culture double parsing and a permissive regex.
+- Holding an arrow steps once on press, then repeats after 400 ms and every 60 ms until the limit or release; the arrows respond to pointer events, not keyboard keys.
 
 ## Related knowledge
 
