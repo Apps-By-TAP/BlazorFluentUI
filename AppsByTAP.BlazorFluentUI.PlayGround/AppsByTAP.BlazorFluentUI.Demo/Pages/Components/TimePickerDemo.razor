@@ -1,0 +1,92 @@
+@page "/components/timepicker"
+@using System.ComponentModel.DataAnnotations
+@using System.Globalization
+@using AppsByTAP.BlazorFluentUI.Components.DatePicker
+
+<PageTitle>TimePicker</PageTitle>
+
+<h1>TimePicker and DateTimePicker</h1>
+
+<section class="component-section">
+    <h2>TimePicker</h2>
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Type or pick</h3>
+            <TimePicker Label="Start time" @bind-SelectedTime="_start" TimeValidationError="ShowError" />
+            <p>Selected: <strong>@(_start?.ToString() ?? "none")</strong><br />Try 2pm, 1430 or 9:45.</p>
+            @if (_error is not null)
+            {
+                <p>Rejected: <strong>@_error</strong></p>
+            }
+        </div>
+        <div class="demo-card">
+            <h3>Office hours, every 30 minutes, with seconds</h3>
+            <TimePicker Label="Meeting" MinTime="new TimeSpan(9, 0, 0)" MaxTime="new TimeSpan(17, 0, 0)" MinuteIncrement="30"
+                        SelectedTimeFormat="TimePickerFormat.Long" @bind-SelectedTime="_meeting" Width="200px" />
+            <p>Selected: <strong>@(_meeting?.ToString() ?? "none")</strong></p>
+        </div>
+        <div class="demo-card">
+            <h3>24-hour culture, disabled</h3>
+            <TimePicker Label="Abfahrt (de-DE)" Culture="_german" @bind-SelectedTime="_departure" />
+            <TimePicker Label="Locked" Disabled="true" SelectedTime="new TimeSpan(8, 0, 0)" />
+        </div>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>DateTimePicker</h2>
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Date and time</h3>
+            <DateTimePicker Label="Appointment" @bind-SelectedDateTime="_appointment" DefaultTime="new TimeSpan(9, 0, 0)" DisplayDateStart="DateTime.Today" />
+            <p>Value: <strong>@(_appointment?.ToString("f") ?? "none")</strong></p>
+        </div>
+        <div class="demo-card">
+            <h3>In an EditForm</h3>
+            <EditForm Model="_model">
+                <DataAnnotationsValidator />
+                <DateTimePicker Label="Deadline (required)" @bind-SelectedDateTime="_model.Deadline" />
+                <ValidationMessage For="() => _model.Deadline" />
+                <TimePicker Label="Reminder (required)" @bind-SelectedTime="_model.Reminder" />
+                <ValidationMessage For="() => _model.Reminder" />
+                <button type="submit" class="btn btn-primary" style="margin-top: 8px;">Validate</button>
+            </EditForm>
+        </div>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>Parameters</h2>
+    <table class="parameters-table">
+        <thead><tr><th>Component</th><th>Parameter</th><th>Type</th><th>Default</th></tr></thead>
+        <tbody>
+            <tr><td>TimePicker</td><td><code>SelectedTime</code> (bindable)</td><td>TimeSpan?</td><td>null</td></tr>
+            <tr><td>TimePicker</td><td><code>MinTime</code> / <code>MaxTime</code></td><td>TimeSpan?</td><td>null</td></tr>
+            <tr><td>TimePicker</td><td><code>MinuteIncrement</code></td><td>int</td><td>15</td></tr>
+            <tr><td>TimePicker</td><td><code>SelectedTimeFormat</code></td><td>TimePickerFormat</td><td>Short</td></tr>
+            <tr><td>DateTimePicker</td><td><code>SelectedDateTime</code> (bindable)</td><td>DateTime?</td><td>null</td></tr>
+            <tr><td>DateTimePicker</td><td><code>DefaultTime</code></td><td>TimeSpan</td><td>00:00</td></tr>
+        </tbody>
+    </table>
+</section>
+
+@code {
+    private readonly CultureInfo _german = CultureInfo.GetCultureInfo("de-DE");
+    private TimeSpan? _start;
+    private TimeSpan? _meeting = new(10, 30, 0);
+    private TimeSpan? _departure = new(18, 45, 0);
+    private DateTime? _appointment;
+    private string _error;
+
+    private void ShowError(TimePickerTimeValidationErrorEventArgs e) => _error = $"{e.Reason}: {e.Text}";
+    private readonly DeadlineModel _model = new();
+
+    private class DeadlineModel
+    {
+        [Required(ErrorMessage = "Choose a deadline.")]
+        public DateTime? Deadline { get; set; }
+
+        [Required(ErrorMessage = "Choose a reminder time.")]
+        public TimeSpan? Reminder { get; set; }
+    }
+}

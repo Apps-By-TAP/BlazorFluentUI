@@ -1,0 +1,51 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.DatePicker
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.Label
+@using AppsByTAP.BlazorFluentUI.Components.LightDismiss
+@inherits BaseComponentViewModel
+
+<div @ref="_root" id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="time-picker @ClassName" style="width: @Width; @Style">
+    <Label ID="@_labelId" Text="@Label" Disabled="Disabled" />
+    <div @ref="_anchor" class="time-picker-anchor">
+        <div class="time-picker-field @FieldCssClass @(Disabled ? "time-picker-disabled" : "")">
+            <input @ref="_input" type="text" class="time-picker-input" autocomplete="off"
+                   role="combobox" aria-autocomplete="list"
+                   aria-expanded="@(_isShowing ? "true" : "false")"
+                   aria-controls="@_listId"
+                   aria-activedescendant="@(_isShowing && _highlight >= 0 ? OptionId(_highlight) : null)"
+                   placeholder="@PlaceHolder" disabled="@Disabled"
+                   aria-labelledby="@(string.IsNullOrEmpty(Label) ? null : _labelId)"
+                   aria-label="@(string.IsNullOrEmpty(Label) ? PlaceHolder : null)"
+                   aria-invalid="@(IsInvalid ? "true" : null)"
+                   value="@_text" @oninput="OnInput" @onkeydown="OnKeyDownAsync" @onblur="OnBlurAsync" />
+            <button type="button" class="time-picker-toggle" tabindex="-1" aria-label="@ClockButtonAriaLabel"
+                    aria-haspopup="listbox" aria-expanded="@(_isShowing ? "true" : "false")" aria-controls="@_listId"
+                    disabled="@Disabled" @onmousedown:preventDefault="true" @onclick="ToggleAsync">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M8 1a7 7 0 110 14A7 7 0 018 1zm0 1.1a5.9 5.9 0 100 11.8A5.9 5.9 0 008 2.1zM7.5 4h1.1v4.1l2.7 1.6-.6.9-3.2-1.9V4z" />
+                </svg>
+            </button>
+        </div>
+        @if (_isShowing)
+        {
+            <LightDismiss IsOpen="true" Layer="@_backdropLayer" OnClose="CloseFromOutsideAsync" />
+        }
+        <div @ref="_popup" id="@_listId" role="listbox" class="time-picker-popup @(_isShowing ? "" : "time-picker-popup-closed")"
+             aria-labelledby="@(string.IsNullOrEmpty(Label) ? null : _labelId)" aria-label="@(string.IsNullOrEmpty(Label) ? PlaceHolder : null)"
+             style="z-index: @_popupLayer">
+            @if (_isShowing)
+            {
+                @for (int i = 0; i < _options.Count; i++)
+                {
+                    int index = i;
+                    bool selected = SelectedTime.HasValue && TimePickerLogic.Normalize(SelectedTime.Value) == _options[index];
+                    <div id="@OptionId(index)" role="option" aria-selected="@(selected ? "true" : "false")"
+                         class="time-picker-option @(selected ? "time-picker-option-selected" : "") @(index == _highlight ? "time-picker-option-active" : "")"
+                         @onmousedown:preventDefault="true" @onclick="() => ChooseAsync(index)">
+                        @_optionTexts[index]
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>

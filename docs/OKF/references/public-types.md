@@ -503,6 +503,27 @@ Kind: **enum**.
 - `Long`
 - `Short`
 
+## `AppsByTAP.BlazorFluentUI.Components.DatePicker.TimePickerFormat`
+
+Kind: **enum**.
+
+- `Short`
+- `Long`
+
+## `AppsByTAP.BlazorFluentUI.Components.DatePicker.TimePickerTimeValidationErrorEventArgs`
+
+Kind: **class**.
+
+- `Reason: TimePickerTimeValidationErrorReason`
+- `Text: string`
+
+## `AppsByTAP.BlazorFluentUI.Components.DatePicker.TimePickerTimeValidationErrorReason`
+
+Kind: **enum**.
+
+- `InvalidFormat`
+- `OutOfRange`
+
 ## `AppsByTAP.BlazorFluentUI.Components.Dialog.DialogOptions`
 
 Kind: **class**.

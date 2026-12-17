@@ -1,0 +1,38 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.DatePicker
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.Label
+@inherits BaseComponentViewModel
+
+<div id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="date-time-picker @FieldCssClass @ClassName" style="width: @Width; @Style"
+     role="group" aria-labelledby="@(string.IsNullOrEmpty(Label) ? null : _labelId)">
+    <Label ID="@_labelId" Text="@Label" Disabled="Disabled" />
+    <div class="date-time-picker-fields">
+        <div class="date-time-picker-date">
+            <DatePicker SelectedDate="_date"
+                        SelectedDateChanged="OnDateChangedAsync"
+                        SelectedDateFormat="SelectedDateFormat"
+                        DisplayDateStart="DisplayDateStart"
+                        DisplayDateEnd="DisplayDateEnd"
+                        BlackoutDates="BlackoutDates"
+                        FirstDayOfWeek="FirstDayOfWeek"
+                        Culture="Culture"
+                        PlaceHolder="@DatePlaceHolder"
+                        Disabled="Disabled"
+                        Width="100%"
+                        DateValidationError="DateValidationError" />
+        </div>
+        <div class="date-time-picker-time">
+            <TimePicker SelectedTime="_time"
+                        SelectedTimeChanged="OnTimeChangedAsync"
+                        SelectedTimeFormat="SelectedTimeFormat"
+                        MinTime="MinTime"
+                        MaxTime="MaxTime"
+                        MinuteIncrement="MinuteIncrement"
+                        Culture="Culture"
+                        PlaceHolder="@TimePlaceHolder"
+                        Disabled="Disabled"
+                        Width="100%"
+                        TimeValidationError="TimeValidationError" />
+        </div>
+    </div>
+</div>

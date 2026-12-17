@@ -20,7 +20,7 @@
 @code {
     private RenderFragment RenderLink() => __builder =>
     {
-        if (!string.IsNullOrEmpty(Href) && !Disabled)
+        if (Href != null && !Disabled)
         {
             <a id="@(string.IsNullOrEmpty(ID) ? null : ID)" href="@Href" class="side-nav-link @(_isActive ? "side-nav-link-active" : "") @ClassName"
                style="@IndentStyle @Style" aria-current="@(_isActive ? "page" : null)" @onclick="OnClickAsync">

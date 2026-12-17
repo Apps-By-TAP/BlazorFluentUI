@@ -23,6 +23,7 @@
 * [DataGridTextColumn<TItem, TValue>](data-grid-text-column.md) - A DataGrid column that shows the formatted text of a bound value, as WPF's DataGridTextColumn.
 * [DataPager](data-pager.md) - Page navigation and an optional page-size picker for a PaginationState shared with a DataGrid, as Silverlight's DataPager.
 * [DatePicker](date-picker.md) - A WPF-style date input: a text box with a drop-down Calendar, bindable SelectedDate, and EditForm validation.
+* [DateTimePicker](date-time-picker.md) - A DatePicker and a TimePicker side by side bound to one DateTime? SelectedDateTime, with DefaultTime for a date chosen without a time.
 * [DefaultButton](default-button.md) - The standard primary or secondary action button wrapper.
 * [Dialog](dialog.md) - A modal window with a title, message, content, and action buttons, with focus trapping and Escape to close.
 * [DialogHost](dialog-host.md) - Renders the confirm and alert dialogs requested through IDialogService; place one in the main layout.
@@ -62,6 +63,7 @@
 * [TextField](forms-text-field.md) - An InputBase<string>-derived text field for EditForm validation and optional masking.
 * [TextField](text-field.md) - The standalone WPF-style text input with binding, masking, input types, and character limits.
 * [Theme](theme.md) - The application theme boundary that emits palette and semantic CSS custom properties.
+* [TimePicker](time-picker.md) - A time-of-day input: a text box that reads typed times such as 2pm or 14:30 and a drop-down list of times, with a bindable TimeSpan? SelectedTime and EditForm validation.
 * [TinySpinner](tiny-spinner.md) - A compact spinner variant that shares the Spinner parameter contract but omits label markup.
 * [ToastHost](toast-host.md) - Shows the toast notifications raised through IToastService, with configurable position, timeouts, progress bar, queueing, and icons.
 * [Toggle](toggle.md) - A WPF-style binary toggle switch with bindable IsChecked state.

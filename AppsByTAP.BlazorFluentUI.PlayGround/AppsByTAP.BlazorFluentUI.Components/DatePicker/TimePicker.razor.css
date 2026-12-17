@@ -1,0 +1,121 @@
+.time-picker {
+    display: block;
+}
+
+.time-picker-anchor {
+    position: relative;
+}
+
+.time-picker-field {
+    display: flex;
+    align-items: stretch;
+    box-sizing: border-box;
+    height: 32px;
+    border: 1px solid var(--semanticColors-InputBorder);
+    border-radius: 2px;
+    background-color: var(--semanticColors-InputBackground);
+}
+
+.time-picker-field:hover:not(.time-picker-disabled) {
+    border-color: var(--semanticColors-InputBorderHovered);
+}
+
+.time-picker-field:focus-within:not(.time-picker-disabled) {
+    border-color: var(--semanticColors-InputFocusBorderAlt);
+}
+
+.time-picker-field.invalid,
+.time-picker-field.invalid:hover {
+    border-color: var(--semanticTextColors-ErrorText);
+}
+
+.time-picker-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 8px;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: var(--semanticTextColors-InputText);
+    font: inherit;
+}
+
+.time-picker-input::placeholder {
+    color: var(--semanticTextColors-InputPlaceholderText);
+}
+
+.time-picker-toggle {
+    padding: 0 8px;
+    border: none;
+    background-color: transparent;
+    color: var(--semanticTextColors-InputText);
+    cursor: pointer;
+}
+
+.time-picker-toggle:focus-visible {
+    outline: 2px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}
+
+.time-picker-disabled {
+    border-color: transparent;
+    background-color: var(--semanticColors-DisabledBackground);
+}
+
+.time-picker-disabled .time-picker-input,
+.time-picker-disabled .time-picker-toggle {
+    color: var(--semanticTextColors-DisabledText);
+    cursor: default;
+}
+
+/* Hidden until TimePicker.js has chosen which way it opens. */
+.time-picker-popup {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    box-sizing: border-box;
+    min-width: 100%;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 4px 0;
+    border-radius: 2px;
+    background-color: var(--semanticColors-MenuBackground);
+    box-shadow: 0 3.2px 7.2px rgba(0, 0, 0, 0.13), 0 0.6px 1.8px rgba(0, 0, 0, 0.11);
+    visibility: hidden;
+}
+
+.time-picker-popup-closed {
+    display: none;
+}
+
+.time-picker-popup-above {
+    top: auto;
+    bottom: 100%;
+}
+
+.time-picker-popup-end {
+    left: auto;
+    right: 0;
+}
+
+.time-picker-option {
+    padding: 6px 12px;
+    color: var(--semanticTextColors-BodyText);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.time-picker-option:hover {
+    background-color: var(--semanticColors-MenuItemBackgroundHovered);
+}
+
+.time-picker-option-selected {
+    background-color: var(--semanticColors-ListItemBackgroundChecked);
+    font-weight: 600;
+}
+
+/* The keyboard position; focus stays in the text box. */
+.time-picker-option-active {
+    outline: 2px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}

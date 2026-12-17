@@ -97,6 +97,8 @@ function Get-Description([string]$FullName) {
         '*.Nav.Nav' { 'Side navigation: NavItem links and collapsible NavGroup sections that highlight the current page, with an optional icon-only rail.' }
         '*.Nav.NavGroup' { 'A collapsible section of a Nav that opens by itself when it contains the current page; groups can be nested.' }
         '*.Nav.NavItem' { 'A Nav link highlighted when its Href matches the current page; without Href it is a button that runs OnClick.' }
+        '*.DatePicker.TimePicker' { 'A time-of-day input: a text box that reads typed times such as 2pm or 14:30 and a drop-down list of times, with a bindable TimeSpan? SelectedTime and EditForm validation.' }
+        '*.DatePicker.DateTimePicker' { 'A DatePicker and a TimePicker side by side bound to one DateTime? SelectedDateTime, with DefaultTime for a date chosen without a time.' }
         default { 'A BlazorFluentUI component.' }
     }
 }
@@ -171,11 +173,19 @@ function Get-Gotchas([string]$FullName) {
         '*.Nav.Nav' { @('Children must be NavItem and NavGroup; they render list items inside the Nav''s list, and their styles come from Nav, so they are unstyled on their own.', 'IsCollapsed is applied only when the passed value changes, so a one-way value does not undo the user''s collapse button. Bind it to follow the button.', 'In the rail, item and group text is hidden but stays the accessible name, and shows as a tooltip. An item or group with no Icon shows the first letter of its Text.', 'Clicking a group in the rail widens the Nav and opens the group; there is no flyout menu.', 'Width and CollapsedWidth are CSS lengths applied to the nav element; the host layout must let it change width for the rail to save space.', 'The CSS classes use a side-nav prefix so that they do not collide with Bootstrap''s .nav and .nav-link.') }
         '*.Nav.NavGroup' { @('Use it inside a Nav. The cascading Nav, parent group, and collapsed state are supplied by ancestors and are not attributes.', 'When a child starts matching the current page, the group opens and raises IsExpandedChanged(true); it never closes by itself.', 'Children stay rendered (with the HTML hidden attribute) while the group is closed, so their highlight and auto-open work without opening it.', 'IsExpanded is applied only when the passed value changes; bind it to keep it in step with the user.') }
         '*.Nav.NavItem' { @('Match defaults to NavLinkMatch.Prefix, as Blazor''s NavLink, so an item with Href="" matches every page. Give a home link Match="NavLinkMatch.All".', 'Matching ignores the query string, the fragment, letter case, and a trailing slash.', 'A disabled item renders as a disabled button, is never highlighted, and does not navigate.', 'ChildContent replaces Text in the expanded Nav only; Text is still the tooltip and accessible name in the rail, so set both.', 'Named NavItem, not NavLink, so it does not clash with Blazor''s NavLink.') }
+        '*.DatePicker.TimePicker' { @('Bind SelectedTime, not Value. It is a TimeSpan? time of day (whole days and fractions of a second are dropped) and is null until a time is chosen.', 'Typed text is read on Enter, on leaving the box, or on a click outside. Culture formats are tried first, then forms such as 2pm, 2:30 p.m., 1430, and 14:30:15. Invalid or out-of-range text is reverted and raises TimeValidationError; it does not add an EditContext validation message.', 'Clearing the box sets SelectedTime to null.', 'MinuteIncrement only spaces the drop-down list (lined up from midnight); typed times can be any minute.', 'MinTime and MaxTime do not wrap past midnight; a night shift such as 22:00-06:00 cannot be expressed.', 'The 12- or 24-hour clock comes from Culture (or the current culture); there is no separate switch. Culture formatting on the server needs request localization or an explicit Culture value.', 'A SelectedTime set from code outside MinTime/MaxTime is shown as is; it is never rewritten.', 'Focus stays in the text box while the list is open; the clock button is not a Tab stop. Enter with the list open picks the highlighted time and does not submit a surrounding form; with the list closed Enter submits the form after committing the text.', 'The popup is absolutely positioned, so an ancestor with overflow hidden or auto can clip it.') }
+        '*.DatePicker.DateTimePicker' { @('Bind SelectedDateTime. It is null until a date is chosen.', 'Choosing a date keeps the time already shown, or uses DefaultTime (midnight unless set) and shows it in the time box.', 'A time chosen before a date waits; SelectedDateTime stays null until a date is chosen.', 'Clearing the date sets SelectedDateTime to null but keeps the time box. Clearing the time of a chosen date puts DefaultTime back.', 'The DateTimeKind of the bound value is kept when the date or time changes; a value that starts as null gets Unspecified.', 'DisplayDateStart and DisplayDateEnd limit the date only, and MinTime and MaxTime limit the time on every day; there is no combined minimum such as "not before now".', 'SelectedDateFormat defaults to Short here, not Long as on DatePicker.', 'Validation styling for SelectedDateTimeExpression is shown on both boxes; the inner pickers have no expression of their own.') }
         default { @('Review the exact parameter table; this library intentionally uses WPF-style names rather than conventional Value parameters.') }
     }
 }
 
 function Get-Accessibility([string]$FullName) {
+    if ($FullName -match '\.DatePicker\.DateTimePicker$') {
+        return 'The root is a role="group" labelled by Label. The date box and the time box keep the DatePicker and TimePicker keyboard and ARIA behavior; without their own labels they are named by DatePlaceHolder and TimePlaceHolder.'
+    }
+    if ($FullName -match '\.DatePicker\.TimePicker$') {
+        return 'The text box is an ARIA 1.2 combobox labelled by Label (or PlaceHolder), with aria-expanded, aria-controls pointing at a role="listbox", aria-activedescendant for the highlighted option, and aria-invalid when its field has validation messages. Options are role="option" with aria-selected. Keys: Down or Up open the list and move the highlight; Alt+Down or F4 open it; Alt+Up, Escape, and Tab close it; Enter picks the highlighted time; typing moves the highlight to the first time that starts with the text. Focus never leaves the text box. The clock button has ClockButtonAriaLabel as its name and is not a Tab stop.'
+    }
     if ($FullName -match '\.Nav\.(Nav|NavGroup|NavItem)$') {
         return 'Nav renders a nav landmark named by AriaLabel holding a list. Items with Href are native links with aria-current="page" on the current page; items without Href, and group headers, are native buttons. Group headers expose aria-expanded and aria-controls. The collapse button is a native button with aria-expanded and CollapseButtonAriaLabel as its name. In the rail, text is visually hidden but remains the accessible name and is also shown in a Tooltip on hover and focus. A focus outline uses FocusBorder.'
     }
@@ -349,10 +359,35 @@ function Get-ParameterNote($parameter) {
         'NavGroup.IsExpanded'='Whether the group''s items are shown.'
         'NavGroup.Text'='Header text; also the tooltip and accessible name in the rail.'
         'NavItem.Text'='Link text; also the tooltip and accessible name in the rail.'
-        'NavItem.Href'='Address to go to; without it the item is a button.'
+        'NavItem.Href'='Address to go to; "" is the app root. Null makes the item a button.'
         'NavItem.Match'='Prefix (default) or All, as Blazor''s NavLink.'
         'NavItem.OnClick'='Invoked when the item is clicked, before any navigation.'
         'NavItem.ChildContent'='Replaces Text in the expanded Nav.'
+        'TimePicker.SelectedTime'='Chosen time of day; null when empty.'
+        'TimePicker.SelectedTimeExpression'='Field expression for EditForm validation; supplied by @bind-SelectedTime.'
+        'TimePicker.MinTime'='Earliest time that can be chosen (inclusive).'
+        'TimePicker.MaxTime'='Latest time that can be chosen (inclusive).'
+        'TimePicker.MinuteIncrement'='Minutes between the times in the list.'
+        'TimePicker.SelectedTimeFormat'='Short (hours and minutes) or Long (with seconds), in the culture''s pattern.'
+        'TimePicker.Culture'='Culture for reading and writing times; null uses the current culture.'
+        'TimePicker.IsDropDownOpen'='Whether the list of times is open.'
+        'TimePicker.ClockButtonAriaLabel'='Accessible name of the clock button.'
+        'TimePicker.DropDownOpened'='Invoked after the list opens.'
+        'TimePicker.DropDownClosed'='Invoked after the list closes.'
+        'TimePicker.TimeValidationError'='Invoked with the text and reason when typed text is rejected.'
+        'DateTimePicker.SelectedDateTime'='Chosen date and time; null until a date is chosen.'
+        'DateTimePicker.SelectedDateTimeExpression'='Field expression for EditForm validation; supplied by @bind-SelectedDateTime.'
+        'DateTimePicker.DefaultTime'='Time used when a date is chosen without one.'
+        'DateTimePicker.MinTime'='Earliest time on any day (inclusive).'
+        'DateTimePicker.MaxTime'='Latest time on any day (inclusive).'
+        'DateTimePicker.MinuteIncrement'='Minutes between the times in the list.'
+        'DateTimePicker.SelectedDateFormat'='How the date box writes the date; defaults to Short.'
+        'DateTimePicker.SelectedTimeFormat'='How the time box writes the time.'
+        'DateTimePicker.DatePlaceHolder'='Placeholder and accessible name of the date box.'
+        'DateTimePicker.TimePlaceHolder'='Placeholder and accessible name of the time box.'
+        'DateTimePicker.Width'='CSS width of both boxes together.'
+        'DateTimePicker.DateValidationError'='Passed to the inner DatePicker.'
+        'DateTimePicker.TimeValidationError'='Passed to the inner TimePicker.'
         'SearchBox.Value'='The text; changes on every keystroke.'
         'DataGrid<TItem>.ItemsSource'='Rows to show; an IQueryable is queried as is, an INotifyCollectionChanged source refreshes the grid.'
         'DataGridColumnBase<TItem>.Context'='Supplied by the parent DataGrid; never set it.'
@@ -444,6 +479,8 @@ function Get-Examples($component) {
         '*.Nav.Nav' { $minimal="<Nav>`n    <NavItem Text=`"Home`" Href=`"`" Match=`"NavLinkMatch.All`" />`n    <NavItem Text=`"Orders`" Href=`"orders`" />`n</Nav>"; $advanced="<Nav @bind-IsCollapsed=`"railOnly`" ShowCollapseButton=`"true`" Width=`"260px`" CollapsedWidth=`"48px`" AriaLabel=`"Main`">`n    <NavItem Text=`"Dashboard`" Href=`"`" Match=`"NavLinkMatch.All`" Icon=`"IconTypes.BulletedListText`" />`n    <NavGroup Text=`"Settings`" Icon=`"IconTypes.Settings`" @bind-IsExpanded=`"settingsOpen`">`n        <NavItem Text=`"Profile`" Href=`"settings/profile`" />`n        <NavItem Text=`"Billing`" Href=`"settings/billing`" Disabled=`"@(!isOwner)`" />`n    </NavGroup>`n</Nav>" }
         '*.Nav.NavGroup' { $minimal="<Nav>`n    <NavGroup Text=`"Reports`">`n        <NavItem Text=`"Sales`" Href=`"reports/sales`" />`n    </NavGroup>`n</Nav>"; $advanced="<Nav>`n    <NavGroup Text=`"Settings`" Icon=`"IconTypes.Settings`" @bind-IsExpanded=`"settingsOpen`">`n        <NavGroup Text=`"Notifications`">`n            <NavItem Text=`"Email`" Href=`"settings/email`" />`n        </NavGroup>`n    </NavGroup>`n</Nav>" }
         '*.Nav.NavItem' { $minimal="<Nav>`n    <NavItem Text=`"Orders`" Href=`"orders`" />`n</Nav>"; $advanced="<Nav>`n    <NavItem Text=`"Inbox`" Href=`"mail/inbox`" Icon=`"IconTypes.Mail`" Match=`"NavLinkMatch.All`" ClassName=`"inbox-link`" />`n    <NavItem Text=`"Sign out`" Icon=`"IconTypes.PowerButton`" OnClick=`"SignOutAsync`" />`n</Nav>" }
+        '*.DatePicker.TimePicker' { $minimal="<TimePicker Label=`"Start time`" @bind-SelectedTime=`"startTime`" />"; $advanced="<EditForm Model=`"@model`">`n    <DataAnnotationsValidator />`n    <TimePicker Label=`"Meeting`"`n                MinTime=`"new TimeSpan(9, 0, 0)`"`n                MaxTime=`"new TimeSpan(17, 0, 0)`"`n                MinuteIncrement=`"30`"`n                SelectedTimeFormat=`"TimePickerFormat.Long`"`n                Culture=`"culture`"`n                TimeValidationError=`"ShowTimeError`"`n                @bind-SelectedTime=`"model.MeetingTime`" />`n    <ValidationMessage For=`"@(() => model.MeetingTime)`" />`n</EditForm>" }
+        '*.DatePicker.DateTimePicker' { $minimal="<DateTimePicker Label=`"Appointment`" @bind-SelectedDateTime=`"appointment`" />"; $advanced="<DateTimePicker Label=`"Delivery window`"`n                DefaultTime=`"new TimeSpan(9, 0, 0)`"`n                DisplayDateStart=`"DateTime.Today`"`n                BlackoutDates=`"holidays`"`n                MinTime=`"new TimeSpan(8, 0, 0)`"`n                MaxTime=`"new TimeSpan(18, 0, 0)`"`n                MinuteIncrement=`"30`"`n                Width=`"420px`"`n                @bind-SelectedDateTime=`"model.DeliverAt`" />" }
     }
     return @($minimal, $advanced)
 }
@@ -553,6 +590,7 @@ function Get-StaticAssetSummary($component) {
     if ($component.namespace -in @('AppsByTAP.BlazorFluentUI.Components.DataGrid','AppsByTAP.BlazorFluentUI.Components.DataPager')) { $lines.Add('- The host must load ``_content/AppsByTAP.BlazorFluentUI.Components/css/fabric-icons-inline.css`` for the glyphs and its own ``{AssemblyName}.styles.css`` bundle for the component styles.') }
     if ($component.fullName -eq 'AppsByTAP.BlazorFluentUI.Components.DataGrid.DataGrid`1') { $lines.Add('- ``js/DataGrid.js`` is imported through the internal ``DataGridInterop`` helper for keyboard navigation, column resizing and reordering, frozen-column offsets, auto-fit, auto page size, the column options popup, and scrolling to a row.') }
     if ($component.namespace -eq 'AppsByTAP.BlazorFluentUI.Components.DatePicker') { $lines.Add('- The host must load ``_content/AppsByTAP.BlazorFluentUI.Components/css/fabric-icons-inline.css`` for the glyphs and its own ``{AssemblyName}.styles.css`` bundle for the component styles.') }
+    if ($component.fullName -eq 'AppsByTAP.BlazorFluentUI.Components.DatePicker.TimePicker') { $lines.Add('- ``js/TimePicker.js`` keeps the arrow, F4, and Enter keys from moving the caret or submitting a form while the list is open, flips or right-aligns the list, and scrolls the highlighted time into view.') }
     return $lines -join "`n"
 }
 

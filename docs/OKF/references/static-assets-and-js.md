@@ -40,6 +40,7 @@ Without it, components render unstyled and `LightDismiss` has no size, so outsid
 | `ContextualMenu.js` | ContextualMenu | Places the menu and submenus with fixed positioning next to `TargetID` or the parent item, follows scrolling and resizing, moves focus with the arrow, Home, and End keys, and returns focus on close. |
 | `DataGrid.js` | DataGrid (through the internal `DataGridInterop` helper) | Arrow-key cell navigation with one roving tab stop, column resizing by drag, header drag-and-drop reordering, sticky offsets for frozen columns (a `<style>` element in `document.head` per grid), auto-fit measuring, auto page size from the grid height, the column options popup (fixed positioning, Escape and outside click close it), and scrolling to a row. |
 | `DatePicker.js` | DatePicker | Flips or right-aligns the popup, moves focus into it, and keeps Tab inside. |
+| `TimePicker.js` | TimePicker | Keeps the arrow, F4, and Enter keys from moving the caret or submitting a form while the list is open, flips or right-aligns the list, and scrolls the highlighted time into view. |
 | `FitText.js` | FitText | Measures the element and calls back with bounds. |
 | `HyperLinkButton.js` | HyperLinkButton | Registers busy-animation CSS; current code also invokes browser `eval`. |
 | `Mask.js` | both TextField variants | Applies a mask by DOM `ID`; missing ID throws after first render. |

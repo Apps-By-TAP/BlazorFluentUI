@@ -1,5 +1,12 @@
 # OKF Update Log
 
+## 2026-12-16 (TimePicker)
+
+* **Creation**: Added `TimePicker` (a `TimeSpan?` `SelectedTime` with typed entry and a drop-down list of times) and `DateTimePicker` (a `DatePicker` and a `TimePicker` bound to one `DateTime?` `SelectedDateTime`), bringing component coverage to 70 compiled Razor components.
+* **Supporting types**: Added `TimePickerFormat`, `TimePickerTimeValidationErrorEventArgs`, and `TimePickerTimeValidationErrorReason`.
+* **Setup guidance**: Documented the `TimePicker.js` module.
+* **Fix**: `NavItem` with `Href=""` renders a link to the app root instead of a button.
+
 ## 2026-12-16 (Nav)
 
 * **Creation**: Added `Nav`, `NavGroup`, and `NavItem`, bringing component coverage to 68 compiled Razor components. Items highlight the current page with Blazor `NavLink` matching, groups open by themselves when they hold it, and `IsCollapsed` shrinks the Nav to an icon rail. The demo sidebar now uses `Nav`.

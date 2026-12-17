@@ -24,7 +24,7 @@ namespace AppsByTAP.BlazorFluentUI.Components.Nav
         [Parameter]
         public string Text { get; set; }
 
-        /// <summary>Address to go to. Without it the item renders as a button and only OnClick runs.</summary>
+        /// <summary>Address to go to; "" is the app root. When null the item renders as a button and only OnClick runs.</summary>
         [Parameter]
         public string Href { get; set; }
 
@@ -70,7 +70,7 @@ namespace AppsByTAP.BlazorFluentUI.Components.Nav
 
         private bool UpdateActive(string uri)
         {
-            bool active = !Disabled && !string.IsNullOrEmpty(Href)
+            bool active = !Disabled && Href != null
                 && NavLogic.IsActive(uri, NavigationManager.ToAbsoluteUri(Href).AbsoluteUri, Match);
 
             if (active == _isActive)

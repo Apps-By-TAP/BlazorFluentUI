@@ -42,7 +42,7 @@ The table lists the effective runtime contract, including inherited library and 
 | `ChildContent` | `RenderFragment` | `null` | No | `-` | `NavItem` | Replaces Text in the expanded Nav. |
 | `ClassName` | `string` | `""` | No | `-` | `BaseComponentViewModel` | Additional CSS class string inherited from the library base type. |
 | `Disabled` | `bool` | `false` | No | `-` | `NavItem` | Prevents the component action using component logic. |
-| `Href` | `string` | `null` | No | `-` | `NavItem` | Address to go to; without it the item is a button. |
+| `Href` | `string` | `null` | No | `-` | `NavItem` | Address to go to; "" is the app root. Null makes the item a button. |
 | `ID` | `string` | `""` | No | `-` | `BaseComponentViewModel` | DOM id; required by masking features. |
 | `Icon` | `IconTypes` | `IconTypes.None` | No | `-` | `NavItem` | IconTypes value rendered by the component. |
 | `Match` | `NavLinkMatch` | `NavLinkMatch.Prefix` | No | `-` | `NavItem` | Prefix (default) or All, as Blazor's NavLink. |
