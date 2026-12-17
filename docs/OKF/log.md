@@ -5,7 +5,7 @@
 * **Update**: `DropDown<TItem>` gains an editable mode (`IsEditable`, after WPF's `ComboBox.IsEditable`): typing filters the list (`FilterMode`, `ItemText`), `Text` binds the typed text, `ItemsProvider` searches remotely with `SearchDelay`, `AllowCustomValue` with `CreateNewItem` keeps new values, and with `IsMultiSelect` chosen items show as removable chips (`SelectedItemTemplate`), covering tag and people pickers. Without `IsEditable` the component renders and behaves as before.
 * **Supporting types**: Added `DropDownFilterMode`.
 * **Setup guidance**: Documented the `DropDown.js` module, loaded only in editable mode.
-* **Fix**: Multi-select `DropDown` no longer throws when `SelectedItems` is set before `ItemsSource`.
+* **Fix**: Multi-select `DropDown` no longer throws when `SelectedItems` is set before `ItemsSource`, and no longer replaces an initial `SelectedItems` with an empty list on first render.
 
 ## 2026-12-16 (TimePicker)
 

@@ -132,7 +132,8 @@ namespace AppsByTAP.BlazorFluentUI.Components.DropDown
 
         protected override Task OnInitializedAsync()
         {
-            if(IsMultiSelect)
+            // Parameters are set before this runs, so keep a selection the parent passed in.
+            if(IsMultiSelect && (SelectedItems is null || !SelectedItems.Any()))
             {
                 _selectedDisplayText = "Select Options";
                 SelectedItems = new List<T>();
