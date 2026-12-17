@@ -1,0 +1,62 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Nav
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@using AppsByTAP.BlazorFluentUI.Components.Tooltip
+@inherits BaseComponentViewModel
+
+<li class="side-nav-entry">
+    @if (IsCollapsed)
+    {
+        <Tooltip Content="@Text" Placement="TooltipPlacement.Right" ShowDelay="200" Style="display: block;">
+            @RenderLink()
+        </Tooltip>
+    }
+    else
+    {
+        @RenderLink()
+    }
+</li>
+
+@code {
+    private RenderFragment RenderLink() => __builder =>
+    {
+        if (!string.IsNullOrEmpty(Href) && !Disabled)
+        {
+            <a id="@(string.IsNullOrEmpty(ID) ? null : ID)" href="@Href" class="side-nav-link @(_isActive ? "side-nav-link-active" : "") @ClassName"
+               style="@IndentStyle @Style" aria-current="@(_isActive ? "page" : null)" @onclick="OnClickAsync">
+                @RenderContent()
+            </a>
+        }
+        else
+        {
+            <button type="button" id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="side-nav-link @(_isActive ? "side-nav-link-active" : "") @ClassName"
+                    style="@IndentStyle @Style" disabled="@Disabled" @onclick="OnClickAsync">
+                @RenderContent()
+            </button>
+        }
+    };
+
+    private RenderFragment RenderContent() => __builder =>
+    {
+        <span class="side-nav-icon" aria-hidden="true">
+            @if (Icon != IconTypes.None)
+            {
+                <Icon IconType="@Icon" />
+            }
+            else if (IsCollapsed && !string.IsNullOrEmpty(Text))
+            {
+                @Text.Substring(0, 1)
+            }
+        </span>
+        <span class="@(IsCollapsed ? "side-nav-text-hidden" : "side-nav-text")">
+            @if (ChildContent is not null)
+            {
+                @ChildContent
+            }
+            else
+            {
+                @Text
+            }
+        </span>
+    };
+}

@@ -94,6 +94,9 @@ function Get-Description([string]$FullName) {
         '*.Layout.Grid' { 'A responsive 12-column grid; each GridItem sets how many columns it spans at each breakpoint.' }
         '*.Layout.GridItem' { 'One cell of a Grid, spanning 1-12 columns per breakpoint (Xs, Sm, Md, Lg, Xl, Xxl).' }
         '*.Slider.Slider' { 'A WPF-style slider for one whole or decimal value, or a start and end with IsSelectionRangeEnabled, with ticks, snapping, and vertical layout.' }
+        '*.Nav.Nav' { 'Side navigation: NavItem links and collapsible NavGroup sections that highlight the current page, with an optional icon-only rail.' }
+        '*.Nav.NavGroup' { 'A collapsible section of a Nav that opens by itself when it contains the current page; groups can be nested.' }
+        '*.Nav.NavItem' { 'A Nav link highlighted when its Href matches the current page; without Href it is a button that runs OnClick.' }
         default { 'A BlazorFluentUI component.' }
     }
 }
@@ -165,11 +168,17 @@ function Get-Gotchas([string]$FullName) {
         '*.Layout.Grid' { @('Put GridItem children directly inside Grid; any other child takes a single column.', 'Spacing is a CSS length string used for both row and column gaps.', 'The grid is CSS grid. Items fill rows from the start; there is no justify or offset option, so leave an empty GridItem to make a gap.', 'Breakpoints follow the window width, not the grid''s own width: Xs under 600px, Sm 600px, Md 960px, Lg 1280px, Xl 1920px, Xxl 2560px.') }
         '*.Layout.GridItem' { @('An unset breakpoint inherits the next smaller one, and Xs defaults to 12, so Md="6" alone means full width under 960px and half from 960px.', 'Values above 12 are treated as 12. 0 or less hides the item (display: none) at that breakpoint and up, until a larger breakpoint sets a span.', 'Use it inside Grid; outside a grid the spans have no effect.') }
         '*.Slider.Slider' { @('Bind WholeValue or DecimalValue according to Type, as SpinButton; there is no Value parameter. Range mode binds WholeSelectionStart/WholeSelectionEnd or DecimalSelectionStart/DecimalSelectionEnd instead, after WPF''s SelectionStart/SelectionEnd.', 'MinValue and MaxValue default to 0 and 100 (WPF''s Maximum defaults to 10). They are swapped when given in the wrong order.', 'Values change continuously while dragging, on every input event; there is no separate change-on-release event.', 'A value set from code is shown clamped and snapped, but the bound value is not rewritten until the user moves the thumb.', 'The step is IncrementAmount, or TickFrequency when IsSnapToTickEnabled is true. A Whole slider rounds the step to a whole number of at least 1. The last step stops short of MaxValue when the range is not a multiple of the step.', 'In range mode a thumb stops at the other thumb instead of passing it; the two values can be equal.', 'Only the thumbs take the pointer; clicking the track does not move a thumb.', 'PageUp and PageDown move by the browser''s default amount; there is no LargeChange.', 'WholeValueExpression/DecimalValueExpression give EditForm validation in single-value mode only.', 'TickFrequency defaults to 1, as WPF, but ticks are drawn only when TickPlacement is not None, and not at all when there would be more than 200.', 'Vertical layout uses CSS writing-mode on the range input and needs a current browser (Chrome 124, Firefox 120, Safari 17.4 or later).') }
+        '*.Nav.Nav' { @('Children must be NavItem and NavGroup; they render list items inside the Nav''s list, and their styles come from Nav, so they are unstyled on their own.', 'IsCollapsed is applied only when the passed value changes, so a one-way value does not undo the user''s collapse button. Bind it to follow the button.', 'In the rail, item and group text is hidden but stays the accessible name, and shows as a tooltip. An item or group with no Icon shows the first letter of its Text.', 'Clicking a group in the rail widens the Nav and opens the group; there is no flyout menu.', 'Width and CollapsedWidth are CSS lengths applied to the nav element; the host layout must let it change width for the rail to save space.', 'The CSS classes use a side-nav prefix so that they do not collide with Bootstrap''s .nav and .nav-link.') }
+        '*.Nav.NavGroup' { @('Use it inside a Nav. The cascading Nav, parent group, and collapsed state are supplied by ancestors and are not attributes.', 'When a child starts matching the current page, the group opens and raises IsExpandedChanged(true); it never closes by itself.', 'Children stay rendered (with the HTML hidden attribute) while the group is closed, so their highlight and auto-open work without opening it.', 'IsExpanded is applied only when the passed value changes; bind it to keep it in step with the user.') }
+        '*.Nav.NavItem' { @('Match defaults to NavLinkMatch.Prefix, as Blazor''s NavLink, so an item with Href="" matches every page. Give a home link Match="NavLinkMatch.All".', 'Matching ignores the query string, the fragment, letter case, and a trailing slash.', 'A disabled item renders as a disabled button, is never highlighted, and does not navigate.', 'ChildContent replaces Text in the expanded Nav only; Text is still the tooltip and accessible name in the rail, so set both.', 'Named NavItem, not NavLink, so it does not clash with Blazor''s NavLink.') }
         default { @('Review the exact parameter table; this library intentionally uses WPF-style names rather than conventional Value parameters.') }
     }
 }
 
 function Get-Accessibility([string]$FullName) {
+    if ($FullName -match '\.Nav\.(Nav|NavGroup|NavItem)$') {
+        return 'Nav renders a nav landmark named by AriaLabel holding a list. Items with Href are native links with aria-current="page" on the current page; items without Href, and group headers, are native buttons. Group headers expose aria-expanded and aria-controls. The collapse button is a native button with aria-expanded and CollapseButtonAriaLabel as its name. In the rail, text is visually hidden but remains the accessible name and is also shown in a Tooltip on hover and focus. A focus outline uses FocusBorder.'
+    }
     if ($FullName -match '\.Slider\.Slider$') {
         return 'Each thumb is a native input type="range", so arrow keys, Home, End, PageUp, PageDown, touch, and screen-reader value announcements come from the browser. A single slider is labelled by Label and sets aria-invalid when its field has validation messages; aria-valuetext carries the culture-formatted value. In range mode the slider is a role="group" labelled by Label and each thumb is named Label plus SelectionStartAriaLabel or SelectionEndAriaLabel (English "start" and "end" by default). Vertical sliders set aria-orientation. The focused thumb shows a FocusBorder outline.'
     }
@@ -331,6 +340,19 @@ function Get-ParameterNote($parameter) {
         'Slider.Height'='Length of a vertical slider.'
         'Slider.SelectionStartAriaLabel'='Added to Label to name the start thumb.'
         'Slider.SelectionEndAriaLabel'='Added to Label to name the end thumb.'
+        'Nav.IsCollapsed'='Shows the icon-only rail.'
+        'Nav.Width'='CSS width when expanded.'
+        'Nav.CollapsedWidth'='CSS width of the icon rail.'
+        'Nav.ShowCollapseButton'='Shows a menu button that toggles IsCollapsed.'
+        'Nav.CollapseButtonAriaLabel'='Accessible name and tooltip of the collapse button.'
+        'Nav.AriaLabel'='Accessible name of the nav landmark.'
+        'NavGroup.IsExpanded'='Whether the group''s items are shown.'
+        'NavGroup.Text'='Header text; also the tooltip and accessible name in the rail.'
+        'NavItem.Text'='Link text; also the tooltip and accessible name in the rail.'
+        'NavItem.Href'='Address to go to; without it the item is a button.'
+        'NavItem.Match'='Prefix (default) or All, as Blazor''s NavLink.'
+        'NavItem.OnClick'='Invoked when the item is clicked, before any navigation.'
+        'NavItem.ChildContent'='Replaces Text in the expanded Nav.'
         'SearchBox.Value'='The text; changes on every keystroke.'
         'DataGrid<TItem>.ItemsSource'='Rows to show; an IQueryable is queried as is, an INotifyCollectionChanged source refreshes the grid.'
         'DataGridColumnBase<TItem>.Context'='Supplied by the parent DataGrid; never set it.'
@@ -419,6 +441,9 @@ function Get-Examples($component) {
         '*.Layout.Grid' { $minimal="<Grid>`n    <GridItem Sm=`"6`">Left</GridItem>`n    <GridItem Sm=`"6`">Right</GridItem>`n</Grid>"; $advanced="<Grid Spacing=`"24px`">`n    <GridItem Xs=`"12`" Md=`"8`">Main content</GridItem>`n    <GridItem Xs=`"0`" Md=`"4`">Side panel, hidden on phones</GridItem>`n</Grid>" }
         '*.Layout.GridItem' { $minimal="<Grid>`n    <GridItem Md=`"4`">One third from 960px</GridItem>`n</Grid>"; $advanced="<Grid>`n    <GridItem Xs=`"12`" Sm=`"6`" Lg=`"3`" Xxl=`"2`" ClassName=`"card`">Card</GridItem>`n</Grid>" }
         '*.Slider.Slider' { $minimal="<Slider Label=`"Volume`" @bind-WholeValue=`"volume`" />"; $advanced="<Slider Label=`"Price`"`n        IsSelectionRangeEnabled=`"true`"`n        MinValue=`"0`" MaxValue=`"500`" IncrementAmount=`"10`"`n        TickFrequency=`"50`" TickPlacement=`"TickPlacement.BottomRight`"`n        ShowValue=`"true`" Width=`"100%`"`n        @bind-WholeSelectionStart=`"priceFrom`"`n        @bind-WholeSelectionEnd=`"priceTo`" />" }
+        '*.Nav.Nav' { $minimal="<Nav>`n    <NavItem Text=`"Home`" Href=`"`" Match=`"NavLinkMatch.All`" />`n    <NavItem Text=`"Orders`" Href=`"orders`" />`n</Nav>"; $advanced="<Nav @bind-IsCollapsed=`"railOnly`" ShowCollapseButton=`"true`" Width=`"260px`" CollapsedWidth=`"48px`" AriaLabel=`"Main`">`n    <NavItem Text=`"Dashboard`" Href=`"`" Match=`"NavLinkMatch.All`" Icon=`"IconTypes.BulletedListText`" />`n    <NavGroup Text=`"Settings`" Icon=`"IconTypes.Settings`" @bind-IsExpanded=`"settingsOpen`">`n        <NavItem Text=`"Profile`" Href=`"settings/profile`" />`n        <NavItem Text=`"Billing`" Href=`"settings/billing`" Disabled=`"@(!isOwner)`" />`n    </NavGroup>`n</Nav>" }
+        '*.Nav.NavGroup' { $minimal="<Nav>`n    <NavGroup Text=`"Reports`">`n        <NavItem Text=`"Sales`" Href=`"reports/sales`" />`n    </NavGroup>`n</Nav>"; $advanced="<Nav>`n    <NavGroup Text=`"Settings`" Icon=`"IconTypes.Settings`" @bind-IsExpanded=`"settingsOpen`">`n        <NavGroup Text=`"Notifications`">`n            <NavItem Text=`"Email`" Href=`"settings/email`" />`n        </NavGroup>`n    </NavGroup>`n</Nav>" }
+        '*.Nav.NavItem' { $minimal="<Nav>`n    <NavItem Text=`"Orders`" Href=`"orders`" />`n</Nav>"; $advanced="<Nav>`n    <NavItem Text=`"Inbox`" Href=`"mail/inbox`" Icon=`"IconTypes.Mail`" Match=`"NavLinkMatch.All`" ClassName=`"inbox-link`" />`n    <NavItem Text=`"Sign out`" Icon=`"IconTypes.PowerButton`" OnClick=`"SignOutAsync`" />`n</Nav>" }
     }
     return @($minimal, $advanced)
 }

@@ -39,8 +39,11 @@
 * [LightDismiss](light-dismiss.md) - A fixed backdrop layer that closes its owning overlay when clicked.
 * [MessageBar](message-bar.md) - A banner for information, success, warning, and error messages, with optional actions and a dismiss button.
 * [Modal](modal.md) - A JavaScript-assisted modal with header/content fragments and optional light dismissal.
+* [Nav](nav.md) - Side navigation: NavItem links and collapsible NavGroup sections that highlight the current page, with an optional icon-only rail.
 * [NavButton](nav-button.md) - A BaseButton wrapped in an anchor when Href is provided.
+* [NavGroup](nav-group.md) - A collapsible section of a Nav that opens by itself when it contains the current page; groups can be nested.
 * [NavigationItem](navigation-item.md) - A clickable bottom-navigation entry that renders an icon or image and navigates to a URL.
+* [NavItem](nav-item.md) - A Nav link highlighted when its Href matches the current page; without Href it is a button that runs OnClick.
 * [Panel](panel.md) - A sheet that slides in from the right or left edge of the window, with a header, a scrolling body, and a pinned footer.
 * [Persona](persona.md) - A user identity display with initials or image, name, title, and configurable sizing.
 * [PostButton](post-button.md) - A native form-posting button that submits hidden name/value fields to a URL.

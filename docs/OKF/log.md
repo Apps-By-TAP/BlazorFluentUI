@@ -1,5 +1,9 @@
 # OKF Update Log
 
+## 2026-12-16 (Nav)
+
+* **Creation**: Added `Nav`, `NavGroup`, and `NavItem`, bringing component coverage to 68 compiled Razor components. Items highlight the current page with Blazor `NavLink` matching, groups open by themselves when they hold it, and `IsCollapsed` shrinks the Nav to an icon rail. The demo sidebar now uses `Nav`.
+
 ## 2026-12-16 (Slider)
 
 * **Creation**: Added `Slider`, bringing component coverage to 65 compiled Razor components. It binds `WholeValue` or `DecimalValue` like `SpinButton`, and with `IsSelectionRangeEnabled` binds `WholeSelectionStart`/`WholeSelectionEnd` or `DecimalSelectionStart`/`DecimalSelectionEnd`, after WPF's `Slider`.
