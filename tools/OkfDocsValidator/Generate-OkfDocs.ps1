@@ -93,6 +93,7 @@ function Get-Description([string]$FullName) {
         '*.Layout.Spacer' { 'An empty gap: a fixed Size, or all free space when used without one inside a Stack.' }
         '*.Layout.Grid' { 'A responsive 12-column grid; each GridItem sets how many columns it spans at each breakpoint.' }
         '*.Layout.GridItem' { 'One cell of a Grid, spanning 1-12 columns per breakpoint (Xs, Sm, Md, Lg, Xl, Xxl).' }
+        '*.Slider.Slider' { 'A WPF-style slider for one whole or decimal value, or a start and end with IsSelectionRangeEnabled, with ticks, snapping, and vertical layout.' }
         default { 'A BlazorFluentUI component.' }
     }
 }
@@ -163,11 +164,15 @@ function Get-Gotchas([string]$FullName) {
         '*.Layout.Spacer' { @('Without Size the spacer grows to fill free space, which only has an effect inside a flex container such as a Stack.', 'Size is applied to both width and height so the same spacer works in either orientation.') }
         '*.Layout.Grid' { @('Put GridItem children directly inside Grid; any other child takes a single column.', 'Spacing is a CSS length string used for both row and column gaps.', 'The grid is CSS grid. Items fill rows from the start; there is no justify or offset option, so leave an empty GridItem to make a gap.', 'Breakpoints follow the window width, not the grid''s own width: Xs under 600px, Sm 600px, Md 960px, Lg 1280px, Xl 1920px, Xxl 2560px.') }
         '*.Layout.GridItem' { @('An unset breakpoint inherits the next smaller one, and Xs defaults to 12, so Md="6" alone means full width under 960px and half from 960px.', 'Values above 12 are treated as 12. 0 or less hides the item (display: none) at that breakpoint and up, until a larger breakpoint sets a span.', 'Use it inside Grid; outside a grid the spans have no effect.') }
+        '*.Slider.Slider' { @('Bind WholeValue or DecimalValue according to Type, as SpinButton; there is no Value parameter. Range mode binds WholeSelectionStart/WholeSelectionEnd or DecimalSelectionStart/DecimalSelectionEnd instead, after WPF''s SelectionStart/SelectionEnd.', 'MinValue and MaxValue default to 0 and 100 (WPF''s Maximum defaults to 10). They are swapped when given in the wrong order.', 'Values change continuously while dragging, on every input event; there is no separate change-on-release event.', 'A value set from code is shown clamped and snapped, but the bound value is not rewritten until the user moves the thumb.', 'The step is IncrementAmount, or TickFrequency when IsSnapToTickEnabled is true. A Whole slider rounds the step to a whole number of at least 1. The last step stops short of MaxValue when the range is not a multiple of the step.', 'In range mode a thumb stops at the other thumb instead of passing it; the two values can be equal.', 'Only the thumbs take the pointer; clicking the track does not move a thumb.', 'PageUp and PageDown move by the browser''s default amount; there is no LargeChange.', 'WholeValueExpression/DecimalValueExpression give EditForm validation in single-value mode only.', 'TickFrequency defaults to 1, as WPF, but ticks are drawn only when TickPlacement is not None, and not at all when there would be more than 200.', 'Vertical layout uses CSS writing-mode on the range input and needs a current browser (Chrome 124, Firefox 120, Safari 17.4 or later).') }
         default { @('Review the exact parameter table; this library intentionally uses WPF-style names rather than conventional Value parameters.') }
     }
 }
 
 function Get-Accessibility([string]$FullName) {
+    if ($FullName -match '\.Slider\.Slider$') {
+        return 'Each thumb is a native input type="range", so arrow keys, Home, End, PageUp, PageDown, touch, and screen-reader value announcements come from the browser. A single slider is labelled by Label and sets aria-invalid when its field has validation messages; aria-valuetext carries the culture-formatted value. In range mode the slider is a role="group" labelled by Label and each thumb is named Label plus SelectionStartAriaLabel or SelectionEndAriaLabel (English "start" and "end" by default). Vertical sliders set aria-orientation. The focused thumb shows a FocusBorder outline.'
+    }
     if ($FullName -match '\.Layout\.(Stack|Spacer|Grid|GridItem)$') {
         return 'Layout only: the component renders plain div elements with no role, so reading and Tab order follow the markup order, not the visual order. Spacer is aria-hidden. Do not use Grid spans or hidden breakpoints to reorder or hide content that keyboard and screen-reader users need.'
     }
@@ -302,6 +307,30 @@ function Get-ParameterNote($parameter) {
         'GridItem.Lg'='Columns from 1280px; unset inherits Md.'
         'GridItem.Xl'='Columns from 1920px; unset inherits Lg.'
         'GridItem.Xxl'='Columns from 2560px; unset inherits Xl.'
+        'Slider.WholeValue'='Value of a Whole slider.'
+        'Slider.DecimalValue'='Value of a Decimal slider.'
+        'Slider.WholeValueExpression'='Field expression for EditForm validation; supplied by @bind-WholeValue.'
+        'Slider.DecimalValueExpression'='Field expression for EditForm validation; supplied by @bind-DecimalValue.'
+        'Slider.IsSelectionRangeEnabled'='Shows two thumbs bound to the *SelectionStart and *SelectionEnd parameters.'
+        'Slider.WholeSelectionStart'='Lower value of a Whole range.'
+        'Slider.WholeSelectionEnd'='Upper value of a Whole range.'
+        'Slider.DecimalSelectionStart'='Lower value of a Decimal range.'
+        'Slider.DecimalSelectionEnd'='Upper value of a Decimal range.'
+        'Slider.MinValue'='Lowest value.'
+        'Slider.MaxValue'='Highest value.'
+        'Slider.IncrementAmount'='Step for the arrow keys and dragging; 0 or less uses 1 (Whole) or 0.1 (Decimal).'
+        'Slider.RoundingPlaces'='Decimal places kept by a Decimal slider.'
+        'Slider.TickFrequency'='Distance between tick marks.'
+        'Slider.TickPlacement'='Where tick marks are drawn; None draws none.'
+        'Slider.IsSnapToTickEnabled'='Stops the thumb only on tick marks.'
+        'Slider.Orientation'='Horizontal (default) or Vertical.'
+        'Slider.IsDirectionReversed'='Puts the minimum on the right, or at the top when vertical.'
+        'Slider.ShowValue'='Shows the value or range next to the slider.'
+        'Slider.LabelPosition'='Above (default) or Left of the slider.'
+        'Slider.Width'='Length of a horizontal slider.'
+        'Slider.Height'='Length of a vertical slider.'
+        'Slider.SelectionStartAriaLabel'='Added to Label to name the start thumb.'
+        'Slider.SelectionEndAriaLabel'='Added to Label to name the end thumb.'
         'SearchBox.Value'='The text; changes on every keystroke.'
         'DataGrid<TItem>.ItemsSource'='Rows to show; an IQueryable is queried as is, an INotifyCollectionChanged source refreshes the grid.'
         'DataGridColumnBase<TItem>.Context'='Supplied by the parent DataGrid; never set it.'
@@ -389,6 +418,7 @@ function Get-Examples($component) {
         '*.Layout.Spacer' { $minimal="<Stack Orientation=`"GroupDirection.Horizontal`">`n    <strong>Orders</strong>`n    <Spacer />`n    <DefaultButton Text=`"New`" />`n</Stack>"; $advanced="<Stack Orientation=`"GroupDirection.Horizontal`">`n    <DefaultButton Text=`"Back`" />`n    <Spacer Size=`"24px`" />`n    <DefaultButton Text=`"Next`" IsPrimary=`"true`" />`n</Stack>" }
         '*.Layout.Grid' { $minimal="<Grid>`n    <GridItem Sm=`"6`">Left</GridItem>`n    <GridItem Sm=`"6`">Right</GridItem>`n</Grid>"; $advanced="<Grid Spacing=`"24px`">`n    <GridItem Xs=`"12`" Md=`"8`">Main content</GridItem>`n    <GridItem Xs=`"0`" Md=`"4`">Side panel, hidden on phones</GridItem>`n</Grid>" }
         '*.Layout.GridItem' { $minimal="<Grid>`n    <GridItem Md=`"4`">One third from 960px</GridItem>`n</Grid>"; $advanced="<Grid>`n    <GridItem Xs=`"12`" Sm=`"6`" Lg=`"3`" Xxl=`"2`" ClassName=`"card`">Card</GridItem>`n</Grid>" }
+        '*.Slider.Slider' { $minimal="<Slider Label=`"Volume`" @bind-WholeValue=`"volume`" />"; $advanced="<Slider Label=`"Price`"`n        IsSelectionRangeEnabled=`"true`"`n        MinValue=`"0`" MaxValue=`"500`" IncrementAmount=`"10`"`n        TickFrequency=`"50`" TickPlacement=`"TickPlacement.BottomRight`"`n        ShowValue=`"true`" Width=`"100%`"`n        @bind-WholeSelectionStart=`"priceFrom`"`n        @bind-WholeSelectionEnd=`"priceTo`" />" }
     }
     return @($minimal, $advanced)
 }

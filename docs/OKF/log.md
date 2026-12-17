@@ -1,5 +1,10 @@
 # OKF Update Log
 
+## 2026-12-16 (Slider)
+
+* **Creation**: Added `Slider`, bringing component coverage to 65 compiled Razor components. It binds `WholeValue` or `DecimalValue` like `SpinButton`, and with `IsSelectionRangeEnabled` binds `WholeSelectionStart`/`WholeSelectionEnd` or `DecimalSelectionStart`/`DecimalSelectionEnd`, after WPF's `Slider`.
+* **Supporting types**: Added `SliderType` and `TickPlacement`.
+
 ## 2026-12-16 (Layout)
 
 * **Creation**: Added the layout primitives `Stack`, `Spacer`, `Grid`, and `GridItem`, bringing component coverage to 64 compiled Razor components. `Stack` follows WPF's `StackPanel` (`Orientation`, `HorizontalAlignment`, `VerticalAlignment`); `Grid` is a responsive 12-column grid whose items set a span per breakpoint (`Xs`, `Sm`, `Md`, `Lg`, `Xl`, `Xxl`).

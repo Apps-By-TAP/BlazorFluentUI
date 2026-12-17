@@ -1,0 +1,71 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Slider
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.Label
+@inherits BaseComponentViewModel
+
+<div id="@(string.IsNullOrEmpty(ID) ? null : ID)"
+     class="slider @(IsVertical ? "slider-vertical" : "slider-horizontal") @(IsDirectionReversed ? "slider-reversed" : "") @(Disabled ? "slider-disabled" : "") @FieldCssClass @ClassName"
+     style="@RootStyle"
+     role="@(IsSelectionRangeEnabled ? "group" : null)"
+     aria-labelledby="@(IsSelectionRangeEnabled && !string.IsNullOrEmpty(Label) ? _labelId : null)">
+    <Label ID="@_labelId" Text="@Label" Disabled="Disabled" />
+    <div class="slider-body">
+        <div class="slider-rail" style="@RailStyle">
+            @if (TickPlacement is TickPlacement.TopLeft or TickPlacement.Both)
+            {
+                <div class="slider-ticks slider-ticks-before" aria-hidden="true">
+                    @foreach (double tick in Ticks)
+                    {
+                        <span class="slider-tick" style="@StartEdge: @Position(tick);"></span>
+                    }
+                </div>
+            }
+            <div class="slider-track" aria-hidden="true">
+                <div class="slider-fill" style="@FillStyle()"></div>
+            </div>
+            @if (TickPlacement is TickPlacement.BottomRight or TickPlacement.Both)
+            {
+                <div class="slider-ticks slider-ticks-after" aria-hidden="true">
+                    @foreach (double tick in Ticks)
+                    {
+                        <span class="slider-tick" style="@StartEdge: @Position(tick);"></span>
+                    }
+                </div>
+            }
+            @if (IsSelectionRangeEnabled)
+            {
+                <input type="range" class="slider-input slider-input-range @(StartOnTop ? "slider-input-top" : "")"
+                       min="@Invariant(Min)" max="@Invariant(Max)" step="@Invariant(StepSize)"
+                       value="@ValueAttribute(CurrentStart, _startAltFormat)" disabled="@Disabled"
+                       aria-label="@($"{Label} {SelectionStartAriaLabel}".Trim())"
+                       aria-valuetext="@Display(CurrentStart)"
+                       aria-orientation="@(IsVertical ? "vertical" : null)"
+                       @oninput="e => OnRangeInputAsync(e, true)" />
+                <input type="range" class="slider-input slider-input-range"
+                       min="@Invariant(Min)" max="@Invariant(Max)" step="@Invariant(StepSize)"
+                       value="@ValueAttribute(CurrentEnd, _endAltFormat)" disabled="@Disabled"
+                       aria-label="@($"{Label} {SelectionEndAriaLabel}".Trim())"
+                       aria-valuetext="@Display(CurrentEnd)"
+                       aria-orientation="@(IsVertical ? "vertical" : null)"
+                       @oninput="e => OnRangeInputAsync(e, false)" />
+            }
+            else
+            {
+                <input type="range" class="slider-input"
+                       min="@Invariant(Min)" max="@Invariant(Max)" step="@Invariant(StepSize)"
+                       value="@ValueAttribute(CurrentValue, _valueAltFormat)" disabled="@Disabled"
+                       aria-labelledby="@(string.IsNullOrEmpty(Label) ? null : _labelId)"
+                       aria-valuetext="@Display(CurrentValue)"
+                       aria-invalid="@(IsInvalid ? "true" : null)"
+                       aria-orientation="@(IsVertical ? "vertical" : null)"
+                       @oninput="OnValueInputAsync" />
+            }
+        </div>
+        @if (ShowValue)
+        {
+            <span class="slider-value" aria-hidden="true">
+                @(IsSelectionRangeEnabled ? $"{Display(Math.Min(CurrentStart, CurrentEnd))} – {Display(Math.Max(CurrentStart, CurrentEnd))}" : Display(CurrentValue))
+            </span>
+        }
+    </div>
+</div>

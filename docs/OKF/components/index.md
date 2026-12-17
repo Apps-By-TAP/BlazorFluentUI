@@ -46,6 +46,7 @@
 * [PostButton](post-button.md) - A native form-posting button that submits hidden name/value fields to a URL.
 * [ProgressBar](progress-bar.md) - A WPF-style progress bar with Value, Minimum, and Maximum, or an indeterminate animation.
 * [SearchBox](search-box.md) - A search text box with a clear button; Enter searches, Escape clears, and SearchDelay searches as you type.
+* [Slider](slider.md) - A WPF-style slider for one whole or decimal value, or a start and end with IsSelectionRangeEnabled, with ticks, snapping, and vertical layout.
 * [Spacer](spacer.md) - An empty gap: a fixed Size, or all free space when used without one inside a Stack.
 * [SpinButton](spin-button.md) - A whole-number or decimal input with buttons and mouse-wheel increment/decrement behavior.
 * [Spinner](spinner.md) - A loading indicator with size and label-position options.

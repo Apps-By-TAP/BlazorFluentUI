@@ -42,6 +42,8 @@ The library deliberately favors descriptive WPF-style state names:
 | SearchBox | `Value` | `ValueChanged` | `@bind-Value` |
 | Whole SpinButton | `WholeValue` | `WholeValueChanged` | `@bind-WholeValue` |
 | Decimal SpinButton | `DecimalValue` | `DecimalValueChanged` | `@bind-DecimalValue` |
+| Whole/Decimal Slider | `WholeValue` / `DecimalValue` | `WholeValueChanged` / `DecimalValueChanged` | `@bind-WholeValue` / `@bind-DecimalValue` |
+| Range Slider | `WholeSelectionStart`, `WholeSelectionEnd` (or `Decimal…`) | `…Changed` | `@bind-WholeSelectionStart` and `@bind-WholeSelectionEnd` |
 | Text inputs/InputBase | `Value` | `ValueChanged` | `@bind-Value` |
 
 Do not replace these with guessed conventional names. Event callbacks such as `SelectionChanged`, `OnChanged`, or `OnClose` are additional notifications and are not substitutes for the documented binding pair.
@@ -69,7 +71,7 @@ Several state parameters use setters that invoke callbacks, producing BL0007 ana
 
 ## Accessibility baseline
 
-Many button, checkbox, toggle, tab, and expander surfaces use `div` markup rather than native interactive elements. Do not assume keyboard activation, focus management, ARIA state, or native disabled behavior. Modal/callout components do not provide a complete focus trap. Treat each page's accessibility section as a minimum implementation warning. [DatePicker](components/date-picker.md) and [Calendar](components/calendar.md) are exceptions: they use native buttons with keyboard navigation, focus management, and ARIA grid and dialog roles. [Dialog](components/dialog.md), [Panel](components/panel.md), [ContextualMenu](components/contextual-menu.md), [Tooltip](components/tooltip.md), and [MessageBar](components/message-bar.md) are also exceptions: they use native buttons, ARIA dialog, menu, tooltip, and live-region roles, and the overlays move, trap, and restore focus and close on Escape.
+Many button, checkbox, toggle, tab, and expander surfaces use `div` markup rather than native interactive elements. Do not assume keyboard activation, focus management, ARIA state, or native disabled behavior. Modal/callout components do not provide a complete focus trap. Treat each page's accessibility section as a minimum implementation warning. [DatePicker](components/date-picker.md) and [Calendar](components/calendar.md) are exceptions, and [Slider](components/slider.md) uses native range inputs: they use native buttons with keyboard navigation, focus management, and ARIA grid and dialog roles. [Dialog](components/dialog.md), [Panel](components/panel.md), [ContextualMenu](components/contextual-menu.md), [Tooltip](components/tooltip.md), and [MessageBar](components/message-bar.md) are also exceptions: they use native buttons, ARIA dialog, menu, tooltip, and live-region roles, and the overlays move, trap, and restore focus and close on Escape.
 
 ## Styling
 

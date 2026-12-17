@@ -727,6 +727,22 @@ Kind: **class**.
 - `Title: string`
 - `UserImage: string`
 
+## `AppsByTAP.BlazorFluentUI.Components.Slider.SliderType`
+
+Kind: **enum**.
+
+- `Whole`
+- `Decimal`
+
+## `AppsByTAP.BlazorFluentUI.Components.Slider.TickPlacement`
+
+Kind: **enum**.
+
+- `None`
+- `TopLeft`
+- `BottomRight`
+- `Both`
+
 ## `AppsByTAP.BlazorFluentUI.Components.SpinButton.SpinButtonType`
 
 Kind: **enum**.
