@@ -1,0 +1,46 @@
+.presence-badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background-color: var(--semanticColors-BodyBackground);
+    vertical-align: middle;
+}
+
+.presence-badge svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.fluent-badge-tiny { width: 6px; height: 6px; }
+.fluent-badge-extra-small { width: 10px; height: 10px; }
+.fluent-badge-small { width: 12px; height: 12px; }
+.fluent-badge-medium { width: 16px; height: 16px; }
+.fluent-badge-large { width: 20px; height: 20px; }
+.fluent-badge-extra-large { width: 28px; height: 28px; }
+
+.presence-available { color: var(--palette-Green); }
+.presence-away { color: var(--palette-Yellow); }
+.presence-busy, .presence-dnd { color: var(--palette-Red); }
+.presence-offline, .presence-unknown { color: var(--palette-NeutralSecondary); }
+.presence-oof { color: var(--palette-Magenta); }
+
+.presence-disc { fill: currentColor; }
+
+.presence-ring {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+}
+
+.presence-glyph {
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.presence-solid .presence-glyph { stroke: #ffffff; }
+.presence-hollow .presence-glyph { stroke: currentColor; }

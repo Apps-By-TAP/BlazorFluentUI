@@ -1,0 +1,32 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Badge
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@inherits BaseComponentViewModel
+
+<span id="@(string.IsNullOrEmpty(ID) ? null : ID)"
+      class="fluent-badge @BadgeClasses.For(Appearance) @BadgeClasses.For(Color) @BadgeClasses.For(Size) @BadgeClasses.For(Shape) @ClassName"
+      style="@Style"
+      role="@(string.IsNullOrEmpty(AriaLabel) ? null : "img")"
+      aria-label="@(string.IsNullOrEmpty(AriaLabel) ? null : AriaLabel)">
+    @if (!BadgeClasses.IsDotSize(Size))
+    {
+        <span class="fluent-badge-inner">
+            @if (Icon is not null && Icon != IconTypes.None && IconPosition == BadgeIconPosition.Before)
+            {
+                <Icon IconType="Icon.Value" ClassName="fluent-badge-icon" />
+            }
+            @if (ChildContent is not null)
+            {
+                @ChildContent
+            }
+            else
+            {
+                @Text
+            }
+            @if (Icon is not null && Icon != IconTypes.None && IconPosition == BadgeIconPosition.After)
+            {
+                <Icon IconType="Icon.Value" ClassName="fluent-badge-icon" />
+            }
+        </span>
+    }
+</span>

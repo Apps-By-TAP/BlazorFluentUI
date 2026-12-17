@@ -1,0 +1,31 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Popover
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@inherits BaseComponentViewModel
+
+<div @ref="_host" id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="fluent-popover-host @ClassName" style="@Style"
+     @onkeydown:stopPropagation="_visible">
+    <div @ref="_trigger" class="fluent-popover-trigger" @onclick="ToggleAsync">
+        @ChildContent
+    </div>
+    @if (_visible)
+    {
+        <div @ref="_surface" id="@_surfaceId" role="dialog" tabindex="-1"
+             class="fluent-popover-surface @(ShowBeak ? "fluent-popover-with-beak" : "")"
+             style="z-index: @_layer; @(string.IsNullOrEmpty(Width) ? "" : $"width: {Width};")"
+             aria-labelledby="@(Header is null ? null : _headerId)"
+             aria-label="@(Header is null && !string.IsNullOrEmpty(AriaLabel) ? AriaLabel : null)">
+            @if (ShowBeak)
+            {
+                <span class="fluent-popover-beak" aria-hidden="true"></span>
+            }
+            @if (Header is not null)
+            {
+                <div id="@_headerId" class="fluent-popover-header">@Header</div>
+            }
+            @if (Body is not null)
+            {
+                <div class="fluent-popover-body">@Body</div>
+            }
+        </div>
+    }
+</div>

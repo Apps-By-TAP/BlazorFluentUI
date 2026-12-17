@@ -1,13 +1,33 @@
-﻿.personaContainer {
+.personaContainer {
     display: flex;
     flex-direction: row;
     gap: 10px;
+}
+
+.personaAvatar {
+    position: relative;
+    flex-shrink: 0;
 }
 
 .userIcon {
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+}
+
+.userImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.personaAvatar ::deep .personaPresence {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    box-shadow: 0 0 0 2px var(--semanticColors-BodyBackground);
 }
 
 .userInfo {

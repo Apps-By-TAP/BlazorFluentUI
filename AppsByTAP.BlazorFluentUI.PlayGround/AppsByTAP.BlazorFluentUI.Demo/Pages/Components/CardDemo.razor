@@ -1,0 +1,105 @@
+@page "/components/card"
+@using AppsByTAP.BlazorFluentUI.Components.Card
+@using AppsByTAP.BlazorFluentUI.Components.Common
+@using AppsByTAP.BlazorFluentUI.Components.Button
+@using AppsByTAP.BlazorFluentUI.Components.Badge
+
+<PageTitle>Card</PageTitle>
+
+<h1>Card Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Header, body and footer</h3>
+            <Card Width="300px">
+                <Header>Quarterly report</Header>
+                <ChildContent>Revenue grew 12% over the last quarter, led by the new subscription plans.</ChildContent>
+                <Footer>
+                    <DefaultButton Text="Open" IsPrimary="true" />
+                    <DefaultButton Text="Share" />
+                </Footer>
+            </Card>
+        </div>
+
+        <div class="demo-card">
+            <h3>Appearances</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                @foreach (var appearance in Enum.GetValues<CardAppearance>())
+                {
+                    <Card Appearance="appearance">
+                        <Header>@appearance</Header>
+                        <ChildContent>Card body text.</ChildContent>
+                    </Card>
+                }
+            </div>
+        </div>
+
+        <div class="demo-card">
+            <h3>Image and horizontal orientation</h3>
+            <Card Width="320px">
+                <Image><div style="height: 120px; width: 100%; background: linear-gradient(135deg, var(--palette-ThemePrimary), var(--palette-Purple));"></div></Image>
+                <Header>Vertical</Header>
+                <ChildContent>The image sits above the content.</ChildContent>
+            </Card>
+            <div style="height: 12px;"></div>
+            <Card Width="360px" Orientation="GroupDirection.Horizontal">
+                <Image><div style="width: 96px; height: 100%; min-height: 96px; background: linear-gradient(135deg, var(--palette-Teal), var(--palette-Green));"></div></Image>
+                <Header>Horizontal <Badge Text="New" Size="BadgeSize.Small" Color="BadgeColor.Success" /></Header>
+                <ChildContent>The image sits to the left.</ChildContent>
+            </Card>
+        </div>
+
+        <div class="demo-card">
+            <h3>Clickable and selectable</h3>
+            <p>Tab to a card and press Enter or Space.</p>
+            <Card Width="300px" OnClick="() => _clicks++" AriaLabel="Clickable card">
+                <Header>Clickable</Header>
+                <ChildContent>Clicked @_clicks times.</ChildContent>
+            </Card>
+            <div style="height: 12px;"></div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                @for (var i = 0; i < _plans.Length; i++)
+                {
+                    var index = i;
+                    <Card Width="140px" Appearance="CardAppearance.Outline" IsSelectable="true"
+                          IsSelected="_selected[index]" IsSelectedChanged="value => _selected[index] = value" AriaLabel="@_plans[index]">
+                        <Header>@_plans[index]</Header>
+                        <ChildContent>@(_selected[index] ? "Selected" : "Not selected")</ChildContent>
+                    </Card>
+                }
+            </div>
+            <div style="height: 12px;"></div>
+            <Card Width="300px" OnClick="() => _clicks++" Disabled="true">
+                <Header>Disabled</Header>
+                <ChildContent>Clicks are ignored.</ChildContent>
+            </Card>
+        </div>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>Card groups related content on one surface: an optional image, then header, body and footer areas. Set OnClick or IsSelectable to make the whole card act as a button.</p>
+</section>
+
+<section class="component-section">
+    <h2>Source Code</h2>
+    <pre class="code-block"><code>@SourceCode</code></pre>
+</section>
+
+@code {
+    private int _clicks;
+    private readonly string[] _plans = { "Basic", "Standard", "Premium" };
+    private readonly bool[] _selected = { false, true, false };
+
+    private const string SourceCode = @"@using AppsByTAP.BlazorFluentUI.Components.Card
+
+<Card Width=""300px"" IsSelectable=""true"" @bind-IsSelected=""chosen"">
+    <Header>Quarterly report</Header>
+    <ChildContent>Revenue grew 12% over the last quarter.</ChildContent>
+    <Footer><DefaultButton Text=""Open"" IsPrimary=""true"" /></Footer>
+</Card>";
+}

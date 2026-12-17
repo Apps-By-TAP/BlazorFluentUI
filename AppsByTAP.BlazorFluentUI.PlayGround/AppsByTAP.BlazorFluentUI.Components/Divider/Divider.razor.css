@@ -1,0 +1,71 @@
+/* The line is drawn by ::before and ::after on either side of the label. Their flex-grow sets where the label sits. */
+.divider {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    flex-grow: 1;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--semanticTextColors-BodySubtext);
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    display: flex;
+    flex-grow: 1;
+    box-sizing: border-box;
+    border-color: var(--palette-NeutralQuaternaryAlt);
+}
+
+.divider-horizontal {
+    flex-direction: row;
+    width: 100%;
+    min-height: 16px;
+}
+
+.divider-horizontal::before,
+.divider-horizontal::after {
+    border-top-width: 1px;
+    border-top-style: solid;
+}
+
+.divider-vertical {
+    flex-direction: column;
+    align-self: stretch;
+    min-width: 16px;
+    min-height: 20px;
+}
+
+.divider-vertical::before,
+.divider-vertical::after {
+    border-left-width: 1px;
+    border-left-style: solid;
+    height: auto;
+    min-height: 8px;
+}
+
+.divider-content {
+    flex-shrink: 0;
+}
+
+.divider-horizontal .divider-content { padding: 0 12px; }
+.divider-vertical .divider-content { padding: 8px 0; }
+
+.divider-empty::after { display: none; }
+.divider-empty .divider-content { display: none; }
+
+.divider-start::before { flex-grow: 0; flex-basis: 8px; }
+.divider-end::after { flex-grow: 0; flex-basis: 8px; }
+
+.divider-horizontal.divider-inset { padding: 0 12px; }
+.divider-vertical.divider-inset { padding: 12px 0; }
+
+.divider-subtle::before, .divider-subtle::after { border-color: var(--semanticColors-BodyDivider); }
+.divider-brand { color: var(--palette-ThemePrimary); }
+.divider-brand::before, .divider-brand::after { border-color: var(--palette-ThemePrimary); }
+.divider-strong { color: var(--semanticTextColors-BodyText); }
+.divider-strong::before, .divider-strong::after { border-color: var(--palette-NeutralSecondary); }
+
+/* Without a label the single line fills the whole length, whatever ContentAlignment says. */
+.divider-empty::before { flex-grow: 1; flex-basis: auto; }

@@ -1,0 +1,14 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Badge
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@inherits BaseComponentViewModel
+
+@if (IsDot && (Count != 0 || ShowZero))
+{
+    <Badge ID="@ID" ClassName="@ClassName" Style="@Style" Appearance="EffectiveAppearance" Color="Color"
+           Size="@(Size == BadgeSize.Tiny ? BadgeSize.Tiny : BadgeSize.ExtraSmall)" Shape="Shape" AriaLabel="@AriaLabel" />
+}
+else if (DisplayText(Count, OverflowCount, ShowZero, IsDot) is string text)
+{
+    <Badge ID="@ID" ClassName="@ClassName" Style="@Style" Appearance="EffectiveAppearance" Color="Color"
+           Size="Size" Shape="Shape" Text="@text" AriaLabel="@AriaLabel" />
+}

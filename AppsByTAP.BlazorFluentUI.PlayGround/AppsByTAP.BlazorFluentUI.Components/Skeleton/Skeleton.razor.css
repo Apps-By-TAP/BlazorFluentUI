@@ -1,0 +1,70 @@
+.skeleton {
+    position: relative;
+}
+
+.skeleton-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skeleton-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.skeleton-shape {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--palette-NeutralLighter);
+}
+
+.skeleton-rectangle,
+.skeleton-line {
+    border-radius: 4px;
+}
+
+.skeleton-circle {
+    border-radius: 50%;
+}
+
+/* Nested Skeletons in a Template have their own scope attribute, so these rules reach them through ::deep. */
+.skeleton-wave .skeleton-shape::after,
+.skeleton-wave ::deep .skeleton-shape::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, var(--palette-NeutralLight), transparent);
+    animation: skeleton-wave 1.6s ease-in-out infinite;
+}
+
+.skeleton-pulse .skeleton-shape,
+.skeleton-pulse ::deep .skeleton-shape {
+    animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-wave {
+    100% { transform: translateX(100%); }
+}
+
+@keyframes skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-wave .skeleton-shape::after,
+    .skeleton-wave ::deep .skeleton-shape::after,
+    .skeleton-pulse .skeleton-shape,
+    .skeleton-pulse ::deep .skeleton-shape {
+        animation: none;
+    }
+}

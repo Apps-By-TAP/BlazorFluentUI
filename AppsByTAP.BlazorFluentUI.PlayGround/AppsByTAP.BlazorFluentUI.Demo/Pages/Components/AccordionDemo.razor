@@ -1,0 +1,75 @@
+@page "/components/accordion"
+@using AppsByTAP.BlazorFluentUI.Components.Accordion
+@using AppsByTAP.BlazorFluentUI.Components.Expander
+
+<PageTitle>Accordion</PageTitle>
+
+<h1>Accordion Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>One open at a time</h3>
+            <p>Opening a section closes the others. SelectedIndex: @_selected</p>
+            <Accordion @bind-SelectedIndex="_selected">
+                <Expander><Header>Shipping</Header><ChildContent><p>Orders ship within two working days.</p></ChildContent></Expander>
+                <Expander><Header>Returns</Header><ChildContent><p>Return any item within 30 days.</p></ChildContent></Expander>
+                <Expander><Header>Warranty</Header><ChildContent><p>Two years on all hardware.</p></ChildContent></Expander>
+            </Accordion>
+            <p>
+                Open from code:
+                @for (var i = -1; i < 3; i++)
+                {
+                    var index = i;
+                    <button type="button" style="margin-right: 4px;" @onclick="() => _selected = index">@index</button>
+                }
+            </p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Several open</h3>
+            <p>AllowMultipleOpen lets sections stay open together. The Expanders' own IsOpen still binds.</p>
+            <Accordion AllowMultipleOpen="true">
+                <Expander @bind-IsOpen="_first"><Header>First</Header><ChildContent><p>First section.</p></ChildContent></Expander>
+                <Expander @bind-IsOpen="_second"><Header>Second</Header><ChildContent><p>Second section.</p></ChildContent></Expander>
+                <Expander><Header>Third</Header><ChildContent><p>Third section.</p></ChildContent></Expander>
+            </Accordion>
+            <p>First: @_first, Second: @_second</p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Always one open</h3>
+            <p>With AllowCollapseAll off, the open section stays open when clicked.</p>
+            <Accordion SelectedIndex="0" AllowCollapseAll="false">
+                <Expander><Header>Overview</Header><ChildContent><p>Always one section open.</p></ChildContent></Expander>
+                <Expander><Header>Details</Header><ChildContent><p>More details.</p></ChildContent></Expander>
+            </Accordion>
+        </div>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>Accordion groups Expanders so that only one is open at a time. Bind SelectedIndex to read or set the open one, or set AllowMultipleOpen to let several stay open.</p>
+</section>
+
+<section class="component-section">
+    <h2>Source Code</h2>
+    <pre class="code-block"><code>@SourceCode</code></pre>
+</section>
+
+@code {
+    private int _selected = 0;
+    private bool _first = true;
+    private bool _second;
+
+    private const string SourceCode = @"@using AppsByTAP.BlazorFluentUI.Components.Accordion
+@using AppsByTAP.BlazorFluentUI.Components.Expander
+
+<Accordion @bind-SelectedIndex=""selected"">
+    <Expander><Header>Shipping</Header><ChildContent>...</ChildContent></Expander>
+    <Expander><Header>Returns</Header><ChildContent>...</ChildContent></Expander>
+</Accordion>";
+}

@@ -1,5 +1,13 @@
 # OKF Update Log
 
+## 2026-12-17 (Card, Badges, Skeleton, Popover, Divider, Accordion)
+
+* **Creation**: Added `Card`, `Badge`, `CounterBadge`, `PresenceBadge`, `Skeleton`, `Popover`, `Divider`, and `Accordion`, bringing component coverage to 78 compiled Razor components. `Popover` opens a header-and-body surface next to its trigger on click, with light dismiss, Escape, and optional `TrapFocus`. `Accordion` groups existing `Expander`s, binds `SelectedIndex`, and can keep several open with `AllowMultipleOpen`.
+* **Update**: `Persona` shows `UserImage` (it was documented but never rendered) and gains `Presence` and `IsOutOfOffice`, which place a `PresenceBadge` on the avatar.
+* **Update**: `Expander` takes a cascading `ParentAccordion`. Inside an `Accordion` the Accordion decides what a header click does; on its own an Expander behaves as before.
+* **Supporting types**: Added `BadgeAppearance`, `BadgeColor`, `BadgeSize`, `BadgeShape`, `BadgeIconPosition`, `PresenceStatus`, `CardAppearance`, `DividerAppearance`, `SkeletonShape`, and `SkeletonAnimation`. `Popover` reuses `TooltipPlacement`; `Card` and `Divider` reuse `GroupDirection`, and `Divider` reuses the DataGrid `HorizontalAlignment`.
+* **Setup guidance**: Documented the `Popover.js` module.
+
 ## 2026-12-17 (SpinButton and FitText)
 
 * **Update**: `SpinButton` arrows repeat while held: one step on press, then after 400 ms every 60 ms until the limit or release. The arrows are now driven by pointer events, not `OnClick`.

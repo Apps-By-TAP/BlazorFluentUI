@@ -1,0 +1,111 @@
+@page "/components/badge"
+@using AppsByTAP.BlazorFluentUI.Components.Badge
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@using AppsByTAP.BlazorFluentUI.Components.Persona
+@using AppsByTAP.BlazorFluentUI.Components.Button
+
+<PageTitle>Badge</PageTitle>
+
+<h1>Badge, CounterBadge and PresenceBadge</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Colors and appearances</h3>
+            <p>Each row is one appearance, in every color.</p>
+            @foreach (var appearance in Enum.GetValues<BadgeAppearance>())
+            {
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; align-items: center;">
+                    <span style="width: 64px; font-size: 12px;">@appearance</span>
+                    @foreach (var color in Enum.GetValues<BadgeColor>())
+                    {
+                        <Badge Appearance="appearance" Color="color" Text="@color.ToString()" />
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="demo-card">
+            <h3>Sizes and shapes</h3>
+            <p>Tiny and ExtraSmall are dots without text.</p>
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                @foreach (var size in Enum.GetValues<BadgeSize>())
+                {
+                    <Badge Size="size" Text="99" />
+                }
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; margin-top: 12px;">
+                <Badge Shape="BadgeShape.Circular" Text="Circular" />
+                <Badge Shape="BadgeShape.Rounded" Text="Rounded" />
+                <Badge Shape="BadgeShape.Square" Text="Square" />
+                <Badge Icon="IconTypes.FavoriteStarFill" Text="Starred" Color="BadgeColor.Warning" Appearance="BadgeAppearance.Tint" />
+                <Badge Icon="IconTypes.Mail" Color="BadgeColor.Informative" AriaLabel="Mail" />
+            </div>
+        </div>
+
+        <div class="demo-card">
+            <h3>CounterBadge</h3>
+            <p>Counts above OverflowCount show as "99+". Zero hides the badge unless ShowZero is set.</p>
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <CounterBadge Count="_count" AriaLabel="@($"{_count} unread messages")" />
+                <CounterBadge Count="_count" Color="BadgeColor.Danger" OverflowCount="9" />
+                <CounterBadge Count="_count" Appearance="BadgeAppearance.Ghost" Color="BadgeColor.Informative" ShowZero="true" />
+                <CounterBadge Count="_count" IsDot="true" Color="BadgeColor.Danger" AriaLabel="New messages" />
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 12px;">
+                <DefaultButton Text="-1" OnClick="() => _count = Math.Max(0, _count - 1)" />
+                <DefaultButton Text="+1" OnClick="() => _count++" />
+                <DefaultButton Text="+50" OnClick="() => _count += 50" />
+                <span style="align-self: center;">Count: @_count</span>
+            </div>
+        </div>
+
+        <div class="demo-card">
+            <h3>PresenceBadge</h3>
+            <p>IsOutOfOffice draws the status as a ring.</p>
+            <div style="display: grid; grid-template-columns: auto auto auto; gap: 8px 16px; align-items: center;">
+                @foreach (var status in Enum.GetValues<PresenceStatus>())
+                {
+                    <span>@status</span>
+                    <PresenceBadge Status="status" Size="BadgeSize.Large" />
+                    <PresenceBadge Status="status" Size="BadgeSize.Large" IsOutOfOffice="true" />
+                }
+            </div>
+        </div>
+
+        <div class="demo-card">
+            <h3>Persona with presence</h3>
+            <p>Persona places a PresenceBadge on its avatar and can show a picture.</p>
+            <Persona FirstName="Jane" LastName="Doe" Title="Available" Size="48" Presence="PresenceStatus.Available" />
+            <Persona FirstName="John" LastName="Smith" Title="Busy" Size="40" Presence="PresenceStatus.Busy" />
+            <Persona FirstName="Alice" LastName="Johnson" Title="Away, out of office" Size="64" Presence="PresenceStatus.Away" IsOutOfOffice="true" />
+            <Persona FirstName="Image" LastName="User" Title="UserImage" Size="56" UserImage="@SampleImage" Presence="PresenceStatus.DoNotDisturb" />
+        </div>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>Badge is a small label for a status or category. CounterBadge shows a number such as unread items. PresenceBadge shows a person's availability, and Persona uses it through its Presence parameter.</p>
+</section>
+
+<section class="component-section">
+    <h2>Source Code</h2>
+    <pre class="code-block"><code>@SourceCode</code></pre>
+</section>
+
+@code {
+    private int _count = 5;
+
+    // A small gradient picture, so the demo needs no image file.
+    private const string SampleImage = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%230078d4'/><stop offset='1' stop-color='%238764b8'/></linearGradient></defs><rect width='64' height='64' fill='url(%23g)'/><circle cx='32' cy='26' r='12' fill='white' fill-opacity='.85'/><rect x='14' y='42' width='36' height='22' rx='11' fill='white' fill-opacity='.85'/></svg>";
+
+    private const string SourceCode = @"@using AppsByTAP.BlazorFluentUI.Components.Badge
+
+<Badge Text=""New"" Color=""BadgeColor.Success"" Appearance=""BadgeAppearance.Tint"" />
+<CounterBadge Count=""@unread"" OverflowCount=""99"" AriaLabel=""@($""{unread} unread"")"" />
+<PresenceBadge Status=""PresenceStatus.Busy"" />
+<Persona FirstName=""Jane"" LastName=""Doe"" Presence=""PresenceStatus.Available"" />";
+}

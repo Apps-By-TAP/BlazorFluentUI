@@ -1,5 +1,6 @@
-@page "/components/persona"
+﻿@page "/components/persona"
 @using AppsByTAP.BlazorFluentUI.Components.Persona
+@using AppsByTAP.BlazorFluentUI.Components.Badge
 @using AppsByTAP.BlazorFluentUI.Components.Button
 @using AppsByTAP.BlazorFluentUI.Components.TextField
 @using AppsByTAP.BlazorFluentUI.Components.SpinButton
@@ -36,6 +37,15 @@
             <Persona FirstName="John" LastName="Smith" Title="Medium" Size="48" />
             <Persona FirstName="Alice" LastName="Johnson" Title="Large" Size="64" />
             <Persona FirstName="Bob" LastName="Wilson" Title="XLarge" Size="80" />
+        </div>
+
+        <div class="demo-card">
+            <h3>Presence</h3>
+            <p>Presence adds a PresenceBadge to the avatar; IsOutOfOffice draws it as a ring.</p>
+            <Persona FirstName="Jane" LastName="Doe" Title="Available" Size="48" Presence="PresenceStatus.Available" />
+            <Persona FirstName="John" LastName="Smith" Title="Do not disturb" Size="48" Presence="PresenceStatus.DoNotDisturb" />
+            <Persona FirstName="Alice" LastName="Johnson" Title="Away, out of office" Size="48" Presence="PresenceStatus.Away" IsOutOfOffice="true" />
+            <Persona FirstName="Bob" LastName="Wilson" Title="Offline" Size="48" Presence="PresenceStatus.Offline" />
         </div>
 
         <div class="demo-card">

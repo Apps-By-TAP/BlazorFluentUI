@@ -1,0 +1,63 @@
+@page "/components/divider"
+@using AppsByTAP.BlazorFluentUI.Components.Divider
+@using AppsByTAP.BlazorFluentUI.Components.Common
+@using AppsByTAP.BlazorFluentUI.Components.DataGrid
+
+<PageTitle>Divider</PageTitle>
+
+<h1>Divider Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Horizontal</h3>
+            <p>Text above</p>
+            <Divider />
+            <p>Text below</p>
+            <Divider>Centered label</Divider>
+            <Divider ContentAlignment="HorizontalAlignment.Left">Left label</Divider>
+            <Divider ContentAlignment="HorizontalAlignment.Right">Right label</Divider>
+            <Divider Inset="true">Inset</Divider>
+        </div>
+
+        <div class="demo-card">
+            <h3>Appearances</h3>
+            @foreach (var appearance in Enum.GetValues<DividerAppearance>())
+            {
+                <Divider Appearance="appearance">@appearance</Divider>
+            }
+        </div>
+
+        <div class="demo-card">
+            <h3>Vertical</h3>
+            <p>A vertical Divider fills the height of its flex row.</p>
+            <div style="display: flex; align-items: stretch; height: 80px; gap: 0;">
+                <span style="align-self: center;">Home</span>
+                <Divider Orientation="GroupDirection.Vertical" />
+                <span style="align-self: center;">Profile</span>
+                <Divider Orientation="GroupDirection.Vertical">or</Divider>
+                <span style="align-self: center;">Sign out</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>Divider separates content with a line, optionally with a label in it. ContentAlignment places the label and Appearance sets the line color.</p>
+</section>
+
+<section class="component-section">
+    <h2>Source Code</h2>
+    <pre class="code-block"><code>@SourceCode</code></pre>
+</section>
+
+@code {
+    private const string SourceCode = @"@using AppsByTAP.BlazorFluentUI.Components.Divider
+
+<Divider />
+<Divider ContentAlignment=""HorizontalAlignment.Left"" Appearance=""DividerAppearance.Brand"">Section</Divider>
+<Divider Orientation=""GroupDirection.Vertical"" />";
+}
