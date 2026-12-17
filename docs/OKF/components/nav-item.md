@@ -106,7 +106,7 @@ Exact enum members and model properties are listed in the [public supporting typ
 
 Injected services:
 
-- `private`
+- `NavigationManager`
 
 JavaScript modules:
 

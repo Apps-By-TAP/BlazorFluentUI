@@ -10,3 +10,180 @@
 .item:hover {
     background-color: var(--semanticColors-ListItemBackgroundHovered);
 }
+
+/* Editable mode (IsEditable). */
+.dropdown-editable {
+    display: block;
+}
+
+.dropdown-editable-anchor {
+    position: relative;
+}
+
+.dropdown-editable-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    min-height: 32px;
+    padding: 2px 0 2px 4px;
+    border: 1px solid var(--semanticColors-InputBorder);
+    border-radius: 2px;
+    background-color: var(--semanticColors-InputBackground);
+    cursor: text;
+}
+
+.dropdown-editable-field:hover:not(.dropdown-editable-disabled) {
+    border-color: var(--semanticColors-InputBorderHovered);
+}
+
+.dropdown-editable-field:focus-within:not(.dropdown-editable-disabled) {
+    border-color: var(--semanticColors-InputFocusBorderAlt);
+}
+
+.dropdown-editable-input {
+    flex: 1 1 60px;
+    min-width: 60px;
+    height: 26px;
+    padding: 0 4px;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: var(--semanticTextColors-InputText);
+    font: inherit;
+}
+
+.dropdown-editable-input::placeholder {
+    color: var(--semanticTextColors-InputPlaceholderText);
+}
+
+.dropdown-editable-toggle {
+    align-self: stretch;
+    padding: 0 8px;
+    border: none;
+    background-color: transparent;
+    color: var(--semanticTextColors-InputText);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.dropdown-editable-disabled {
+    border-color: transparent;
+    background-color: var(--semanticColors-DisabledBackground);
+    cursor: default;
+}
+
+.dropdown-editable-disabled .dropdown-editable-input,
+.dropdown-editable-disabled .dropdown-editable-toggle {
+    color: var(--semanticTextColors-DisabledText);
+    cursor: default;
+}
+
+.dropdown-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    padding: 2px 2px 2px 8px;
+    border-radius: 12px;
+    background-color: var(--semanticColors-ButtonBackgroundHovered);
+    color: var(--semanticTextColors-BodyText);
+    line-height: 20px;
+}
+
+.dropdown-chip-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dropdown-chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.dropdown-chip-remove:hover:not(:disabled) {
+    background-color: var(--semanticColors-ButtonBackgroundPressed);
+}
+
+.dropdown-chip-remove:focus-visible {
+    outline: 2px solid var(--semanticColors-FocusBorder);
+}
+
+/* Hidden until DropDown.js has chosen which way it opens. */
+.dropdown-editable-popup {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    box-sizing: border-box;
+    min-width: 100%;
+    overflow-y: auto;
+    padding: 4px 0;
+    border-radius: 2px;
+    background-color: var(--semanticColors-MenuBackground);
+    box-shadow: 0 3.2px 7.2px rgba(0, 0, 0, 0.13), 0 0.6px 1.8px rgba(0, 0, 0, 0.11);
+    visibility: hidden;
+}
+
+.dropdown-editable-popup-closed {
+    display: none;
+}
+
+.dropdown-editable-popup-above {
+    top: auto;
+    bottom: 100%;
+}
+
+.dropdown-editable-popup-end {
+    left: auto;
+    right: 0;
+}
+
+.dropdown-editable-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    color: var(--semanticTextColors-BodyText);
+    cursor: pointer;
+}
+
+.dropdown-editable-option:hover {
+    background-color: var(--semanticColors-MenuItemBackgroundHovered);
+}
+
+.dropdown-editable-option-chosen {
+    background-color: var(--semanticColors-ListItemBackgroundChecked);
+}
+
+/* The keyboard position; focus stays in the text box. */
+.dropdown-editable-option-active {
+    outline: 2px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}
+
+.dropdown-editable-check {
+    flex: 0 0 12px;
+    color: var(--palette-ThemePrimary);
+}
+
+.dropdown-editable-header {
+    padding: 6px 12px 2px;
+    color: var(--palette-ThemePrimary);
+    font-weight: 600;
+}
+
+.dropdown-editable-status {
+    padding: 6px 12px;
+    color: var(--semanticTextColors-BodySubtext);
+}

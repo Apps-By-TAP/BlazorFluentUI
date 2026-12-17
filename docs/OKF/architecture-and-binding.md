@@ -31,6 +31,7 @@ The library deliberately favors descriptive WPF-style state names:
 | CheckBox/Toggle | `IsChecked` | `IsCheckedChanged` | `@bind-IsChecked` |
 | DropDown/ChoiceGroup/SplitButton | `SelectedItem` | `SelectedItemChanged` | `@bind-SelectedItem` |
 | Multi-select DropDown | `SelectedItems` | `SelectedItemsChanged` | `@bind-SelectedItems` |
+| Editable DropDown text | `Text` | `TextChanged` | `@bind-Text` |
 | Overlay/Expander | `IsOpen` | `IsOpenChanged` | `@bind-IsOpen` |
 | Dialog/Panel/ContextualMenu/Tooltip/MessageBar | `IsOpen` | `IsOpenChanged` | `@bind-IsOpen` |
 | Modal | `ShowWindow` | `ShowWindowChanged` | `@bind-ShowWindow` |

@@ -11,8 +11,7 @@ namespace AppsByTAP.BlazorFluentUI.Components.Nav
     /// <summary>A link in a Nav. It is highlighted, and its NavGroup expanded, when Href matches the current page.</summary>
     public partial class NavItem : BaseComponentViewModel, IDisposable
     {
-        [Inject]
-        private NavigationManager NavigationManager { get; set; }
+        [Inject] NavigationManager NavigationManager { get; set; }
 
         [CascadingParameter]
         private NavGroup Group { get; set; }

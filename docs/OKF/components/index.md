@@ -27,7 +27,7 @@
 * [DefaultButton](default-button.md) - The standard primary or secondary action button wrapper.
 * [Dialog](dialog.md) - A modal window with a title, message, content, and action buttons, with focus trapping and Escape to close.
 * [DialogHost](dialog-host.md) - Renders the confirm and alert dialogs requested through IDialogService; place one in the main layout.
-* [DropDown<TItem>](drop-down.md) - A generic single- or multi-select dropdown with optional item templates and grouped DropDownItem data.
+* [DropDown<TItem>](drop-down.md) - A generic single- or multi-select dropdown with optional item templates and grouped DropDownItem data; IsEditable turns it into a type-to-filter combobox, and with IsMultiSelect a tag or people picker.
 * [Expander](expander.md) - A collapsible header/body container with bindable open state.
 * [FitText](fit-text.md) - A JavaScript-assisted text container that scales content to fit configured bounds.
 * [FloatingActionButton](floating-action-button.md) - A floating action surface that can render an image, icon, text content, or a combination.

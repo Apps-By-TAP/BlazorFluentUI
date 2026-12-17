@@ -558,6 +558,14 @@ Kind: **interface**.
 - `DialogsChanged: Action`
 - `OpenDialogs: IReadOnlyList<DialogRequest>`
 
+## `AppsByTAP.BlazorFluentUI.Components.DropDown.DropDownFilterMode`
+
+Kind: **enum**.
+
+- `Contains`
+- `StartsWith`
+- `None`
+
 ## `AppsByTAP.BlazorFluentUI.Components.DropDown.DropDownItemType`
 
 Kind: **enum**.
@@ -577,18 +585,33 @@ Kind: **class**.
 
 Kind: **class**.
 
+- `AllowCustomValue: bool`
+- `CreateNewItem: Func<string, T>`
 - `Disabled: bool`
+- `EmptyText: string`
+- `FilterMode: DropDownFilterMode`
+- `IsEditable: bool`
 - `IsMultiSelect: bool`
 - `IsOpen: bool`
 - `IsOpenChanged: EventCallback<bool>`
 - `ItemTemplate: RenderFragment<T>`
+- `ItemText: Func<T, string>`
+- `ItemsProvider: Func<string, CancellationToken, Task<IEnumerable<T>>>`
 - `ItemsSource: List<T>`
 - `Label: string`
+- `LoadingText: string`
+- `MaxDropDownHeight: string`
 - `OnClickStopPropagation: bool`
+- `PlaceHolder: string`
+- `RemoveItemAriaLabel: string`
+- `SearchDelay: int`
 - `SelectedItem: T`
 - `SelectedItemChanged: EventCallback<T>`
+- `SelectedItemTemplate: RenderFragment<T>`
 - `SelectedItems: IEnumerable<T>`
 - `SelectedItemsChanged: EventCallback<IEnumerable<T>>`
+- `Text: string`
+- `TextChanged: EventCallback<string>`
 - `Width: string`
 
 ## `AppsByTAP.BlazorFluentUI.Components.Expander.ExpanderViewModel`

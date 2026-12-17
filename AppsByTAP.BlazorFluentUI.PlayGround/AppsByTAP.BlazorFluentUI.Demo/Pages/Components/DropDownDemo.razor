@@ -4,6 +4,8 @@
 @using AppsByTAP.BlazorFluentUI.Components.Icon
 @using AppsByTAP.BlazorFluentUI.Components.Button
 @using AppsByTAP.BlazorFluentUI.Demo.Data
+@using AppsByTAP.BlazorFluentUI.Components.Persona
+@using System.Threading
 
 <PageTitle>DropDown</PageTitle>
 
@@ -111,6 +113,47 @@
                 </ItemTemplate>
             </DropDown>
             <p class="demo-info">Selected: @_selectedForecast?.Date</p>
+        </div>
+    </div>
+</section>
+
+<!-- Editable (combobox) -->
+<section class="component-section">
+    <h2>Editable (type to filter)</h2>
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Search a list</h3>
+            <p>Type part of a country, then use the arrow keys and Enter.</p>
+            <DropDown TItem="string" IsEditable="true" Label="Country" PlaceHolder="Start typing"
+                      ItemsSource="_countries" @bind-SelectedItem="_country" @bind-Text="_countryText" />
+            <p class="demo-info">Selected: @(_country ?? "none") · Text: @_countryText</p>
+        </div>
+        <div class="demo-card">
+            <h3>Tags (multi-select, custom values)</h3>
+            <p>Pick from the list or type new tags; a comma or Enter adds one, Backspace removes the last.</p>
+            <DropDown TItem="string" IsEditable="true" IsMultiSelect="true" AllowCustomValue="true" CreateNewItem="text => text"
+                      Label="Tags" PlaceHolder="Add tags" FilterMode="DropDownFilterMode.StartsWith"
+                      ItemsSource="_tagOptions" @bind-SelectedItems="_tags" />
+            <p class="demo-info">Tags: @string.Join(", ", _tags)</p>
+        </div>
+        <div class="demo-card">
+            <h3>People picker (remote search)</h3>
+            <p>ItemsProvider searches as you type, with Persona in the list and the chips.</p>
+            <DropDown TItem="Person" IsEditable="true" IsMultiSelect="true" Label="Invite" PlaceHolder="Search people"
+                      ItemsProvider="SearchPeopleAsync" ItemText="p => p.Name" @bind-SelectedItems="_invited" Width="360px">
+                <ItemTemplate>
+                    <Persona FirstName="@context.First" LastName="@context.Last" Title="@context.Role" Size="32" />
+                </ItemTemplate>
+                <SelectedItemTemplate>@context.First</SelectedItemTemplate>
+            </DropDown>
+            <p class="demo-info">Invited: @string.Join(", ", _invited.Select(p => p.Name))</p>
+        </div>
+        <div class="demo-card">
+            <h3>Free text allowed (WPF ComboBox.Text)</h3>
+            <p>Text that matches no item is kept in Text; SelectedItem stays empty.</p>
+            <DropDown TItem="string" IsEditable="true" AllowCustomValue="true" Label="Size" ItemsSource="_sizes"
+                      @bind-SelectedItem="_size" @bind-Text="_sizeText" Width="200px" />
+            <p class="demo-info">SelectedItem: @(_size ?? "none") · Text: @_sizeText</p>
         </div>
     </div>
 </section>
@@ -267,6 +310,35 @@
     private bool _isDisabled = false;
     private string _widthValue = "300px";
     private WeatherForecast? _selectedForecast;
+
+    private readonly List<string> _countries = new() { "Australia", "Austria", "Belgium", "Brazil", "Canada", "Chile", "Denmark", "Finland", "France", "Germany", "Ireland", "Italy", "Japan", "Mexico", "Netherlands", "New Zealand", "Norway", "Portugal", "Spain", "Sweden", "Switzerland", "United Kingdom", "United States" };
+    private string? _country;
+    private string _countryText = "";
+    private readonly List<string> _tagOptions = new() { "blazor", "bug", "design", "docs", "fluent", "performance", "question" };
+    private IEnumerable<string> _tags = new List<string> { "blazor" };
+    private readonly List<string> _sizes = new() { "Small", "Medium", "Large" };
+    private string? _size;
+    private string _sizeText = "";
+    private IEnumerable<Person> _invited = new List<Person>();
+
+    public record Person(string First, string Last, string Role)
+    {
+        public string Name => $"{First} {Last}";
+    }
+
+    private static readonly Person[] People =
+    {
+        new("Ada", "Lovelace", "Analyst"), new("Alan", "Turing", "Researcher"), new("Grace", "Hopper", "Admiral"),
+        new("Katherine", "Johnson", "Mathematician"), new("Linus", "Torvalds", "Maintainer"), new("Margaret", "Hamilton", "Engineer"),
+        new("Barbara", "Liskov", "Professor"), new("Dennis", "Ritchie", "Engineer"), new("Hedy", "Lamarr", "Inventor")
+    };
+
+    // Stands in for a server call; the delay shows the loading text and cancellation of stale searches.
+    private async Task<IEnumerable<Person>> SearchPeopleAsync(string text, CancellationToken cancellationToken)
+    {
+        await Task.Delay(400, cancellationToken);
+        return People.Where(p => p.Name.Contains(text ?? "", StringComparison.OrdinalIgnoreCase)).Take(6).ToList();
+    }
 
     private List<WeatherForecast> _forecasts = new();
 
