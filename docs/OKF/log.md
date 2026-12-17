@@ -1,5 +1,10 @@
 # OKF Update Log
 
+## 2026-12-16 (Layout)
+
+* **Creation**: Added the layout primitives `Stack`, `Spacer`, `Grid`, and `GridItem`, bringing component coverage to 64 compiled Razor components. `Stack` follows WPF's `StackPanel` (`Orientation`, `HorizontalAlignment`, `VerticalAlignment`); `Grid` is a responsive 12-column grid whose items set a span per breakpoint (`Xs`, `Sm`, `Md`, `Lg`, `Xl`, `Xxl`).
+* **Supporting types**: Added `VerticalAlignment`. `Stack` reuses `GroupDirection` and the DataGrid `HorizontalAlignment` enum.
+
 ## 2026-12-16 (DataGrid)
 
 * **Creation**: Added `DataGrid<TItem>` with the `DataGridTextColumn`, `DataGridTemplateColumn`, `DataGridCheckBoxColumn`, and `DataGridSelectColumn` columns, and `DataPager`, bringing component coverage to 60 compiled Razor components. The grid is adapted from Microsoft Fluent UI Blazor's MIT-licensed `FluentDataGrid` (itself based on ASP.NET Core QuickGrid) behind WPF `DataGrid` names; see `THIRD-PARTY-NOTICES.md`.

@@ -664,6 +664,15 @@ Kind: **class**.
 
 - `IconType: IconTypes`
 
+## `AppsByTAP.BlazorFluentUI.Components.Layout.VerticalAlignment`
+
+Kind: **enum**.
+
+- `Top`
+- `Center`
+- `Bottom`
+- `Stretch`
+
 ## `AppsByTAP.BlazorFluentUI.Components.MessageBar.MessageBarType`
 
 Kind: **enum**.

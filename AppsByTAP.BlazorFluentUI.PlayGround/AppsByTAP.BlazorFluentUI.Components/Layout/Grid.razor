@@ -1,0 +1,17 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Layout
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@inherits BaseComponentViewModel
+
+<div id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="grid @ClassName" style="gap: @Spacing; @Style">
+    @ChildContent
+</div>
+
+@code {
+    /// <summary>CSS length between rows and columns.</summary>
+    [Parameter]
+    public string Spacing { get; set; } = "16px";
+
+    /// <summary>GridItem children.</summary>
+    [Parameter]
+    public RenderFragment ChildContent { get; set; }
+}

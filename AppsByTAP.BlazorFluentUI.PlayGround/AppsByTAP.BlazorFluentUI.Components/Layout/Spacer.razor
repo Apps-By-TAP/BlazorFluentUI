@@ -1,0 +1,15 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Layout
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@inherits BaseComponentViewModel
+
+<div id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="spacer @ClassName" aria-hidden="true" style="@RootStyle"></div>
+
+@code {
+    /// <summary>
+    /// CSS length of the gap. Without a size the spacer takes all free space, which pushes the children after it to the far end of a Stack.
+    /// </summary>
+    [Parameter]
+    public string Size { get; set; }
+
+    private string RootStyle => (string.IsNullOrEmpty(Size) ? "flex: 1 1 auto; " : $"flex: 0 0 {Size}; width: {Size}; height: {Size}; ") + Style;
+}

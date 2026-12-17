@@ -1,0 +1,7 @@
+/* Twelve columns that share the width; each GridItem sets its own span per breakpoint. */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    box-sizing: border-box;
+    width: 100%;
+}

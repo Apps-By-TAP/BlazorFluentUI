@@ -89,6 +89,10 @@ function Get-Description([string]$FullName) {
         '*.Tooltip.Tooltip' { 'A short description shown next to its child content on hover or keyboard focus.' }
         '*.TreeMenu.BranchComponent*' { 'The recursive branch renderer used internally by TreeMenu<T>.' }
         '*.TreeMenu.TreeMenu*' { 'A generic virtualized hierarchical menu with lazy child loading and selection.' }
+        '*.Layout.Stack' { 'Lays its children out in a row or a column with even spacing and alignment, as WPF''s StackPanel.' }
+        '*.Layout.Spacer' { 'An empty gap: a fixed Size, or all free space when used without one inside a Stack.' }
+        '*.Layout.Grid' { 'A responsive 12-column grid; each GridItem sets how many columns it spans at each breakpoint.' }
+        '*.Layout.GridItem' { 'One cell of a Grid, spanning 1-12 columns per breakpoint (Xs, Sm, Md, Lg, Xl, Xxl).' }
         default { 'A BlazorFluentUI component.' }
     }
 }
@@ -155,11 +159,18 @@ function Get-Gotchas([string]$FullName) {
         '*.Tooltip.Tooltip' { @('Tooltip wraps its ChildContent in an inline-block span; set Style or ClassName to change that wrapper.', 'aria-describedby is set on the wrapper span, not on the focusable child inside it, so some screen readers do not read the tooltip with the child. Give icon-only controls their own accessible name.', 'ContentTemplate wins over Content. With neither, the tooltip never shows.', 'The bubble uses fixed positioning, so ancestors with overflow hidden do not clip it; it follows the host when the page scrolls.', 'Touch devices get no tooltip, because there is no hover and tapping does not focus most elements.', 'Escape hides the tooltip; the keydown still reaches parent components, so Escape in a Dialog also closes the dialog.', 'IsOpen follows the passed value only when it changes; bind it with @bind-IsOpen to keep the parent in step.') }
         '*.TreeMenu.BranchComponent*' { @('BranchComponent<T> is recursive infrastructure and must receive a cascading TreeMenu<T>.', 'The current missing-parent exception message incorrectly refers to ChoiceGroup.', 'Child loading and selection notifications include async void paths.') }
         '*.TreeMenu.TreeMenu*' { @('Items, GetItems, and BranchDisplay are required for a useful tree.', 'GetItems receives an ItemsProviderRequest plus the parent item and must return BranchItem<T> values.', 'Branch<T>.Equals uses a generated ID while GetHashCode is not overridden.', 'There is no nested ChildContent API.') }
+        '*.Layout.Stack' { @('Orientation is a GroupDirection (Vertical or Horizontal) and defaults to Vertical, as WPF''s StackPanel.', 'HorizontalAlignment is the DataGrid namespace''s enum (Left, Center, Right, Stretch); add @using AppsByTAP.BlazorFluentUI.Components.DataGrid or qualify it. VerticalAlignment is Layout.VerticalAlignment.', 'Both alignments default to Stretch. Along the stacking direction Stretch behaves as the start, because flexbox cannot stretch a gap.', 'Spacing is a CSS length string such as "8px" or "1rem", not a number.', 'Children are not wrapped in extra elements; give a child its own width or flex style to size it.') }
+        '*.Layout.Spacer' { @('Without Size the spacer grows to fill free space, which only has an effect inside a flex container such as a Stack.', 'Size is applied to both width and height so the same spacer works in either orientation.') }
+        '*.Layout.Grid' { @('Put GridItem children directly inside Grid; any other child takes a single column.', 'Spacing is a CSS length string used for both row and column gaps.', 'The grid is CSS grid. Items fill rows from the start; there is no justify or offset option, so leave an empty GridItem to make a gap.', 'Breakpoints follow the window width, not the grid''s own width: Xs under 600px, Sm 600px, Md 960px, Lg 1280px, Xl 1920px, Xxl 2560px.') }
+        '*.Layout.GridItem' { @('An unset breakpoint inherits the next smaller one, and Xs defaults to 12, so Md="6" alone means full width under 960px and half from 960px.', 'Values above 12 are treated as 12. 0 or less hides the item (display: none) at that breakpoint and up, until a larger breakpoint sets a span.', 'Use it inside Grid; outside a grid the spans have no effect.') }
         default { @('Review the exact parameter table; this library intentionally uses WPF-style names rather than conventional Value parameters.') }
     }
 }
 
 function Get-Accessibility([string]$FullName) {
+    if ($FullName -match '\.Layout\.(Stack|Spacer|Grid|GridItem)$') {
+        return 'Layout only: the component renders plain div elements with no role, so reading and Tab order follow the markup order, not the visual order. Spacer is aria-hidden. Do not use Grid spans or hidden breakpoints to reorder or hide content that keyboard and screen-reader users need.'
+    }
     if ($FullName -match '\.DatePicker\.Calendar$') {
         return 'Days, months, and years are native buttons inside a role="grid" with a roving tabindex, full-date labels, aria-selected, aria-current on today, and aria-disabled on blocked dates. Keys: arrows move by one cell; Home and End go to the start and end of the month, year, or decade; Page Up and Page Down change the period (Shift changes the year in the month view); Ctrl+Up zooms out and Ctrl+Down zooms in; Enter or Space chooses.'
     }
@@ -280,6 +291,17 @@ function Get-ParameterNote($parameter) {
         'Breadcrumb.Items'='The path, root first; the last item is the current page.'
         'ToastHost.Position'='Where toasts stack unless a toast sets its own position.'
         'ProgressBar.Value'='Progress between Minimum and Maximum.'
+        'Stack.Spacing'='CSS length between children.'
+        'Stack.Orientation'='Vertical (default) or Horizontal stacking direction.'
+        'Stack.Wrap'='Moves children that do not fit onto another line.'
+        'Spacer.Size'='CSS length of the gap; empty fills free space.'
+        'Grid.Spacing'='CSS length between rows and columns.'
+        'GridItem.Xs'='Columns (1-12) at every width; 0 hides. Defaults to 12.'
+        'GridItem.Sm'='Columns from 600px; unset inherits Xs.'
+        'GridItem.Md'='Columns from 960px; unset inherits Sm.'
+        'GridItem.Lg'='Columns from 1280px; unset inherits Md.'
+        'GridItem.Xl'='Columns from 1920px; unset inherits Lg.'
+        'GridItem.Xxl'='Columns from 2560px; unset inherits Xl.'
         'SearchBox.Value'='The text; changes on every keystroke.'
         'DataGrid<TItem>.ItemsSource'='Rows to show; an IQueryable is queried as is, an INotifyCollectionChanged source refreshes the grid.'
         'DataGridColumnBase<TItem>.Context'='Supplied by the parent DataGrid; never set it.'
@@ -363,6 +385,10 @@ function Get-Examples($component) {
         '*.Tooltip.Tooltip' { $minimal='<Tooltip Content="Save your changes"><SubmitButton Text="Save" /></Tooltip>'; $advanced="<Tooltip Placement=`"TooltipPlacement.Bottom`" ShowDelay=`"0`" HideDelay=`"500`" MaxWidth=`"240px`" @bind-IsOpen=`"helpOpen`">`n    <ChildContent>`n        <IconButton Icon=`"IconTypes.Settings`" ID=`"settings-button`" OnClick=`"OpenSettings`" />`n    </ChildContent>`n    <ContentTemplate>`n        <strong>Settings</strong><br />Theme, language, and notifications.`n    </ContentTemplate>`n</Tooltip>" }
         '*.TreeMenu.BranchComponent*' { $minimal='<TreeMenu T="Node" Items="@roots" GetItems="LoadChildren" BranchDisplay="@RenderBranch" />'; $advanced='<TreeMenu T="Node" Items="@roots" GetItems="LoadChildren" @bind-SelectedItem="selected" BranchDisplay="@RenderBranch" />' }
         '*.TreeMenu.TreeMenu*' { $minimal='<TreeMenu T="Node" Items="@roots" GetItems="LoadChildren" BranchDisplay="@RenderBranch" />'; $advanced='<TreeMenu T="Node" Items="@roots" GetItems="LoadChildren" @bind-SelectedItem="selected" BranchDisplay="@RenderBranch" />' }
+        '*.Layout.Stack' { $minimal="<Stack>`n    <TextField Label=`"First name`" />`n    <TextField Label=`"Last name`" />`n</Stack>"; $advanced="<Stack Orientation=`"GroupDirection.Horizontal`" Spacing=`"12px`" HorizontalAlignment=`"HorizontalAlignment.Right`" VerticalAlignment=`"VerticalAlignment.Center`" Wrap=`"true`" Width=`"100%`">`n    <DefaultButton Text=`"Cancel`" />`n    <DefaultButton Text=`"Save`" IsPrimary=`"true`" />`n</Stack>" }
+        '*.Layout.Spacer' { $minimal="<Stack Orientation=`"GroupDirection.Horizontal`">`n    <strong>Orders</strong>`n    <Spacer />`n    <DefaultButton Text=`"New`" />`n</Stack>"; $advanced="<Stack Orientation=`"GroupDirection.Horizontal`">`n    <DefaultButton Text=`"Back`" />`n    <Spacer Size=`"24px`" />`n    <DefaultButton Text=`"Next`" IsPrimary=`"true`" />`n</Stack>" }
+        '*.Layout.Grid' { $minimal="<Grid>`n    <GridItem Sm=`"6`">Left</GridItem>`n    <GridItem Sm=`"6`">Right</GridItem>`n</Grid>"; $advanced="<Grid Spacing=`"24px`">`n    <GridItem Xs=`"12`" Md=`"8`">Main content</GridItem>`n    <GridItem Xs=`"0`" Md=`"4`">Side panel, hidden on phones</GridItem>`n</Grid>" }
+        '*.Layout.GridItem' { $minimal="<Grid>`n    <GridItem Md=`"4`">One third from 960px</GridItem>`n</Grid>"; $advanced="<Grid>`n    <GridItem Xs=`"12`" Sm=`"6`" Lg=`"3`" Xxl=`"2`" ClassName=`"card`">Card</GridItem>`n</Grid>" }
     }
     return @($minimal, $advanced)
 }

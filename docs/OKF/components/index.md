@@ -30,6 +30,8 @@
 * [Expander](expander.md) - A collapsible header/body container with bindable open state.
 * [FitText](fit-text.md) - A JavaScript-assisted text container that scales content to fit configured bounds.
 * [FloatingActionButton](floating-action-button.md) - A floating action surface that can render an image, icon, text content, or a combination.
+* [Grid](grid.md) - A responsive 12-column grid; each GridItem sets how many columns it spans at each breakpoint.
+* [GridItem](grid-item.md) - One cell of a Grid, spanning 1-12 columns per breakpoint (Xs, Sm, Md, Lg, Xl, Xxl).
 * [HyperLinkButton](hyper-link-button.md) - An anchor-based button with target selection and optional busy animation.
 * [Icon](icon.md) - A wrapper for the bundled Office Fabric icon font using IconTypes.
 * [IconButton](icon-button.md) - A compact icon-only clickable control.
@@ -44,9 +46,11 @@
 * [PostButton](post-button.md) - A native form-posting button that submits hidden name/value fields to a URL.
 * [ProgressBar](progress-bar.md) - A WPF-style progress bar with Value, Minimum, and Maximum, or an indeterminate animation.
 * [SearchBox](search-box.md) - A search text box with a clear button; Enter searches, Escape clears, and SearchDelay searches as you type.
+* [Spacer](spacer.md) - An empty gap: a fixed Size, or all free space when used without one inside a Stack.
 * [SpinButton](spin-button.md) - A whole-number or decimal input with buttons and mouse-wheel increment/decrement behavior.
 * [Spinner](spinner.md) - A loading indicator with size and label-position options.
 * [SplitButton<TItem>](split-button.md) - A generic primary action plus callout menu for choosing an item.
+* [Stack](stack.md) - Lays its children out in a row or a column with even spacing and alignment, as WPF's StackPanel.
 * [SubmitButton](submit-button.md) - A native HTML submit button for Blazor forms with shared button styling, icon, disabled, click, and busy-state parameters.
 * [Tab](tab.md) - A child tab page registered with a parent Tabs component through a cascading parameter.
 * [Tabs](tabs.md) - A tab header and content host with an index-based initial selection.
