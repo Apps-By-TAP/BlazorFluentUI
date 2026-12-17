@@ -1,0 +1,43 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Card
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@using AppsByTAP.BlazorFluentUI.Components.Icon
+@inherits BaseComponentViewModel
+
+<div id="@(string.IsNullOrEmpty(ID) ? null : ID)"
+     class="fluent-card fluent-card-@Appearance.ToString().ToLowerInvariant() @(IsHorizontal ? "fluent-card-horizontal" : "fluent-card-vertical") @(IsInteractive ? "fluent-card-interactive" : "") @(IsSelected ? "fluent-card-selected" : "") @(Disabled ? "fluent-card-disabled" : "") @ClassName"
+     style="@RootStyle"
+     role="@Role"
+     tabindex="@(IsInteractive && !Disabled ? "0" : null)"
+     aria-pressed="@(IsSelectable ? (IsSelected ? "true" : "false") : null)"
+     aria-disabled="@(Disabled && IsInteractive ? "true" : null)"
+     aria-label="@(string.IsNullOrEmpty(AriaLabel) ? null : AriaLabel)"
+     @onclick="OnClickAsync" @onkeydown="OnKeyDownAsync" @onkeydown:preventDefault="@(_selfFocused && IsInteractive && !Disabled)"
+     @onfocus="() => _selfFocused = true" @onblur="() => _selfFocused = false">
+    @if (Image is not null)
+    {
+        <div class="fluent-card-image">@Image</div>
+    }
+    <div class="fluent-card-content">
+        @if (Header is not null)
+        {
+            <div class="fluent-card-header">@Header</div>
+        }
+        @if (ChildContent is not null)
+        {
+            <div class="fluent-card-body">@ChildContent</div>
+        }
+        @if (Footer is not null)
+        {
+            <div class="fluent-card-footer">@Footer</div>
+        }
+    </div>
+    @if (IsSelectable)
+    {
+        <span class="fluent-card-check" aria-hidden="true">
+            @if (IsSelected)
+            {
+                <Icon IconType="IconTypes.CheckMark" />
+            }
+        </span>
+    }
+</div>

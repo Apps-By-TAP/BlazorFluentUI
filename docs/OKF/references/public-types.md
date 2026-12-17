@@ -18,6 +18,66 @@ sources:
 
 These types appear in parameters, callbacks, templates, theming, or composition APIs. Names and enum casing are exact.
 
+## `AppsByTAP.BlazorFluentUI.Components.Badge.BadgeAppearance`
+
+Kind: **enum**.
+
+- `Filled`
+- `Ghost`
+- `Outline`
+- `Tint`
+
+## `AppsByTAP.BlazorFluentUI.Components.Badge.BadgeColor`
+
+Kind: **enum**.
+
+- `Brand`
+- `Danger`
+- `Important`
+- `Informative`
+- `Severe`
+- `Subtle`
+- `Success`
+- `Warning`
+
+## `AppsByTAP.BlazorFluentUI.Components.Badge.BadgeIconPosition`
+
+Kind: **enum**.
+
+- `Before`
+- `After`
+
+## `AppsByTAP.BlazorFluentUI.Components.Badge.BadgeShape`
+
+Kind: **enum**.
+
+- `Circular`
+- `Rounded`
+- `Square`
+
+## `AppsByTAP.BlazorFluentUI.Components.Badge.BadgeSize`
+
+Kind: **enum**.
+
+- `Tiny`
+- `ExtraSmall`
+- `Small`
+- `Medium`
+- `Large`
+- `ExtraLarge`
+
+## `AppsByTAP.BlazorFluentUI.Components.Badge.PresenceStatus`
+
+Kind: **enum**.
+
+- `Available`
+- `Away`
+- `Busy`
+- `DoNotDisturb`
+- `Offline`
+- `OutOfOffice`
+- `Unknown`
+
 ## `AppsByTAP.BlazorFluentUI.Components.BaseComponent.BaseComponentViewModel`
 
 Kind: **class**.
@@ -131,6 +191,15 @@ Kind: **class**.
 - `Border: string`
 - `BorderRadius: string`
 - `ChildContent: RenderFragment`
+
+## `AppsByTAP.BlazorFluentUI.Components.Card.CardAppearance`
+
+Kind: **enum**.
+
+- `Filled`
+- `FilledAlternative`
+- `Outline`
+- `Subtle`
 
 ## `AppsByTAP.BlazorFluentUI.Components.CheckBox.BoxSide`
 
@@ -558,6 +627,15 @@ Kind: **interface**.
 - `DialogsChanged: Action`
 - `OpenDialogs: IReadOnlyList<DialogRequest>`
 
+## `AppsByTAP.BlazorFluentUI.Components.Divider.DividerAppearance`
+
+Kind: **enum**.
+
+- `Default`
+- `Subtle`
+- `Brand`
+- `Strong`
+
 ## `AppsByTAP.BlazorFluentUI.Components.DropDown.DropDownFilterMode`
 
 Kind: **enum**.
@@ -622,6 +700,7 @@ Kind: **class**.
 - `Header: RenderFragment`
 - `IsOpen: bool`
 - `IsOpenChanged: EventCallback<bool>`
+- `ParentAccordion: Accordion`
 
 ## `AppsByTAP.BlazorFluentUI.Components.FitText.Alignment`
 
@@ -766,10 +845,28 @@ Kind: **class**.
 - `BorderRadius: int`
 - `FirstName: string`
 - `Initials: string`
+- `IsOutOfOffice: bool`
 - `LastName: string`
+- `Presence: PresenceStatus?`
 - `Size: int`
 - `Title: string`
 - `UserImage: string`
+
+## `AppsByTAP.BlazorFluentUI.Components.Skeleton.SkeletonAnimation`
+
+Kind: **enum**.
+
+- `Wave`
+- `Pulse`
+- `None`
+
+## `AppsByTAP.BlazorFluentUI.Components.Skeleton.SkeletonShape`
+
+Kind: **enum**.
+
+- `Rectangle`
+- `Circle`
+- `Text`
 
 ## `AppsByTAP.BlazorFluentUI.Components.Slider.SliderType`
 

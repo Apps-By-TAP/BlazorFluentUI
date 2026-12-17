@@ -47,7 +47,8 @@ Without it, components render unstyled and `LightDismiss` has no size, so outsid
 | `Mask.js` | both TextField variants | Applies a mask by DOM `ID`; missing ID throws after first render. |
 | `Modal.js` | Modal | Modal client behavior and sizing. |
 | `Overflow.js` | CommandBar, Breadcrumb (through the internal `OverflowInterop` helper) | Measures a hidden copy of the items with a ResizeObserver and reports how many fit; also gives CommandBar its arrow-key toolbar navigation. |
-| `Overlay.js` | Dialog, Panel (through the internal `OverlayInterop` helper) | Moves focus into the surface, keeps Tab inside it, locks page scrolling (counted, so nested overlays work), and returns focus on close. |
+| `Overlay.js` | Dialog, Panel, Popover with `TrapFocus` (through the internal `OverlayInterop` helper) | Moves focus into the surface, keeps Tab inside it, locks page scrolling (counted, so nested overlays work), and returns focus on close. |
+| `Popover.js` | Popover | Places the surface with fixed positioning, flips it to the opposite side when there is no room, positions the beak, follows scrolling and resizing, sets `aria-expanded` on the trigger, and reports pointer presses outside the popover for light dismiss. |
 | `Tooltip.js` | Tooltip | Places the bubble with fixed positioning, flips it to the opposite side when there is no room, positions the beak, and follows scrolling and resizing. |
 
 The import URLs begin with `./_content/AppsByTAP.BlazorFluentUI.Components/js/`. Static web assets must therefore be enabled and served under the assembly name. JavaScript-dependent behavior does not run during prerendering until an interactive render is available.

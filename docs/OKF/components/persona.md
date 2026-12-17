@@ -44,11 +44,13 @@ The table lists the effective runtime contract, including inherited library and 
 | `ClassName` | `string` | `""` | No | `-` | `BaseComponentViewModel` | Additional CSS class string inherited from the library base type. |
 | `FirstName` | `string` | `null` | No | `-` | `PersonaViewModel` | Public component parameter; see behavior and gotchas below for component-specific effects. |
 | `ID` | `string` | `""` | No | `-` | `BaseComponentViewModel` | DOM id; required by masking features. |
+| `IsOutOfOffice` | `bool` | `false` | No | `-` | `PersonaViewModel` | Draws the presence badge as a ring. |
 | `LastName` | `string` | `null` | No | `-` | `PersonaViewModel` | Public component parameter; see behavior and gotchas below for component-specific effects. |
+| `Presence` | `PresenceStatus?` | `null` | No | `-` | `PersonaViewModel` | PresenceStatus shown as a badge on the avatar; null shows none. |
 | `Size` | `int` | `50` | No | `-` | `PersonaViewModel` | Public component parameter; see behavior and gotchas below for component-specific effects. |
 | `Style` | `string` | `""` | No | `-` | `BaseComponentViewModel` | Inline CSS appended to the component root. |
 | `Title` | `string` | `null` | No | `-` | `PersonaViewModel` | Public component parameter; see behavior and gotchas below for component-specific effects. |
-| `UserImage` | `string` | `null` | No | `-` | `PersonaViewModel` | Public component parameter; see behavior and gotchas below for component-specific effects. |
+| `UserImage` | `string` | `null` | No | `-` | `PersonaViewModel` | Image URL shown instead of the initials. |
 <!-- parameters:end -->
 
 ## Cascading parameters
@@ -71,18 +73,18 @@ Minimal:
 Configured/composed:
 
 ```razor
-<Persona FirstName="Ada" LastName="Lovelace" Title="Engineer" UserImage="images/ada.jpg" Size="64" BorderRadius="32" BackgroundColor="var(--palette-ThemePrimary)" />
+<Persona FirstName="Ada" LastName="Lovelace" Title="Engineer" UserImage="images/ada.jpg" Size="64" BorderRadius="32" Presence="PresenceStatus.Busy" IsOutOfOffice="true" />
 ```
 
 ## Rendered structure
 
-- HTML elements observed in the Razor source: `div`.
-- Composed component elements observed in the Razor source: `FitText`.
+- HTML elements observed in the Razor source: `div`, `img`.
+- Composed component elements observed in the Razor source: `FitText`, `PresenceBadge`.
 - Elements may be conditional on parameters and internal state. Attribute forwarding is limited to the parameters shown in the contract table; do not assume arbitrary attributes reach the root.
 
 ## Associated types
 
-No non-scalar supporting types beyond framework primitives.
+- `PresenceStatus?`
 
 Exact enum members and model properties are listed in the [public supporting types reference](../references/public-types.md).
 
@@ -115,7 +117,7 @@ Source files:
 
 ## Styling and theme tokens
 
-No CSS custom properties are referenced directly by this component source.
+- `--semanticColors-BodyBackground`
 
 The listed tokens are case-sensitive. Use the [Theme reference](theme.md) for their emitted values and customization rules.
 
@@ -129,9 +131,11 @@ No exception is thrown explicitly in the component source. Consumer callbacks, i
 
 ## Gotchas and current limitations
 
-- BorderRadius is an integer pixel value, not a CSS string.
-- UserImage switches from generated initials to an image.
+- BorderRadius is a percentage of the avatar size (50 is a circle), not a CSS string.
+- UserImage is an image URL shown instead of the initials; it is cropped to fill the avatar and is decorative (empty alt), so the name stays the accessible text.
 - Initials are derived from FirstName/LastName; there is no Initials parameter.
+- Presence is null by default; set a PresenceStatus to show a PresenceBadge at the avatars bottom-right, sized from Size. IsOutOfOffice draws it as a ring.
+- ID, ClassName and Style are inherited but not applied to the rendered markup.
 
 ## Related knowledge
 

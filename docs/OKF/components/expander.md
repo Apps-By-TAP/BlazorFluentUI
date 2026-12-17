@@ -55,6 +55,7 @@ Cascading values are supplied by an ancestor and must not be invented as normal 
 <!-- cascading-parameters:start -->
 | Name | Type | Default | Required | Binding | Declared by | Notes |
 |---|---|---|---|---|---|---|
+| `ParentAccordion` | `Accordion` | `null` | No | `-` | `ExpanderViewModel` | The enclosing Accordion, supplied by it; not an attribute. |
 <!-- cascading-parameters:end -->
 
 ## Examples
@@ -79,15 +80,17 @@ Configured/composed:
 
 ## Associated types
 
+- `Accordion`
 - `EventCallback<bool>`
 
 Exact enum members and model properties are listed in the [public supporting types reference](../references/public-types.md).
 
 ## Lifecycle and callback behavior
 
-No lifecycle method is overridden in this component's Razor/code-behind files; normal ComponentBase parameter assignment and rendering apply.
+- Lifecycle methods implemented by this component: `Dispose`, `OnInitialized`.
+- The component owns disposable state; allow the renderer to dispose it instead of retaining detached instances.
 
-- `IsOpenChanged` (`EventCallback<bool>`) is invoked with `IsOpen`.
+- `IsOpenChanged` (`EventCallback<bool>`) is invoked with `IsOpen`, `open`.
 
 ## Rendering, services, and assets
 
@@ -129,8 +132,9 @@ No exception is thrown explicitly in the component source. Consumer callbacks, i
 ## Gotchas and current limitations
 
 - The correct two-way binding is @bind-IsOpen.
-- The open-state setter invokes IsOpenChanged and produces a Blazor analyzer warning.
+- On its own, a header click raises IsOpenChanged about 200 ms after the Expander opens or closes.
 - Header is clickable markup without built-in keyboard/ARIA expansion semantics.
+- Inside an Accordion the cascading ParentAccordion decides what a header click does and opens or closes the other Expanders; IsOpenChanged is then raised at once. ParentAccordion is supplied by the Accordion and is not an attribute.
 
 ## Related knowledge
 

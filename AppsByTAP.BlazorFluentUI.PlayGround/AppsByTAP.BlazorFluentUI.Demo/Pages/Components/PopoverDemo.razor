@@ -1,0 +1,116 @@
+@page "/components/popover"
+@using AppsByTAP.BlazorFluentUI.Components.Popover
+@using AppsByTAP.BlazorFluentUI.Components.Tooltip
+@using AppsByTAP.BlazorFluentUI.Components.Button
+@using AppsByTAP.BlazorFluentUI.Components.Toggle
+
+<PageTitle>Popover</PageTitle>
+
+<h1>Popover Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Header and body</h3>
+            <p>Click the button. Escape or a click outside closes it.</p>
+            <Popover>
+                <ChildContent><DefaultButton Text="Show details" /></ChildContent>
+                <Header>Order 10482</Header>
+                <Body>Shipped on 12 December. It should arrive within three working days.</Body>
+            </Popover>
+        </div>
+
+        <div class="demo-card">
+            <h3>Placement</h3>
+            <p>The popover moves to the other side when there is no room.</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                @foreach (var placement in Enum.GetValues<TooltipPlacement>())
+                {
+                    <Popover Placement="placement">
+                        <ChildContent><DefaultButton Text="@placement.ToString()" /></ChildContent>
+                        <Body>Opened on the @placement.ToString().ToLowerInvariant() side.</Body>
+                    </Popover>
+                }
+                <Popover ShowBeak="false" AriaLabel="No beak">
+                    <ChildContent><DefaultButton Text="No beak" /></ChildContent>
+                    <Body>ShowBeak is false.</Body>
+                </Popover>
+            </div>
+        </div>
+
+        <div class="demo-card">
+            <h3>Interactive content</h3>
+            <p>TrapFocus moves focus inside and keeps Tab there until it closes.</p>
+            <Popover @bind-IsOpen="_settingsOpen" TrapFocus="true" Width="280px">
+                <ChildContent><DefaultButton Text="Notification settings" IsPrimary="true" /></ChildContent>
+                <Header>Notifications</Header>
+                <Body>
+                    <label style="display: block; margin-bottom: 8px;"><input type="checkbox" @bind="_email" /> Email</label>
+                    <label style="display: block; margin-bottom: 12px;"><input type="checkbox" @bind="_push" /> Push</label>
+                    <DefaultButton Text="Done" IsPrimary="true" OnClick="() => _settingsOpen = false" />
+                </Body>
+            </Popover>
+            <p>Email: @_email, Push: @_push</p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Controlled</h3>
+            <p>Bind IsOpen to open it from code. CanLightDismiss is off, so only the trigger, Escape or the checkbox closes it.</p>
+            <Popover @bind-IsOpen="_controlledOpen" CanLightDismiss="false" OnOpen="() => _events++" OnClose="() => _events++">
+                <ChildContent><DefaultButton Text="Toggle" /></ChildContent>
+                <Header>Controlled</Header>
+                <Body>Open and close events: @_events</Body>
+            </Popover>
+            <p><label><input type="checkbox" @bind="_controlledOpen" /> IsOpen</label></p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Keyboard</h3>
+            <p>Use a focusable trigger, such as a native button, so keyboard users can open it. It gets aria-expanded, and Escape returns focus to it.</p>
+            <Popover>
+                <ChildContent><button type="button">Help</button></ChildContent>
+                <Header>Keyboard</Header>
+                <Body>Tab to the Help button and press Enter. Press Escape to close.</Body>
+            </Popover>
+        </div>
+
+        <div class="demo-card">
+            <h3>Clipping container</h3>
+            <p>The popover escapes containers with overflow hidden.</p>
+            <div style="overflow: hidden; height: 48px; border: 1px dashed var(--palette-NeutralTertiary); padding: 8px;">
+                <Popover>
+                    <ChildContent><DefaultButton Text="Inside a clipping box" /></ChildContent>
+                    <Body>This popover is not clipped by the dashed box.</Body>
+                </Popover>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>Popover opens a surface with a header and body next to its trigger when the trigger is clicked. Unlike Tooltip it stays open while the pointer moves away and can hold buttons, inputs and links.</p>
+</section>
+
+<section class="component-section">
+    <h2>Source Code</h2>
+    <pre class="code-block"><code>@SourceCode</code></pre>
+</section>
+
+@code {
+    private bool _settingsOpen;
+    private bool _controlledOpen;
+    private bool _email = true;
+    private bool _push;
+    private int _events;
+
+    private const string SourceCode = @"@using AppsByTAP.BlazorFluentUI.Components.Popover
+
+<Popover @bind-IsOpen=""open"" Placement=""TooltipPlacement.Bottom"">
+    <ChildContent><DefaultButton Text=""Show details"" /></ChildContent>
+    <Header>Order 10482</Header>
+    <Body>Shipped on 12 December.</Body>
+</Popover>";
+}

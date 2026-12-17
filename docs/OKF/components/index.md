@@ -1,5 +1,7 @@
 # Components
 
+* [Accordion](accordion.md) - A group of Expanders where opening one closes the others, with a bindable SelectedIndex and an option to keep several open.
+* [Badge](badge.md) - A small label for a status, category or count, in eight colors, four appearances, six sizes and three shapes.
 * [BaseButton](base-button.md) - The shared WPF-style button implementation used by several public button variants.
 * [BlankDropDown](blank-drop-down.md) - A low-level dropdown shell with templated display and panel content.
 * [BottomNavigationBar](bottom-navigation-bar.md) - A visual container that fixes navigation items into a horizontal bottom bar.
@@ -7,6 +9,7 @@
 * [Breadcrumb](breadcrumb.md) - A path of links to the current page that folds its middle steps into a menu when they do not fit.
 * [Calendar](calendar.md) - A WPF-style date grid with month, year, and decade views, date limits, and blackout dates.
 * [Callout](callout.md) - A positioned overlay anchored to a target element ID with optional light dismiss.
+* [Card](card.md) - A surface grouping an optional image with header, body and footer areas; it can be clickable or selectable.
 * [CheckBox](check-box.md) - A WPF-style binary check control with configurable box placement.
 * [CheckboxGroup<T>](checkbox-group.md) - A generic data-driven group that renders each item as a CheckBox or Toggle.
 * [Chip](chip.md) - A single chip with input, choice, filter, or action presentation.
@@ -16,6 +19,7 @@
 * [CommandBar](command-bar.md) - A toolbar of commands that moves the ones that do not fit into an overflow menu.
 * [CompoundButton](compound-button.md) - A button variant with primary text and a secondary descriptive line.
 * [ContextualMenu](contextual-menu.md) - A right-click context menu or button drop-down menu, with icons, check items, dividers, headers, links, and submenus.
+* [CounterBadge](counter-badge.md) - A Badge that shows a number, such as unread items, capped at OverflowCount (shown as 99+) and hidden at zero unless ShowZero is set.
 * [DataGrid<TItem>](data-grid.md) - A read-only data grid with WPF-style properties: sorting, single or extended selection, paging, virtualization, a remote items provider, column resizing, reordering and freezing, row details, and hierarchical rows.
 * [DataGridCheckBoxColumn<TItem>](data-grid-check-box-column.md) - A read-only DataGrid column that shows a bound bool as a check box.
 * [DataGridSelectColumn<TItem>](data-grid-select-column.md) - A DataGrid column of check boxes that select rows, with select-all in Extended mode.
@@ -27,6 +31,7 @@
 * [DefaultButton](default-button.md) - The standard primary or secondary action button wrapper.
 * [Dialog](dialog.md) - A modal window with a title, message, content, and action buttons, with focus trapping and Escape to close.
 * [DialogHost](dialog-host.md) - Renders the confirm and alert dialogs requested through IDialogService; place one in the main layout.
+* [Divider](divider.md) - A horizontal or vertical line that separates content, with an optional label in the line.
 * [DropDown<TItem>](drop-down.md) - A generic single- or multi-select dropdown with optional item templates and grouped DropDownItem data; IsEditable turns it into a type-to-filter combobox, and with IsMultiSelect a tag or people picker.
 * [Expander](expander.md) - A collapsible header/body container with bindable open state.
 * [FitText](fit-text.md) - A JavaScript-assisted text container that scales content to fit configured bounds.
@@ -47,9 +52,12 @@
 * [NavItem](nav-item.md) - A Nav link highlighted when its Href matches the current page; without Href it is a button that runs OnClick.
 * [Panel](panel.md) - A sheet that slides in from the right or left edge of the window, with a header, a scrolling body, and a pinned footer.
 * [Persona](persona.md) - A user identity display with initials or image, name, title, and configurable sizing.
+* [Popover](popover.md) - A surface with a header and body that opens next to its trigger on click and can hold interactive content.
 * [PostButton](post-button.md) - A native form-posting button that submits hidden name/value fields to a URL.
+* [PresenceBadge](presence-badge.md) - A small round icon for a persons availability (PresenceStatus); Persona shows one through its Presence parameter.
 * [ProgressBar](progress-bar.md) - A WPF-style progress bar with Value, Minimum, and Maximum, or an indeterminate animation.
 * [SearchBox](search-box.md) - A search text box with a clear button; Enter searches, Escape clears, and SearchDelay searches as you type.
+* [Skeleton](skeleton.md) - Placeholder shapes shown while content loads; wraps the real content and swaps to it when IsLoading is false.
 * [Slider](slider.md) - A WPF-style slider for one whole or decimal value, or a start and end with IsSelectionRangeEnabled, with ticks, snapping, and vertical layout.
 * [Spacer](spacer.md) - An empty gap: a fixed Size, or all free space when used without one inside a Stack.
 * [SpinButton](spin-button.md) - A whole-number or decimal input with buttons and mouse-wheel increment/decrement behavior.

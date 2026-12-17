@@ -1,0 +1,131 @@
+@page "/components/skeleton"
+@using AppsByTAP.BlazorFluentUI.Components.Skeleton
+@using AppsByTAP.BlazorFluentUI.Components.Persona
+@using AppsByTAP.BlazorFluentUI.Components.Button
+@using AppsByTAP.BlazorFluentUI.Components.DataGrid
+
+<PageTitle>Skeleton</PageTitle>
+
+<h1>Skeleton Component</h1>
+
+<section class="component-section">
+    <h2>Live Demo</h2>
+
+    <div style="margin-bottom: 12px; display: flex; gap: 8px; align-items: center;">
+        <DefaultButton Text="Reload (2 seconds)" IsPrimary="true" OnClick="ReloadAsync" />
+        <span>@(_loading ? "Loading…" : "Loaded")</span>
+    </div>
+
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Shapes</h3>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <Skeleton Shape="SkeletonShape.Circle" Width="48px" />
+                <div style="flex: 1;"><Skeleton Shape="SkeletonShape.Text" Lines="3" /></div>
+            </div>
+            <div style="height: 12px;"></div>
+            <Skeleton Height="96px" />
+        </div>
+
+        <div class="demo-card">
+            <h3>Animations</h3>
+            <p>Wave, Pulse and None. Reduced-motion settings turn the animation off.</p>
+            <Skeleton Shape="SkeletonShape.Text" Animation="SkeletonAnimation.Wave" Width="240px" />
+            <div style="height: 8px;"></div>
+            <Skeleton Shape="SkeletonShape.Text" Animation="SkeletonAnimation.Pulse" Width="240px" />
+            <div style="height: 8px;"></div>
+            <Skeleton Shape="SkeletonShape.Text" Animation="SkeletonAnimation.None" Width="240px" />
+        </div>
+
+        <div class="demo-card">
+            <h3>Wrapping content</h3>
+            <p>The Template shows while IsLoading is true, then the Persona replaces it.</p>
+            <Skeleton IsLoading="_loading">
+                <Template>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <Skeleton Shape="SkeletonShape.Circle" Width="48px" />
+                        <div style="flex: 1;">
+                            <Skeleton Shape="SkeletonShape.Text" Width="60%" />
+                            <div style="height: 6px;"></div>
+                            <Skeleton Shape="SkeletonShape.Text" Width="40%" />
+                        </div>
+                    </div>
+                </Template>
+                <ChildContent>
+                    <Persona FirstName="Jane" LastName="Doe" Title="Software Engineer" Size="48" />
+                </ChildContent>
+            </Skeleton>
+        </div>
+    </div>
+
+    <div class="demo-card" style="margin-top: 16px;">
+        <h3>DataGrid placeholder</h3>
+        <p>Rows of text skeletons stand in for the grid until its data arrives.</p>
+        <Skeleton IsLoading="_loading">
+            <Template>
+                @for (var row = 0; row < 5; row++)
+                {
+                    <div style="display: grid; grid-template-columns: 2fr 3fr 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--semanticColors-BodyDivider);">
+                        <Skeleton Shape="SkeletonShape.Text" />
+                        <Skeleton Shape="SkeletonShape.Text" />
+                        <Skeleton Shape="SkeletonShape.Text" />
+                    </div>
+                }
+            </Template>
+            <ChildContent>
+                <DataGrid TItem="Employee" ItemsSource="_employees">
+                    <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.Name" Header="Name" />
+                    <DataGridTextColumn TItem="Employee" TValue="string" Binding="e => e.Email" Header="Email" />
+                    <DataGridTextColumn TItem="Employee" TValue="int" Binding="e => e.Age" Header="Age" />
+                </DataGrid>
+            </ChildContent>
+        </Skeleton>
+    </div>
+</section>
+
+<section class="component-section">
+    <h2>Overview</h2>
+    <p>Skeleton draws placeholder shapes while content loads. Use it alone as one shape, or wrap the real content and set IsLoading to false when it is ready.</p>
+</section>
+
+<section class="component-section">
+    <h2>Source Code</h2>
+    <pre class="code-block"><code>@SourceCode</code></pre>
+</section>
+
+@code {
+    private bool _loading = true;
+
+    private record Employee(string Name, string Email, int Age);
+
+    private readonly IQueryable<Employee> _employees = new[]
+    {
+        new Employee("Jane Doe", "jane@example.com", 34),
+        new Employee("John Smith", "john@example.com", 41),
+        new Employee("Alice Johnson", "alice@example.com", 29),
+        new Employee("Bob Wilson", "bob@example.com", 52),
+        new Employee("Carol Diaz", "carol@example.com", 38),
+    }.AsQueryable();
+
+    protected override async Task OnInitializedAsync() => await ReloadAsync();
+
+    private async Task ReloadAsync()
+    {
+        _loading = true;
+        StateHasChanged();
+        await Task.Delay(2000);
+        _loading = false;
+    }
+
+    private const string SourceCode = @"@using AppsByTAP.BlazorFluentUI.Components.Skeleton
+
+<Skeleton IsLoading=""@loading"">
+    <Template>
+        <Skeleton Shape=""SkeletonShape.Circle"" Width=""48px"" />
+        <Skeleton Shape=""SkeletonShape.Text"" Lines=""2"" />
+    </Template>
+    <ChildContent>
+        <Persona FirstName=""Jane"" LastName=""Doe"" />
+    </ChildContent>
+</Skeleton>";
+}

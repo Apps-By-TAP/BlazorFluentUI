@@ -1,0 +1,146 @@
+.fluent-card {
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    min-width: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--semanticTextColors-BodyText);
+    overflow: hidden;
+}
+
+.fluent-card-vertical { flex-direction: column; }
+.fluent-card-horizontal { flex-direction: row; }
+
+.fluent-card-filled {
+    background-color: var(--palette-NeutralLighter);
+    border-color: var(--palette-NeutralTertiaryAlt);
+    box-shadow: 0 0 2px rgba(0, 0, 0, .12), 0 2px 4px rgba(0, 0, 0, .14);
+}
+
+.fluent-card-filledalternative {
+    background-color: var(--palette-NeutralLight);
+    border-color: var(--palette-NeutralTertiaryAlt);
+    box-shadow: 0 0 2px rgba(0, 0, 0, .12), 0 2px 4px rgba(0, 0, 0, .14);
+}
+
+.fluent-card-outline {
+    background-color: transparent;
+    border-color: var(--palette-NeutralTertiaryAlt);
+}
+
+.fluent-card-subtle {
+    background-color: transparent;
+}
+
+.fluent-card-image {
+    display: flex;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.fluent-card-image ::deep img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fluent-card-horizontal .fluent-card-image {
+    max-width: 40%;
+}
+
+.fluent-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px;
+}
+
+.fluent-card-header {
+    font-size: 14px;
+    font-weight: 600;
+    padding-right: 20px;
+}
+
+/* Headings passed as the Header keep their size but lose their outer margins. */
+.fluent-card-header ::deep :is(h1, h2, h3, h4, h5, h6, p) {
+    margin: 0;
+}
+
+.fluent-card-body {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.fluent-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.fluent-card-interactive {
+    cursor: pointer;
+}
+
+.fluent-card-interactive:hover {
+    background-color: var(--semanticColors-BodyBackgroundHovered);
+}
+
+.fluent-card-filledalternative.fluent-card-interactive:hover {
+    background-color: var(--palette-NeutralQuaternaryAlt);
+}
+
+.fluent-card-interactive:active {
+    background-color: var(--semanticColors-BodyBackgroundChecked);
+}
+
+.fluent-card-interactive:focus-visible {
+    outline: 2px solid var(--semanticColors-FocusBorder);
+    outline-offset: -2px;
+}
+
+.fluent-card-selected {
+    border-color: var(--palette-ThemePrimary);
+    background-color: var(--palette-ThemeLighterAlt);
+}
+
+.fluent-card-selected.fluent-card-interactive:hover {
+    background-color: var(--palette-ThemeLighter);
+}
+
+.fluent-card-disabled {
+    cursor: default;
+    opacity: .5;
+}
+
+.fluent-card-disabled.fluent-card-interactive:hover,
+.fluent-card-disabled.fluent-card-interactive:active {
+    background-color: inherit;
+}
+
+.fluent-card-check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    box-sizing: border-box;
+    border: 1px solid var(--semanticColors-InputBorder);
+    border-radius: 4px;
+    background-color: var(--semanticColors-BodyBackground);
+    font-size: 11px;
+}
+
+.fluent-card-selected .fluent-card-check {
+    border-color: var(--palette-ThemePrimary);
+    background-color: var(--palette-ThemePrimary);
+    color: #ffffff;
+}

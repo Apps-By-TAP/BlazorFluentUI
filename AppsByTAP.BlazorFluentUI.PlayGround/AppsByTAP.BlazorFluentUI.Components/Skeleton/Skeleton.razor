@@ -1,0 +1,34 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Skeleton
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@inherits BaseComponentViewModel
+
+@if (!IsLoading)
+{
+    @ChildContent
+}
+else
+{
+    <div id="@(string.IsNullOrEmpty(ID) ? null : ID)"
+         class="skeleton skeleton-@Animation.ToString().ToLowerInvariant() @ClassName"
+         style="@Style" aria-busy="true">
+        <span class="skeleton-label">@LoadingLabel</span>
+        @if (Template is not null)
+        {
+            <div class="skeleton-template" aria-hidden="true">@Template</div>
+        }
+        else if (Shape == SkeletonShape.Text)
+        {
+            <div class="skeleton-lines" aria-hidden="true" style="width: @(Width ?? "100%");">
+                @for (var i = 0; i < Math.Max(1, Lines); i++)
+                {
+                    <div class="skeleton-shape skeleton-line" style="width: @LineWidth(i, Lines); height: @(Height ?? "12px");"></div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="skeleton-shape @(Shape == SkeletonShape.Circle ? "skeleton-circle" : "skeleton-rectangle")"
+                 aria-hidden="true" style="@ShapeStyle"></div>
+        }
+    </div>
+}

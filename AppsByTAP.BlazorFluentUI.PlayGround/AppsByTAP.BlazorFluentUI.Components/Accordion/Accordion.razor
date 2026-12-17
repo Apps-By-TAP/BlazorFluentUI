@@ -1,0 +1,9 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Accordion
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@inherits BaseComponentViewModel
+
+<div id="@(string.IsNullOrEmpty(ID) ? null : ID)" class="fluent-accordion @ClassName" style="@Style">
+    <CascadingValue Value="this" IsFixed="true">
+        @ChildContent
+    </CascadingValue>
+</div>

@@ -1,0 +1,106 @@
+.fluent-popover-host {
+    display: inline-block;
+}
+
+.fluent-popover-trigger {
+    display: inline-block;
+}
+
+.fluent-popover-surface {
+    position: fixed;
+    left: 0;
+    top: 0;
+    visibility: hidden;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(360px, calc(100vw - 8px));
+    max-height: calc(100vh - 8px);
+    overflow: auto;
+    padding: 16px;
+    border: 1px solid var(--semanticColors-MenuDivider);
+    border-radius: 4px;
+    background-color: var(--semanticColors-MenuBackground);
+    color: var(--semanticTextColors-BodyText);
+    box-shadow: 0 0 2px rgba(0, 0, 0, .12), 0 8px 16px rgba(0, 0, 0, .14);
+    font-size: 14px;
+    line-height: 20px;
+    text-align: left;
+    white-space: normal;
+    animation: fluent-popover-fade 120ms ease-out;
+}
+
+/* A beak needs the surface to let it overflow; scrolling content then moves into the body. */
+.fluent-popover-with-beak {
+    overflow: visible;
+}
+
+.fluent-popover-with-beak .fluent-popover-body {
+    max-height: calc(100vh - 80px);
+    overflow: auto;
+}
+
+.fluent-popover-surface:focus {
+    outline: none;
+}
+
+.fluent-popover-surface:focus-visible {
+    outline: 2px solid var(--semanticColors-FocusBorder);
+}
+
+.fluent-popover-header {
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.fluent-popover-header ::deep :is(h1, h2, h3, h4, h5, h6, p) {
+    margin: 0;
+}
+
+/* The beak is a rotated square that shares the surface's background and border.
+   Popover.js sets its left (top and bottom sides) or top (left and right sides). */
+.fluent-popover-beak {
+    pointer-events: none;
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: inherit;
+    border: inherit;
+    transform: rotate(45deg);
+}
+
+.fluent-popover-surface[data-side="top"] .fluent-popover-beak {
+    bottom: -6px;
+    border-top: none;
+    border-left: none;
+}
+
+.fluent-popover-surface[data-side="bottom"] .fluent-popover-beak {
+    top: -6px;
+    border-bottom: none;
+    border-right: none;
+}
+
+.fluent-popover-surface[data-side="left"] .fluent-popover-beak {
+    right: -6px;
+    border-bottom: none;
+    border-left: none;
+}
+
+.fluent-popover-surface[data-side="right"] .fluent-popover-beak {
+    left: -6px;
+    border-top: none;
+    border-right: none;
+}
+
+@keyframes fluent-popover-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fluent-popover-surface {
+        animation: none;
+    }
+}

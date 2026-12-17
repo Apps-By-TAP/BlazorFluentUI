@@ -1,4 +1,5 @@
-﻿using AppsByTAP.BlazorFluentUI.Components.BaseComponent;
+﻿using AppsByTAP.BlazorFluentUI.Components.Badge;
+using AppsByTAP.BlazorFluentUI.Components.BaseComponent;
 using Microsoft.AspNetCore.Components;
 using System;
 using System.Collections.Generic;
@@ -22,6 +23,24 @@ namespace AppsByTAP.BlazorFluentUI.Components.Persona
         public string UserImage { get; set; }
         [Parameter]
         public int BorderRadius { get; set; } = 50;
+
+        /// <summary>Shows a PresenceBadge at the bottom-right of the avatar. Null (the default) shows none.</summary>
+        [Parameter]
+        public PresenceStatus? Presence { get; set; }
+
+        /// <summary>Draws the presence as a ring, marking the person as also out of office.</summary>
+        [Parameter]
+        public bool IsOutOfOffice { get; set; }
+
+        /// <summary>The PresenceBadge size that suits an avatar of <paramref name="size"/> pixels.</summary>
+        internal static BadgeSize PresenceSizeFor(int size) => size switch
+        {
+            <= 24 => BadgeSize.ExtraSmall,
+            <= 40 => BadgeSize.Small,
+            <= 56 => BadgeSize.Medium,
+            <= 72 => BadgeSize.Large,
+            _ => BadgeSize.ExtraLarge
+        };
 
         private List<string> _colors = new List<string>
         {

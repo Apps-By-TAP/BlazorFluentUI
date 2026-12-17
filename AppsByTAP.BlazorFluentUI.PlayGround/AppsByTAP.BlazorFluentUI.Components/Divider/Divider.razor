@@ -1,0 +1,12 @@
+@namespace AppsByTAP.BlazorFluentUI.Components.Divider
+@using AppsByTAP.BlazorFluentUI.Components.BaseComponent
+@inherits BaseComponentViewModel
+
+<div id="@(string.IsNullOrEmpty(ID) ? null : ID)"
+     class="divider @(IsVertical ? "divider-vertical" : "divider-horizontal") divider-@Appearance.ToString().ToLowerInvariant() @AlignmentClass @(Inset ? "divider-inset" : "") @(ChildContent is null ? "divider-empty" : "") @ClassName"
+     style="@Style" role="separator" aria-orientation="@(IsVertical ? "vertical" : "horizontal")">
+    @if (ChildContent is not null)
+    {
+        <span class="divider-content">@ChildContent</span>
+    }
+</div>
